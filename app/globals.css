@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #08090c;
+  --bg-elevated: #0f1117;
+  --ink-paper: #f2f2f2;
+  --chrome-muted: #8a8d93;
+  --chrome-bright: #d9dce1;
+  --accent-electric: #2b4bff;
+  --border-hairline: rgba(217, 220, 225, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-paper);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--ink-paper);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #2b4bff;
+    color: #f2f2f2;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Fine dot-matrix HUD backdrop (Razorpay /ai-builders reference) */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(217, 220, 225, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle ordered dither / film grain overlay */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Chrome text gradient */
+.text-chrome {
+  background: linear-gradient(180deg, #f2f2f2 0%, #d9dce1 48%, #8a8d93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Electric-blue glitch pixel block */
+.electric-pixel {
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  background-color: #2b4bff;
+  vertical-align: middle;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
