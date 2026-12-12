@@ -1,0 +1,199 @@
+"use client";
+
+import { useState } from "react";
+import { TrendingUp } from "lucide-react";
+
+const STAGES = [
+  {
+    id: "g1",
+    num: "01",
+    title: "Zero-leak foundations",
+    question: "“Does it work offline & survive real inputs?”",
+    metric: "0% Cloud",
+    badgeClass: "keycap-dark",
+    x: 90,
+    y: 195,
+    detail:
+      "Built FRIDAY (macOS local voice daemon), WardGuard (CPU-only multilingual clinical PII firewall, CONTRACT OK), and an offline Eclipse coding assistant.",
+  },
+  {
+    id: "g2",
+    num: "02",
+    title: "Production web & D2C",
+    question: "“Can users trust it with live traffic?”",
+    metric: "5,000+ Tests",
+    badgeClass: "keycap-blue",
+    x: 290,
+    y: 155,
+    detail:
+      "Shipped end-to-end Shopify storefronts & DNS migrations at APEX Fashion Lab alongside AI Learning Companion verified across 5,000+ Vitest cases.",
+  },
+  {
+    id: "g3",
+    num: "03",
+    title: "20+ dialect localization",
+    question: "“Does generative audio sound native?”",
+    metric: "18.1M Shorts",
+    badgeClass: "keycap-red",
+    x: 520,
+    y: 105,
+    detail:
+      "Adapted one high-performing Shorts format into 20+ Indian languages (Rajasthani 1.71M, Haryanvi 1.52M, Nagpuri 792K, Malayalam 787K, Telugu 728K).",
+  },
+  {
+    id: "g4",
+    num: "04",
+    title: "Compound channel scale",
+    question: "“Can a daily pipeline sustain momentum?”",
+    metric: "27.35M+ Views",
+    badgeClass: "keycap-green",
+    x: 750,
+    y: 42,
+    detail:
+      "Scaled Nanu Sonic Tones & Vibes Tones India to 2,959 uploads (~6/day), 38.3K+ subscribers, 49 uploads >100K views, and 3.57M during Rongali Bihu 2026.",
+  },
+];
+
+/**
+ * deckerj.com #growth section:
+ * Interactive SVG compound curve chart (#1f3dff gradient) + 4 clickable stage cards.
+ */
+export function GrowthSection() {
+  const [activeIdx, setActiveIdx] = useState(3);
+  const active = STAGES[activeIdx];
+
+  return (
+    <section id="growth" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        {/* Two-Column Header */}
+        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
+              Growth, <span className="text-[#8C8C87]">end to end.</span>
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-[#6B6B66] sm:text-base lg:col-span-6">
+            I engineer across the full loop—from deterministic local models and production Shopify
+            infrastructure to 20-language audio pipelines where real numbers prove whether the system works.
+          </p>
+        </div>
+
+        {/* Interactive Curve Card */}
+        <div className="mt-12 rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-5 shadow-[0_8px_0_#141414] sm:p-8">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#141414] uppercase">
+              <TrendingUp className="h-4 w-4 text-[#1F3DFF]" />
+              <span>STAGE {active.num} · {active.title}</span>
+            </div>
+            <span className={`keycap px-3.5 py-1 text-xs font-bold ${active.badgeClass}`}>
+              {active.metric}
+            </span>
+          </div>
+
+          {/* Responsive Area SVG */}
+          <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E4] bg-white p-3 sm:p-4">
+            <svg viewBox="0 0 840 240" className="h-48 w-full sm:h-60" aria-label="Growth curve">
+              <defs>
+                <linearGradient id="jrGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#1F3DFF" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#1F3DFF" stopOpacity="0.01" />
+                </linearGradient>
+              </defs>
+
+              {/* Subtle grid lines */}
+              {[60, 120, 180].map((y) => (
+                <line
+                  key={y}
+                  x1="20"
+                  y1={y}
+                  x2="820"
+                  y2={y}
+                  stroke="#E8E8E4"
+                  strokeDasharray="4 4"
+                />
+              ))}
+
+              {/* Area Fill */}
+              <path
+                d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36 L 790 225 L 40 225 Z"
+                fill="url(#jrGrad)"
+              />
+
+              {/* Curve Stroke */}
+              <path
+                d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36"
+                fill="none"
+                stroke="#1F3DFF"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+
+              {/* Stage Nodes */}
+              {STAGES.map((st, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <g
+                    key={st.id}
+                    onClick={() => setActiveIdx(idx)}
+                    className="cursor-pointer"
+                  >
+                    <circle
+                      cx={st.x}
+                      cy={st.y}
+                      r={isActive ? 16 : 11}
+                      fill={isActive ? "rgba(31,61,255,0.16)" : "transparent"}
+                    />
+                    <circle
+                      cx={st.x}
+                      cy={st.y}
+                      r={isActive ? 7 : 5}
+                      fill={isActive ? "#1F3DFF" : "#FFFFFF"}
+                      stroke="#141414"
+                      strokeWidth="2.5"
+                    />
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          {/* 4 Interactive Stage Selector Cards */}
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {STAGES.map((st, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`rounded-2xl border-2 p-4 text-left transition-all ${
+                    isActive
+                      ? "border-[#141414] bg-white shadow-[0_5px_0_#141414]"
+                      : "border-[#E8E8E4] bg-[#F5F5F3]/70 hover:border-[#8C8C87]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-mono-tech text-[11px] font-semibold">
+                    <span className="text-[#1F3DFF]">{st.num}</span>
+                    <span className="text-[#6B6B66]">{st.metric}</span>
+                  </div>
+                  <h3 className="font-display mt-2 text-lg font-bold text-[#141414]">
+                    {st.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">{st.question}</p>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Stage Verified Narrative */}
+          <div className="mt-5 rounded-2xl border border-[#E8E8E4] bg-white px-5 py-3.5 text-sm leading-relaxed text-[#141414]">
+            <strong className="font-mono-tech mr-2 text-xs text-[#1F3DFF] uppercase">
+              VERIFIED:
+            </strong>
+            {active.detail}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
