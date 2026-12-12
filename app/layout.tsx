@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/content/content";
 
-const instrumentSerif = Instrument_Serif({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -24,14 +16,21 @@ const inter = Inter({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "THE GAMBIT — Lakshya Saxena · Full-Stack & AI Systems Architect",
+  title: "Lakshya Saxena · Full-Stack Developer & AI Systems Engineer",
   description:
-    "Interactive storytelling portfolio of Lakshya Saxena: offline voice/privacy AI systems, production Shopify & full-stack engineering, and 27.35M+ views of localized generative audio.",
+    "Lakshya Saxena (LS) — Full-Stack Developer at APEX Fashion Lab, offline AI systems builder (FRIDAY, WardGuard), and AI Audio Producer with 27.35M+ views.",
   openGraph: {
-    title: "THE GAMBIT — Lakshya Saxena",
+    title: "Lakshya Saxena · Full-Stack Developer & AI Systems Engineer",
     description:
-      "Every move was deliberate. Portfolio of Lakshya Saxena — Full-Stack Developer, AI Audio & Dubbing Engineer, and Generative AI Builder.",
+      "I build AI systems, ship full-stack products & scale generative sound to 27.35M+ views.",
     type: "website",
   },
 };
@@ -45,7 +44,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: PROFILE.name,
-    jobTitle: "Full-Stack Developer & AI Systems Engineer",
+    alternateName: "LS",
+    jobTitle: "Full-Stack Developer & AI Audio Engineer",
     email: PROFILE.email,
     telephone: PROFILE.phone,
     url: PROFILE.github,
@@ -59,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${ibmPlexMono.variable} ${inter.variable} dark`}
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#08090C] text-[#F2F2F2] antialiased selection:bg-[#2B4BFF] selection:text-[#F2F2F2]">
+      <body className="bg-white text-[#141414] antialiased selection:bg-[#1F3DFF] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
