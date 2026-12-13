@@ -9,7 +9,7 @@ const PROCESS_STEPS = [
     label: "Listen",
     icon: Ear,
     badge: "STEP 01 // FIELD & USER TELEMETRY",
-    caption: "Interview stakeholders, inspect production logs & study regional dialects before touching code.",
+    caption: "Interview stakeholders, inspect production logs & model system constraints before touching code.",
     scanPct: 12,
   },
   {
@@ -40,8 +40,8 @@ const PROCESS_STEPS = [
     id: "measure",
     label: "Measure",
     icon: BarChart3,
-    badge: "STEP 05 // 27.35M+ FEEDBACK LOOP",
-    caption: "Track real retention, festival release windows, and error logs—then iterate what compounds.",
+    badge: "STEP 05 // TELEMETRY & VERIFICATION",
+    caption: "Track real latency, production error logs, and contract tests—then iterate what compounds.",
     scanPct: 100,
   },
 ];
@@ -170,13 +170,13 @@ export function ProcessStage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-5">
                     <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
-                      AI AUDIO SCALE
+                      PRODUCTION STACK
                     </div>
                     <div className="font-display mt-2 text-3xl font-extrabold text-[#141414]">
-                      27.35M+
+                      60 FPS
                     </div>
                     <div className="mt-1 text-xs text-[#6B6B66]">
-                      2,959 uploads · 20+ languages
+                      Three.js P2P + Next.js + Shopify
                     </div>
                   </div>
                   <div className="rounded-2xl border-2 border-[#141414] bg-[#EEF0FF] p-5">
@@ -241,7 +241,7 @@ export function ProcessStage() {
                   </span>
                 </div>
                 <p className="mt-2 text-xs font-semibold text-[#141414]">
-                  feat(systems): offline inference, Shopify DNS &amp; 20-dialect audio
+                  feat(systems): offline inference, Shopify DNS &amp; WebGL P2P
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-3 font-mono-tech text-[10px] text-[#11823C]">
                   <span>✓ Typecheck 0 errors</span>

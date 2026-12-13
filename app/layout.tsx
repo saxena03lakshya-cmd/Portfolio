@@ -26,11 +26,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Lakshya Saxena · Full-Stack Developer & AI Systems Engineer",
   description:
-    "Lakshya Saxena (LS) — Full-Stack Developer at APEX Fashion Lab, offline AI systems builder (FRIDAY, WardGuard), and AI Audio Producer with 27.35M+ views.",
+    "Lakshya Saxena (LS) — Full-Stack Developer at APEX Fashion Lab, offline AI systems builder (FRIDAY, WardGuard), and B.Tech CSE student at PWIOI.",
   openGraph: {
     title: "Lakshya Saxena · Full-Stack Developer & AI Systems Engineer",
     description:
-      "I build AI systems, ship full-stack products & scale generative sound to 27.35M+ views.",
+      "I build offline AI systems, ship full-stack products & engineer 3D web experiences.",
     type: "website",
   },
 };
@@ -45,11 +45,11 @@ export default function RootLayout({
     "@type": "Person",
     name: PROFILE.name,
     alternateName: "LS",
-    jobTitle: "Full-Stack Developer & AI Audio Engineer",
+    jobTitle: "Full-Stack Developer & AI Systems Engineer",
     email: PROFILE.email,
     telephone: PROFILE.phone,
     url: PROFILE.github,
-    sameAs: [PROFILE.linkedin, PROFILE.github, PROFILE.youtubeNanu, PROFILE.youtubeVibes],
+    sameAs: [PROFILE.linkedin, PROFILE.github],
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: PROFILE.education.institution,

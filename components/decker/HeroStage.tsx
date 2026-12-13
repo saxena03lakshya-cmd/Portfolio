@@ -7,9 +7,9 @@ const CODE_RAMP = " .:-=+*#%@";
 
 const FLOATING_GLYPHS = [
   { text: "whisper.cpp", x: "8%", y: "22%", rot: -8 },
-  { text: "27.35M+ views", x: "78%", y: "20%", rot: 6 },
+  { text: "5,000+ Vitest", x: "78%", y: "20%", rot: 6 },
   { text: "Ollama // 7B", x: "11%", y: "52%", rot: 4 },
-  { text: "Suno AI · 20+ langs", x: "76%", y: "48%", rot: -5 },
+  { text: "PeerJS · WebRTC", x: "76%", y: "48%", rot: -5 },
   { text: "Next.js 16", x: "14%", y: "78%", rot: -6 },
   { text: "Three.js · GLSL", x: "74%", y: "76%", rot: 7 },
   { text: "Shopify Liquid", x: "24%", y: "34%", rot: 3 },
@@ -170,11 +170,11 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
         <h1 className="font-display text-[clamp(36px,5.2vw,66px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-[#141414]">
           I build AI systems,
           <br />
-          <span className="text-[#8C8C87]">ship code &amp; scale sound.</span>
+          <span className="text-[#8C8C87]">ship code &amp; 3D web.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#6B6B66] sm:text-base">
           Full-Stack Developer at <strong className="font-semibold text-[#141414]">APEX Fashion Lab</strong>{" "}
-          · AI Audio Producer (<strong className="font-semibold text-[#141414]">27.35M+</strong> views), still hands-on.
+          · Offline AI &amp; WebGL Engineer, still hands-on.
         </p>
       </div>
 

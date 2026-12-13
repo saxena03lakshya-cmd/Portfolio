@@ -31,26 +31,26 @@ const STAGES = [
   {
     id: "g3",
     num: "03",
-    title: "20+ dialect localization",
-    question: "“Does generative audio sound native?”",
-    metric: "18.1M Shorts",
+    title: "3D WebGL & P2P multiplayer",
+    question: "“Can multiplayer 3D run with zero servers?”",
+    metric: "60fps P2P",
     badgeClass: "keycap-red",
     x: 520,
     y: 105,
     detail:
-      "Adapted one high-performing Shorts format into 20+ Indian languages (Rajasthani 1.71M, Haryanvi 1.52M, Nagpuri 792K, Malayalam 787K, Telugu 728K).",
+      "Built Skateboard Arena in Three.js 0.174 and PeerJS WebRTC data channels—delivering real-time multiplayer browser skating with $0 server cost.",
   },
   {
     id: "g4",
     num: "04",
-    title: "Compound channel scale",
-    question: "“Can a daily pipeline sustain momentum?”",
-    metric: "27.35M+ Views",
+    title: "Enterprise & academic rigor",
+    question: "“Do systems hold up under constraints?”",
+    metric: "100+ DSA · 8.0 CGPA",
     badgeClass: "keycap-green",
     x: 750,
     y: 42,
     detail:
-      "Scaled Nanu Sonic Tones & Vibes Tones India to 2,959 uploads (~6/day), 38.3K+ subscribers, 49 uploads >100K views, and 3.57M during Rongali Bihu 2026.",
+      "Shipped FileGuard (5-format SQL error classifier), Clinic Management System (Tomcat/MySQL), 100+ HackerRank problems, and Google Student Ambassador leadership.",
   },
 ];
 
@@ -73,8 +73,8 @@ export function GrowthSection() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[#6B6B66] sm:text-base lg:col-span-6">
-            I engineer across the full loop—from deterministic local models and production Shopify
-            infrastructure to 20-language audio pipelines where real numbers prove whether the system works.
+            I engineer across the full loop—from deterministic local AI models and production Shopify
+            infrastructure to Java/SQL backends and WebGL multiplayer systems verified by hard tests.
           </p>
         </div>
 

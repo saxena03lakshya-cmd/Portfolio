@@ -52,7 +52,7 @@ export interface ChessPieceProject {
 export interface ArsenalRow {
   index: string;
   name: string;
-  category: "AI & VOICE" | "DEVELOPMENT" | "3D & CREATIVE" | "AUDIO & GROWTH";
+  category: "AI & VOICE" | "DEVELOPMENT" | "3D & CREATIVE" | "SYSTEMS & OPS";
   spec: string;
   proof: string;
 }
@@ -73,7 +73,7 @@ export const PROFILE = {
   name: "Lakshya Saxena",
   monogram: "LS",
   tagline: "Every move was deliberate.",
-  positioning: "I build offline AI systems, full-stack commerce & 27.35M+ views of generative sound.",
+  positioning: "I build offline AI systems, full-stack commerce & 3D web experiences.",
   roleShort: "FULL-STACK & AI SYSTEMS",
   city: "BENGALURU / INDIA · UAE READY",
   email: "lakshya03saxena@gmail.com",
@@ -81,8 +81,6 @@ export const PROFILE = {
   githubUsername: "saxena03lakshya-cmd",
   github: "https://github.com/saxena03lakshya-cmd",
   linkedin: "https://www.linkedin.com/in/lakshya-saxena-07a662384/",
-  youtubeNanu: "https://youtube.com/@nanusonictones",
-  youtubeVibes: "https://youtube.com/@vibestonesIndia",
   education: {
     degree: "B.Tech — Computer Science Engineering",
     institution: "PWIOI, Medhavi Skills University",
@@ -101,7 +99,7 @@ export const PROFILE = {
 export const ORIGIN_STORY_BEATS = [
   "01 // Started in Computer Science Engineering at PWIOI, Medhavi Skills University (CGPA 8.0 / 10), grounding in OS, networks, DBMS, and algorithms.",
   "02 // Chose local-first engineering: built FRIDAY (offline macOS voice OS) and co-engineered WardGuard (CPU-only multilingual hospital PII firewall).",
-  "03 // Applied algorithmic cadence to generative audio—scaling Nanu Sonic Tones & Vibes Tones India to 27.35M+ views across 20+ Indian languages.",
+  "03 // Shipped AI Learning Companion (5,000+ automated Vitest cases) and Skateboard Arena (real-time Three.js + PeerJS WebRTC multiplayer).",
   "04 // Now on the Core Tech Team at APEX Fashion Lab, shipping production Shopify & web architectures while leading client technical execution.",
 ];
 
@@ -124,59 +122,25 @@ export const CHESS_MOVES: ChessMoveRole[] = [
     ],
   },
   {
-    id: "move-nanu",
+    id: "move-gsa",
     notation: "2. Nf3",
     square: "f3",
     boardCoords: [5, 2],
-    year: "AUG 2025 – PRESENT",
-    role: "Founder, AI Music Producer & Sound Designer",
-    organization: "Nanu Sonic Tones (YouTube)",
-    location: "Independent Audio Lab",
-    resultMetric: "25,793,938 views · 33.4K subs · 2,169 uploads",
-    summary:
-      "Built a high-cadence multilingual AI dubbing & sound-design pipeline (~6 uploads/day) across 20+ Indian dialects.",
-    highlights: [
-      "Top long-form song 'Tumi Diya Gamusa' reached 996,814 views; top Short (Rajasthani) hit 1,713,440 views.",
-      "Scaled one Shorts format across 20+ dialects (18.1M views) and ran a festival-timed Rongali Bihu 2026 campaign (3.57M views across channels).",
-    ],
-  },
-  {
-    id: "move-vibes",
-    notation: "3. Bb5",
-    square: "b5",
-    boardCoords: [1, 4],
-    year: "AUG 2025 – PRESENT",
-    role: "Founder & AI Audio Producer",
-    organization: "Vibes Tones India (YouTube)",
-    location: "Independent Audio Lab",
-    resultMetric: "1,559,200 views · 4 Bihu songs > 100K views",
-    summary:
-      "Expanded the generative audio playbook into devotional bhakti, stotras, and Assamese festival soundscapes.",
-    highlights: [
-      "Published 113 songs and 677 Shorts (411 devotional uploads totaling 457K views).",
-      "Four Assamese Bihu tracks exceeded 100K views each, led by 'Gamusa Uraai Monor Xur Gaai' (170K).",
-    ],
-  },
-  {
-    id: "move-gsa",
-    notation: "4. O-O",
-    square: "g1",
-    boardCoords: [6, 0],
     year: "2025 – PRESENT",
     role: "Google Student Ambassador",
     organization: "PWIOI · Medhavi Skills University",
     location: "Campus Leadership",
     resultMetric: "Selected via competitive interview · Campus Tech Lead",
     summary:
-      "Castled to strengthen campus builder foundations—leading community workshops, AI prototypes, and peer engineering.",
+      "Representing Google developer ecosystems on campus—leading technical workshops, AI prototypes, and peer engineering sessions.",
     highlights: [
-      "Selected through a competitive interview to represent Google developer programs on campus.",
-      "Organized technical engagement sessions and mentored peers shipping full-stack & AI builds.",
+      "Selected through a competitive interview to spearhead campus developer engagement.",
+      "Organized technical sessions and mentored peers shipping full-stack & AI prototypes.",
     ],
   },
   {
     id: "move-apex",
-    notation: "5. Qd4",
+    notation: "3. Qd4",
     square: "d4",
     boardCoords: [3, 3],
     year: "JUN 2026 – PRESENT",
@@ -185,7 +149,7 @@ export const CHESS_MOVES: ChessMoveRole[] = [
     location: "Bengaluru · Hybrid / Remote",
     resultMetric: "Certificate of Recognition · Core Tech Team",
     summary:
-      "Central command of the board: end-to-end client websites, Shopify Liquid stores, DNS migrations, debugging, and GenAI content pipelines.",
+      "Core operating engineer bridging end-to-end client websites, Shopify Liquid stores, DNS migrations, debugging, and GenAI content pipelines.",
     highlights: [
       "Build and maintain D2C Shopify stores and websites end-to-end, including domain, DNS, and zero-drop URL redirects.",
       "Debug production faults across front-end, back-end, and third-party APIs while serving as client technical point of contact.",
@@ -289,50 +253,50 @@ export const CHESS_PIECES: ChessPieceProject[] = [
     },
   },
   {
-    id: "piece-audio-engine",
+    id: "piece-java-tools",
     pieceRank: "PIECE 03 // THE BISHOP",
     pieceSymbol: "♝",
-    title: "Nanu & Vibes — AI Audio Localization Engine",
-    role: "Founder & AI Audio Producer",
-    stack: ["Suno AI", "AI Vocal Dubbing", "Folk Percussion Mixing", "YouTube SEO", "Native-Script Packaging"],
-    duration: "Aug 2025 – Present",
-    hardResult: "27,353,138 Views · 2,959 Uploads · 20+ Languages",
+    title: "Eclipse Offline AI, FileGuard & Clinic Suite",
+    role: "Java & Systems Developer",
+    stack: ["Java", "Local LLM (Eclipse)", "SQL / MySQL", "Java Servlets & JDBC", "Apache Tomcat"],
+    duration: "2025 – 2026",
+    hardResult: "5-Format SQL Error Scanner · Offline IDE LLM",
     poeticSummary: [
-      "Twenty regional dialects.",
-      "Six releases daily.",
-      "Twenty-seven million listens.",
+      "Local IDE intelligence.",
+      "Structured SQL audits.",
+      "Multi-module Tomcat backends.",
     ],
     context:
-      "Raw generative audio rarely resonates regionally without authentic dialect phrasing, folk percussion balance, and festival timing.",
+      "Enterprise and academic workflows demand reliable offline developer tooling, structured file validation, and resilient relational web applications.",
     architecture:
-      "Built a repeatable daily production workflow: trend/festival calendar modeling -> native-script lyric writing -> multi-take Suno AI vocal & dhol/pepa instrumentation -> loudness mastering -> native-script metadata across 20+ Indian languages.",
+      "Built and shipped an Eclipse IDE plugin running a local language model completely offline within hardware limits, `FileGuard` (scanning CSV, JSON, XML, PDF, and DOCX files and logging Critical/Warning/Info diagnostics in SQL), and a multi-module `Clinic Management System` on Apache Tomcat, JDBC, and MySQL.",
     impact:
-      "Scaled Nanu Sonic Tones (25.79M+ views) and Vibes Tones India (1.56M+ views) to 38,330+ subscribers, 49 uploads >100K views, 10 >500K, and 1.71M on the top Rajasthani Short.",
+      "Delivered zero-cloud IDE assistance, automated multi-format data auditing, and production-configured Tomcat/MySQL deployment workflows.",
     views: [
       {
-        tab: "01 / OVERVIEW",
-        specLabel: "DUAL-CHANNEL SCALE",
-        telemetry: "27.35M+ VIEWS · 38.3K SUBS · 423 SONGS + 2,536 SHORTS",
-        visualFocus: "Sustained ~6 uploads/day cadence across kids, folk, and devotional catalogs.",
+        tab: "01 / ECLIPSE AI",
+        specLabel: "OFFLINE IDE PLUGIN",
+        telemetry: "JAVA · LOCAL LLM · ZERO NETWORK CALLS",
+        visualFocus: "Runs local model inference inside Eclipse under constrained hardware budgets.",
       },
       {
-        tab: "02 / LOCALIZATION",
-        specLabel: "20+ INDIC LANGUAGES",
-        telemetry: "RAJASTHANI 1.71M · HARYANVI 1.52M · ASSAMESE 996.8K",
-        visualFocus: "One winning Shorts format adapted natively across 20+ dialects for 18.1M views.",
+        tab: "02 / FILEGUARD",
+        specLabel: "5-FORMAT ERROR ENGINE",
+        telemetry: "CSV · JSON · XML · PDF · DOCX -> SQL",
+        visualFocus: "Classifies anomalies by Critical / Warning / Info severity onto a SQL dashboard.",
       },
       {
-        tab: "03 / CAMPAIGNS",
-        specLabel: "DATA-TIMED WINDOWS",
-        telemetry: "RONGALI BIHU 2026: 3.57M · ZUBEEN TRIBUTE: 1.68M",
-        visualFocus: "9 of the top 10 long-form songs landed cleanly inside the festival window.",
+        tab: "03 / CLINIC SUITE",
+        specLabel: "SERVLETS & MYSQL",
+        telemetry: "JAVA SERVLETS · JDBC · APACHE TOMCAT",
+        visualFocus: "Multi-module relational web app managing server, connection pools & schemas.",
       },
     ],
     image: "/images/portrait-stone.jpg",
     accentHue: [0.17, 0.29, 1.0],
     links: {
-      live: "https://youtube.com/@nanusonictones",
-      label: "Visit @nanusonictones",
+      repo: "https://github.com/saxena03lakshya-cmd",
+      label: "Explore GitHub Repos",
     },
   },
   {
@@ -443,10 +407,10 @@ export const ARSENAL_INDEX: ArsenalRow[] = [
   },
   {
     index: "02 / 12",
-    name: "AI Audio, Dubbing & Suno Pipelines",
-    category: "AUDIO & GROWTH",
-    spec: "Suno AI · Lip-Sync · Dhol/Pepa Sound Design · Loudness Mixing",
-    proof: "27.35M+ views & 2,959 releases across 20+ Indian languages.",
+    name: "Deterministic AI State Machines",
+    category: "AI & VOICE",
+    spec: "Zod Schemas · XML Input Sanitization · Fallback Evaluators",
+    proof: "5,000+ Vitest assertions on AI Learning Companion.",
   },
   {
     index: "03 / 12",
@@ -506,24 +470,24 @@ export const ARSENAL_INDEX: ArsenalRow[] = [
   },
   {
     index: "11 / 12",
-    name: "YouTube SEO & Festival Distribution",
-    category: "AUDIO & GROWTH",
-    spec: "Multilingual Metadata · Native-Script Titles · Cohort Timing",
-    proof: "3.57M Rongali Bihu 2026 campaign; 49 uploads > 100K views.",
+    name: "Multi-Format Parsing & Diagnostics",
+    category: "SYSTEMS & OPS",
+    spec: "CSV · JSON · XML · PDF · DOCX -> SQL Severity Dashboards",
+    proof: "Built FileGuard error detection & classification platform in Java & SQL.",
   },
   {
     index: "12 / 12",
     name: "Founder Ops & Campus Leadership",
-    category: "AUDIO & GROWTH",
+    category: "SYSTEMS & OPS",
     spec: "Stakeholder Ops · Client Handling · Technical Advocacy",
     proof: "ZUZUVI Founder's Office, APEX Core Tech, Google Student Ambassador.",
   },
 ];
 
 export const TROPHY_NUMBERS = [
-  { value: 27.35, suffix: "M+", decimals: 2, label: "AI AUDIO VIEWS ACROSS 2 CHANNELS" },
-  { value: 2959, suffix: "", decimals: 0, label: "VIDEOS & SHORTS SHIPPED (~6 / DAY)" },
-  { value: 20, suffix: "+", decimals: 0, label: "INDIAN LANGUAGES & DIALECTS LOCALIZED" },
+  { value: 5000, suffix: "+", decimals: 0, label: "AUTOMATED VITEST FUZZ & STATE CASES" },
+  { value: 100, suffix: "+", decimals: 0, label: "HACKERRANK ALGORITHMIC CHALLENGES" },
+  { value: 8.0, suffix: "/10", decimals: 1, label: "B.TECH CSE CGPA · PWIOI MEDHAVI" },
 ];
 
 export const TROPHY_MARQUEE = [
@@ -531,19 +495,19 @@ export const TROPHY_MARQUEE = [
   "PWIOI · MEDHAVI SKILLS UNIVERSITY",
   "GOOGLE STUDENT AMBASSADOR",
   "YUGAANTAR DEVFORGE · WARDGUARD",
-  "NANU SONIC TONES (25.79M)",
-  "VIBES TONES INDIA (1.56M)",
+  "AI LEARNING COMPANION",
+  "SKATEBOARD ARENA 3D",
   "ZUZUVI FOUNDER'S OFFICE",
   "CYFRIN UPDRAFT BLOCKCHAIN",
   "HACKERRANK 100+ CHALLENGES",
 ];
 
 export const HUD_BRAIN_TASKS = [
-  { task: "Suno AI 20-Dialect Dubbing Pipeline", state: "RUNNING · 6 ASSETS/DAY" },
   { task: "APEX Shopify & DNS Cutovers", state: "PRODUCTION · ACTIVE" },
   { task: "FRIDAY whisper.cpp + Ollama Local Brain", state: "IDLE · READY ON F5" },
   { task: "B.Tech CSE — OS, DBMS, Networks", state: "IN PROGRESS · 8.0 CGPA" },
   { task: "WardGuard CPU-Only Privacy Engine", state: "CONTRACT OK · M4" },
+  { task: "AI Learning Companion Socratic FSM", state: "5,000+ TESTS PASS" },
 ];
 
 export const HUD_TOOLS = [
@@ -554,7 +518,7 @@ export const HUD_TOOLS = [
   "whisper.cpp",
   "Kokoro ONNX",
   "Google Gemini",
-  "Suno AI",
+  "PeerJS WebRTC",
   "Shopify Liquid",
   "Java / Tomcat",
   "MySQL",

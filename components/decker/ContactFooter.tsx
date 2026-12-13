@@ -123,8 +123,8 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
             {[
               { label: "LinkedIn ↗", href: PROFILE.linkedin, rot: "-3deg" },
               { label: "GitHub ↗", href: PROFILE.github, rot: "2deg" },
-              { label: "Nanu Sonic Tones ↗", href: PROFILE.youtubeNanu, rot: "-2deg" },
-              { label: "Vibes Tones India ↗", href: PROFILE.youtubeVibes, rot: "3deg" },
+              { label: "AI Tutor Demo ↗", href: "https://ai-learning-companion-lilac.vercel.app", rot: "-2deg" },
+              { label: "Skateboard Arena ↗", href: "https://saxena03lakshya-cmd.github.io/Skateboard-Arena/", rot: "3deg" },
             ].map((item) => (
               <a
                 key={item.href}

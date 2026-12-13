@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Disc3, Mic, Terminal } from "lucide-react";
+import { Check, Mic, ShieldCheck, Terminal } from "lucide-react";
 
 const VOICE_TABS = [
   { id: "listen", label: "Listen", detail: "whisper.cpp · ggml-small.en-q5_1 (0% cloud)" },
@@ -11,24 +11,43 @@ const VOICE_TABS = [
 
 const SHIP_STAGES = ["01 Design", "02 React", "03 Git", "04 PR"];
 
-const DIALECT_TRACKS = [
-  { lang: "Rajasthani", views: "1.71M", title: "Cute Baby Singing — Mummy Babu Geet", bars: [42, 78, 95, 64, 88, 52, 91, 68] },
-  { lang: "Haryanvi", views: "1.52M", title: "Haryanvi Baby Singing Song 2026", bars: [65, 84, 58, 92, 76, 89, 60, 74] },
-  { lang: "Assamese", views: "996.8K", title: "Tumi Diya Gamusa — Bihu Special", bars: [55, 92, 72, 85, 96, 68, 82, 60] },
-  { lang: "Nagpuri", views: "792K", title: "Jharkhand Baby Song — Nagpuri", bars: [48, 70, 86, 62, 79, 90, 56, 72] },
-  { lang: "Malayalam", views: "787K", title: "Malayalam Kunju Pattu", bars: [62, 75, 88, 70, 84, 65, 93, 58] },
+const PRIVACY_MODULES = [
+  {
+    mod: "Verhoeff",
+    badge: "0 Leaks",
+    title: "Aadhaar, ABHA, UHID & PAN Redactor",
+    bars: [78, 92, 65, 88, 95, 72, 84, 90],
+  },
+  {
+    mod: "FHIR R4",
+    badge: "Multi-Format",
+    title: "CSV, TSV, JSON & Base64 Sanitizer",
+    bars: [64, 85, 76, 94, 70, 88, 68, 82],
+  },
+  {
+    mod: "HMAC Shift",
+    badge: "0 Merges",
+    title: "Per-Patient PSN-XXXXXX Date Shifting",
+    bars: [88, 72, 95, 80, 91, 66, 86, 74],
+  },
+  {
+    mod: "Hinglish NLP",
+    badge: "CPU-Only",
+    title: "English, Hindi & Hinglish Clinical Notes",
+    bars: [70, 86, 62, 90, 79, 94, 68, 84],
+  },
 ];
 
 /**
  * deckerj.com #ai 4-card Craft & AI Bento Grid:
- * 01 Native/Offline Voice HUD · 02 3D & Shaders Toggle · 03 Design->Code->Git->PR · 04 Suno AI Dialect Lab
+ * 01 Native/Offline Voice HUD · 02 3D & Shaders Toggle · 03 Design->Code->Git->PR · 04 WardGuard Privacy Firewall
  */
 export function AiCraftBento() {
   const [voiceTab, setVoiceTab] = useState(0);
   const [triedVoice, setTriedVoice] = useState(false);
   const [switchOn, setSwitchOn] = useState(true);
   const [shipStage, setShipStage] = useState(0);
-  const [dialectIdx, setDialectIdx] = useState(0);
+  const [moduleIdx, setModuleIdx] = useState(0);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -37,7 +56,7 @@ export function AiCraftBento() {
     return () => clearInterval(id);
   }, []);
 
-  const currentDialect = DIALECT_TRACKS[dialectIdx];
+  const currentMod = PRIVACY_MODULES[moduleIdx];
 
   return (
     <section id="ai" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
@@ -279,33 +298,33 @@ export function AiCraftBento() {
             </div>
           </article>
 
-          {/* Card 04: Multilingual AI Audio Lab (aiFeel) */}
+          {/* Card 04: WardGuard Clinical Privacy Firewall (aiFeel) */}
           <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "2deg" }}>
-                  Suno AI · 20+ Langs
+                  WardGuard · Yugaantar
                 </span>
                 <span className="keycap keycap-blue px-3 py-1 font-mono-tech text-[11px] font-bold">
-                  {currentDialect.views} views
+                  {currentMod.badge}
                 </span>
               </div>
 
-              {/* Dialect Switcher + Animated Spectrum Bars */}
+              {/* Module Switcher + Telemetry Bars */}
               <div className="my-auto space-y-4">
                 <div className="flex flex-wrap gap-1.5">
-                  {DIALECT_TRACKS.map((tr, idx) => (
+                  {PRIVACY_MODULES.map((m, idx) => (
                     <button
-                      key={tr.lang}
+                      key={m.mod}
                       type="button"
-                      onClick={() => setDialectIdx(idx)}
+                      onClick={() => setModuleIdx(idx)}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
-                        dialectIdx === idx
+                        moduleIdx === idx
                           ? "bg-[#141414] text-white"
                           : "bg-[#F5F5F3] text-[#6B6B66] hover:text-[#141414]"
                       }`}
                     >
-                      {tr.lang}
+                      {m.mod}
                     </button>
                   ))}
                 </div>
@@ -313,15 +332,15 @@ export function AiCraftBento() {
                 <div className="flex items-end justify-between gap-4 rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5 font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase">
-                      <Disc3 className="h-3.5 w-3.5" />
-                      {currentDialect.lang} RELEASE
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      {currentMod.mod} LAYER
                     </div>
                     <div className="font-display text-base font-bold text-[#141414]">
-                      {currentDialect.title}
+                      {currentMod.title}
                     </div>
                   </div>
                   <div className="flex h-12 items-end gap-1">
-                    {currentDialect.bars.map((h, i) => (
+                    {currentMod.bars.map((h, i) => (
                       <span
                         key={i}
                         className="w-1.5 rounded-full bg-[#1F3DFF] transition-all duration-300"
@@ -333,17 +352,17 @@ export function AiCraftBento() {
               </div>
 
               <div className="font-mono-tech text-center text-[10px] tracking-widest text-[#8C8C87] uppercase">
-                2,959 UPLOADS · 38.3K SUBS · 49 RELEASES &gt; 100K VIEWS
+                CONTRACT OK · 100% CLINICAL TELEMETRY KEPT · ZERO LLM CLOUD
               </div>
             </div>
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
                 <h3 className="font-display text-xl font-bold text-[#141414]">
-                  Generative audio at cultural scale.
+                  CPU-only multilingual privacy engine.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
-                  Repeatable lyrics → AI vocals → regional percussion → loudness mastering pipeline across 20+ dialects.
+                  Sanitizes FHIR R4, CSV, JSON &amp; Hinglish clinical notes with SHA-256 audit manifests.
                 </p>
               </div>
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">04</small>

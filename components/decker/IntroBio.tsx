@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, Cpu, Disc3, Headphones, Rocket } from "lucide-react";
+import { Building2, Cpu, GraduationCap, Headphones, Rocket, ShieldCheck } from "lucide-react";
 
 interface ChipDetail {
   id: string;
@@ -15,10 +15,10 @@ const CHIP_FACTS: Record<string, ChipDetail> = {
     label: "APEX Fashion Lab · Core Tech Team",
     fact: "Building end-to-end Shopify storefronts, DNS & redirect migrations, production debugging & GenAI content pipelines. Awarded Certificate of Recognition.",
   },
-  nanu: {
-    id: "nanu",
-    label: "Nanu Sonic Tones & Vibes Tones India",
-    fact: "Two self-built YouTube channels reaching 27,353,138 views & 38,330+ subscribers across 2,959 uploads in 20+ Indian languages.",
+  pwioi: {
+    id: "pwioi",
+    label: "PWIOI, Medhavi Skills University · B.Tech CSE",
+    fact: "B.Tech Computer Science Engineering (2025–2029, CGPA 8.0/10) and Google Student Ambassador leading campus developer engagement.",
   },
   zuzuvi: {
     id: "zuzuvi",
@@ -27,12 +27,12 @@ const CHIP_FACTS: Record<string, ChipDetail> = {
   },
   listen: {
     id: "listen",
-    label: "Listen · Offline Voice & Regional Nuance",
-    fact: "From whisper.cpp local speech-to-text on macOS (FRIDAY) to crafting native-dialect hooks across 20+ Indic languages.",
+    label: "Listen · Offline Voice Systems",
+    fact: "Engineered FRIDAY with whisper.cpp local speech-to-text, Ollama reasoning, and Kokoro ONNX voice synthesis running offline on macOS.",
   },
   build: {
     id: "build",
-    label: "Build · Deterministic Systems",
+    label: "Build · Deterministic AI & Privacy",
     fact: "Co-engineered WardGuard (CPU-only multilingual clinical PII firewall, CONTRACT OK) and AI Learning Companion (5,000+ Vitest cases).",
   },
   ship: {
@@ -42,8 +42,8 @@ const CHIP_FACTS: Record<string, ChipDetail> = {
   },
   scale: {
     id: "scale",
-    label: "27.35M+ Listeners Worldwide",
-    fact: "49 uploads passed 100K views, 10 passed 500K, top Short hit 1.71M (Rajasthani), and top song reached 996.8K (Assamese).",
+    label: "5,000+ Automated Test Cases",
+    fact: "Verified AI Learning Companion across 5 Vitest suites covering 5,000+ state, fuzz, logical, and API timeout assertions.",
   },
 };
 
@@ -78,17 +78,17 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               <Building2 className="h-4 w-4 text-[#1F3DFF]" />
               APEX Fashion Lab
             </button>{" "}
-            and run{" "}
+            and study CSE at{" "}
             <button
               type="button"
               onClick={() => {
-                setActiveFact(CHIP_FACTS.nanu);
-                onOpenCaseStudy?.("piece-audio-engine");
+                setActiveFact(CHIP_FACTS.pwioi);
+                onOpenCaseStudy?.("piece-wardguard");
               }}
               className="keycap mx-1 inline-flex h-10 rotate-1 px-4 text-base font-bold text-[#141414] hover:rotate-0"
             >
-              <Disc3 className="h-4 w-4 text-[#1F3DFF]" />
-              Nanu Sonic Tones
+              <GraduationCap className="h-4 w-4 text-[#1F3DFF]" />
+              PWIOI · Google Ambassador
             </button>
             ,{" "}
             <span className="text-[#8C8C87]">
@@ -115,7 +115,7 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               <Headphones className="mr-1.5 h-4 w-4 text-[#1F3DFF]" />
               listen
             </button>{" "}
-            <span className="text-[#8C8C87]">to users &amp; pipelines,</span>
+            <span className="text-[#8C8C87]">to users &amp; constraints,</span>
           </span>
 
           <span className="mt-2 block">
@@ -142,19 +142,20 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               <Rocket className="h-4 w-4" />
               ship
             </button>{" "}
-            <span className="text-[#8C8C87]">the AI &amp; the full-stack code</span>
+            <span className="text-[#8C8C87]">offline AI &amp; full-stack code</span>
           </span>
 
           <span className="mt-2 block">
-            <span className="text-[#8C8C87]">to</span>{" "}
+            <span className="text-[#8C8C87]">with</span>{" "}
             <button
               type="button"
               onClick={() => setActiveFact(CHIP_FACTS.scale)}
               className="keycap keycap-green mx-1 inline-flex h-11 rotate-2 px-5 text-lg font-bold hover:rotate-0"
             >
-              27.35M+
+              <ShieldCheck className="h-4 w-4" />
+              5,000+
             </button>{" "}
-            <span className="text-[#8C8C87]">listeners worldwide.</span>
+            <span className="text-[#8C8C87]">verified test assertions.</span>
           </span>
         </h2>
 

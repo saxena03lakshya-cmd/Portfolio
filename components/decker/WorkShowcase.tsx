@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { CHESS_PIECES, ChessPieceProject } from "@/content/content";
 
-type FilterCat = "All" | "AI & Systems" | "Full-Stack" | "Audio & 3D";
+type FilterCat = "All" | "AI & Systems" | "Full-Stack" | "Java & 3D";
 
 function matchesFilter(piece: ChessPieceProject, filter: FilterCat): boolean {
   if (filter === "All") return true;
@@ -15,7 +15,7 @@ function matchesFilter(piece: ChessPieceProject, filter: FilterCat): boolean {
   if (filter === "Full-Stack") {
     return piece.id === "piece-learning-companion" || piece.id === "piece-skate-arena" || piece.id === "piece-wardguard";
   }
-  return piece.id === "piece-audio-engine" || piece.id === "piece-skate-arena";
+  return piece.id === "piece-java-tools" || piece.id === "piece-skate-arena";
 }
 
 interface WorkShowcaseProps {
@@ -67,7 +67,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
           </div>
 
           <div className="pill-card inline-flex h-11 w-fit items-center gap-1 p-1">
-            {(["All", "AI & Systems", "Full-Stack", "Audio & 3D"] as const).map((cat) => (
+            {(["All", "AI & Systems", "Full-Stack", "Java & 3D"] as const).map((cat) => (
               <button
                 key={cat}
                 type="button"
