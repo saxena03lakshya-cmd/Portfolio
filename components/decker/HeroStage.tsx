@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 
-const CODE_RAMP = " .:-=+*#%@";
+const CODE_CHARS = ".:-=+*#%@";
 
 const FLOATING_GLYPHS = [
-  { text: "whisper.cpp", x: "8%", y: "22%", rot: -8 },
-  { text: "5,000+ Vitest", x: "78%", y: "20%", rot: 6 },
-  { text: "Ollama // 7B", x: "11%", y: "52%", rot: 4 },
+  { text: "5,000+ Vitest", x: "8%", y: "22%", rot: -8 },
+  { text: "Ollama // 7B", x: "78%", y: "20%", rot: 6 },
+  { text: "whisper.cpp", x: "11%", y: "52%", rot: 4 },
   { text: "PeerJS · WebRTC", x: "76%", y: "48%", rot: -5 },
   { text: "Next.js 16", x: "14%", y: "78%", rot: -6 },
   { text: "Three.js · GLSL", x: "74%", y: "76%", rot: 7 },
@@ -27,23 +27,25 @@ interface HeroStageProps {
 
 /**
  * deckerj.com-inspired Hero Stage:
- * - Floating radial-masked code glyphs
- * - Bricolage Grotesque headline (#141414 + #8c8c87)
- * - Portrait drawn in black-ink-on-white code characters with an interactive
- *   liquid-glass visor lens revealing the optical photograph underneath
- * - Tilted "Hi, I'm LS" speech sticker & formal handwritten arrow callout
+ * - Portrait rendered in crisp pixelated mosaic + #1F3DFF accent pixel blocks
+ * - On hover: cursor drives a pixel-dissolve & liquid-glass spotlight making the
+ *   sharp optical portrait clearly visible inside the hovered region
+ * - Tilted "Hi, I'm LS" speech sticker with tactile waving-hand SVG & formal arrow callout
  */
 export function HeroStage({ onScrollDown }: HeroStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const stippleCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pixelCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pointerRef = useRef({ x: 0.5, y: 0.42, active: false, tx: 0.5, ty: 0.42 });
+
   const [portraitIdx, setPortraitIdx] = useState(0);
   const [lensPos, setLensPos] = useState({ x: 50, y: 42, active: false });
+  const [fullReveal, setFullReveal] = useState(false);
   const [saidHi, setSaidHi] = useState(false);
 
   const portraitSrc = PORTRAITS[portraitIdx].src;
 
   useEffect(() => {
-    const canvas = stippleCanvasRef.current;
+    const canvas = pixelCanvasRef.current;
     const stage = stageRef.current;
     if (!canvas || !stage) return;
 
@@ -57,10 +59,18 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
     const img = new Image();
     img.src = portraitSrc;
 
-    const drawStipple = () => {
+    let w = 0;
+    let h = 0;
+    let cols = 0;
+    let rows = 0;
+    const blockSize = 11;
+    let pixels: Uint8ClampedArray | null = null;
+    let rafId = 0;
+
+    const samplePortrait = () => {
       const rect = stage.getBoundingClientRect();
-      const w = Math.max(260, Math.floor(rect.width));
-      const h = Math.max(360, Math.floor(rect.height));
+      w = Math.max(260, Math.floor(rect.width));
+      h = Math.max(360, Math.floor(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = w * dpr;
@@ -71,11 +81,8 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
 
       if (!img.complete || img.naturalWidth === 0) return;
 
-      const cellW = 7;
-      const cellH = 9;
-      const cols = Math.floor(w / cellW);
-      const rows = Math.floor(h / cellH);
-
+      cols = Math.max(18, Math.floor(w / blockSize));
+      rows = Math.max(24, Math.floor(h / blockSize));
       offscreen.width = cols;
       offscreen.height = rows;
 
@@ -90,52 +97,89 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
         sx = (img.naturalWidth - sw) * 0.5;
       } else {
         sh = img.naturalWidth / boxRatio;
-        sy = (img.naturalHeight - sh) * 0.28;
+        sy = (img.naturalHeight - sh) * 0.25;
       }
 
       offCtx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
-      const data = offCtx.getImageData(0, 0, cols, rows).data;
+      pixels = offCtx.getImageData(0, 0, cols, rows).data;
+    };
+
+    img.onload = samplePortrait;
+    const ro = new ResizeObserver(samplePortrait);
+    ro.observe(stage);
+
+    let lastTick = 0;
+    const drawLoop = (now: number) => {
+      rafId = requestAnimationFrame(drawLoop);
+      if (!pixels || !cols || !rows) return;
+      if (now - lastTick < 32) return;
+      lastTick = now;
+
+      const ptr = pointerRef.current;
+      ptr.x += (ptr.tx - ptr.x) * 0.2;
+      ptr.y += (ptr.ty - ptr.y) * 0.2;
 
       ctx.fillStyle = "#F5F5F3";
       ctx.fillRect(0, 0, w, h);
 
+      const pCol = ptr.x * cols;
+      const pRow = ptr.y * rows;
+      const t = now * 0.002;
+
       ctx.font = `600 8px "JetBrains Mono", monospace`;
-      ctx.textBaseline = "middle";
       ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const idx = (r * cols + c) * 4;
-          const lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
-          // Invert so darker regions get denser code glyphs on bright studio paper
-          const darkness = 1 - lum;
-          const charIdx = Math.min(
-            CODE_RAMP.length - 1,
-            Math.max(0, Math.floor(darkness * (CODE_RAMP.length - 1)))
-          );
-          const ch = CODE_RAMP[charIdx];
-          if (ch !== " ") {
-            ctx.fillStyle =
-              darkness > 0.72 && (c + r) % 13 === 0
-                ? "#1F3DFF"
-                : `rgba(20, 20, 20, ${(0.25 + darkness * 0.75).toFixed(2)})`;
-            ctx.fillText(ch, c * cellW + cellW * 0.5, r * cellH + cellH * 0.5);
+          const i = (r * cols + c) * 4;
+          const R = pixels[i];
+          const G = pixels[i + 1];
+          const B = pixels[i + 2];
+          const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+
+          const dist = Math.hypot(c - pCol, r - pRow);
+          const nearRing = ptr.active && dist >= 4.5 && dist <= 9.5;
+          const x = c * blockSize;
+          const y = r * blockSize;
+
+          // Edge pixels around hover ring flicker in Electric Blue (#1F3DFF) + code glyphs
+          if (nearRing && ((c * 7 + r * 11 + Math.floor(t * 4)) % 5 === 0)) {
+            ctx.fillStyle = "#1F3DFF";
+            ctx.fillRect(x + 0.5, y + 0.5, blockSize - 1.5, blockSize - 1.5);
+            const ch = CODE_CHARS[Math.floor((1 - lum) * (CODE_CHARS.length - 1))];
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(ch, x + blockSize * 0.5, y + blockSize * 0.5);
+          } else {
+            // Crisp mosaic pixel tile with subtle 1px gap
+            ctx.fillStyle = `rgb(${R},${G},${B})`;
+            ctx.fillRect(x + 0.5, y + 0.5, blockSize - 1.2, blockSize - 1.2);
           }
         }
       }
     };
 
-    img.onload = drawStipple;
-    const ro = new ResizeObserver(drawStipple);
-    ro.observe(stage);
-    return () => ro.disconnect();
+    rafId = requestAnimationFrame(drawLoop);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [portraitSrc]);
 
   const handleStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = Math.min(92, Math.max(8, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.min(90, Math.max(10, ((e.clientY - rect.top) / rect.height) * 100));
-    setLensPos({ x, y, active: true });
+    const nx = Math.min(0.95, Math.max(0.05, (e.clientX - rect.left) / rect.width));
+    const ny = Math.min(0.95, Math.max(0.05, (e.clientY - rect.top) / rect.height));
+    pointerRef.current.tx = nx;
+    pointerRef.current.ty = ny;
+    pointerRef.current.active = true;
+    setLensPos({ x: nx * 100, y: ny * 100, active: true });
+  };
+
+  const handleStageLeave = () => {
+    pointerRef.current.active = false;
+    setLensPos((p) => ({ ...p, active: false }));
   };
 
   return (
@@ -178,17 +222,26 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
         </p>
       </div>
 
-      {/* Centered Portrait Stage with Stipple Code Canvas + Liquid Glass Lens */}
+      {/* Centered Portrait Stage: Pixelated Mosaic Base + Hover Sharp Reveal Spotlight */}
       <div className="relative z-10 mx-auto mt-6 flex w-full max-w-4xl flex-col items-center px-4">
         <div className="relative flex w-full items-center justify-center">
-          {/* Interactive "Hi, I'm LS" Sticker */}
+          {/* Interactive "Hi, I'm LS" Sticker with Waving Hand SVG */}
           <button
             type="button"
             onClick={() => setSaidHi((prev) => !prev)}
             style={{ ["--kr" as string]: "-6deg" }}
-            className="kick-pill say absolute -top-3 left-3 z-30 cursor-pointer text-sm sm:left-16 md:left-28"
+            className="kick-pill say absolute -top-3 left-3 z-30 cursor-pointer gap-2 text-sm sm:left-16 md:left-28"
           >
-            {saidHi ? "BLR · Open to UAE ✦" : "Hi, I'm LS"}
+            <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none">
+              <path
+                d="M7 13V6.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V12m0-2a1.5 1.5 0 0 1 3 0v5.5a5.5 5.5 0 0 1-5.5 5.5h-1.2a5.5 5.5 0 0 1-4.8-2.8L4.5 13a1.5 1.5 0 0 1 2.6-1.5L7 13Z"
+                fill="#FFD24C"
+                stroke="#141414"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>{saidHi ? "BLR · Open to UAE ✦" : "Hi, I'm LS"}</span>
           </button>
 
           {/* Handwritten Formal Name Callout */}
@@ -200,7 +253,7 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
               </span>
             </div>
             <svg viewBox="0 0 108 44" className="mt-1 h-8 w-20 stroke-[#141414]" fill="none" strokeWidth="2.2">
-              <path d="M98 6C82 26 48 34 8 24m0 0 10-7m-10 7 8 9" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M98 6C82 26 48 34 8 24m0 0 10-7m9 7 8 9" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
 
@@ -208,54 +261,73 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
           <div
             ref={stageRef}
             onPointerMove={handleStageMove}
-            onPointerLeave={() => setLensPos((p) => ({ ...p, active: false }))}
-            className="relative aspect-[1120/1520] w-[min(78vw,340px)] cursor-crosshair overflow-hidden rounded-[36px] border-2 border-[#141414] bg-[#F5F5F3] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px]"
+            onPointerLeave={handleStageLeave}
+            className="group relative aspect-[1120/1520] w-[min(78vw,340px)] cursor-crosshair overflow-hidden rounded-[36px] border-2 border-[#141414] bg-[#F5F5F3] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px]"
           >
-            {/* Base ASCII / Code Stipple Portrait */}
+            {/* Base Pixelated Portrait Canvas */}
             <canvas
-              ref={stippleCanvasRef}
-              aria-label="Portrait of Lakshya Saxena drawn in code characters"
+              ref={pixelCanvasRef}
+              aria-label="Pixelated portrait of Lakshya Saxena"
               className="absolute inset-0 h-full w-full"
             />
 
-            {/* Optical Photo Revealed Inside the Liquid Glass Lens */}
+            {/* Sharp Optical Portrait Revealed on Hover (or Full Toggle) */}
             <div
-              className="pointer-events-none absolute inset-0 transition-[clip-path] duration-150"
+              className="pointer-events-none absolute inset-0 transition-[clip-path,opacity] duration-200 ease-out"
               style={{
-                clipPath: lensPos.active
-                  ? `ellipse(86px 52px at ${lensPos.x}% ${lensPos.y}%)`
-                  : `ellipse(72px 42px at 50% 40%)`,
+                opacity: fullReveal || lensPos.active ? 1 : 0,
+                clipPath: fullReveal
+                  ? "circle(120% at 50% 50%)"
+                  : lensPos.active
+                  ? `circle(92px at ${lensPos.x}% ${lensPos.y}%)`
+                  : `circle(0px at ${lensPos.x}% ${lensPos.y}%)`,
               }}
             >
               <img
                 src={portraitSrc}
                 alt="Lakshya Saxena"
-                className="h-full w-full scale-[1.03] object-cover object-top"
+                className="h-full w-full object-cover object-top"
               />
             </div>
 
-            {/* Liquid Glass Visor Lens Frame */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#141414] bg-white/10 shadow-[inset_0_2px_8px_rgba(255,255,255,0.75),0_10px_28px_rgba(31,61,255,0.22)] transition-all duration-150"
-              style={{
-                left: `${lensPos.active ? lensPos.x : 50}%`,
-                top: `${lensPos.active ? lensPos.y : 40}%`,
-                width: lensPos.active ? 174 : 146,
-                height: lensPos.active ? 104 : 84,
-              }}
-            >
-              <div className="absolute inset-x-4 top-1.5 h-3 rounded-full bg-gradient-to-b from-white/75 to-transparent" />
-            </div>
+            {/* Liquid Glass Hover Lens Ring */}
+            {!fullReveal && lensPos.active && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#141414] bg-white/10 shadow-[inset_0_2px_10px_rgba(255,255,255,0.75),0_12px_30px_rgba(31,61,255,0.28)]"
+                style={{
+                  left: `${lensPos.x}%`,
+                  top: `${lensPos.y}%`,
+                  width: 184,
+                  height: 184,
+                }}
+              >
+                <div className="absolute inset-x-6 top-2 h-4 rounded-full bg-gradient-to-b from-white/65 to-transparent" />
+              </div>
+            )}
 
-            {/* Portrait Switch Pill at Bottom */}
-            <button
-              type="button"
-              onClick={() => setPortraitIdx((i) => (i + 1) % PORTRAITS.length)}
-              className="keycap keycap-dark absolute right-3 bottom-3 z-20 px-3 py-1 font-mono-tech text-[10px] tracking-wider uppercase"
-            >
-              {PORTRAITS[portraitIdx].label} · Swap
-            </button>
+            {/* Top-left Mode Status Pill */}
+            <span className="pointer-events-none absolute top-3 left-3 z-20 rounded-full border border-[#141414]/20 bg-white/85 px-2.5 py-0.5 font-mono-tech text-[10px] font-semibold text-[#141414] backdrop-blur-sm">
+              {fullReveal ? "OPTICAL" : lensPos.active ? "REVEALING" : "PIXELATED · HOVER"}
+            </span>
+
+            {/* Bottom Controls: Toggle Full Reveal + Swap Photo */}
+            <div className="absolute right-3 bottom-3 left-3 z-20 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setFullReveal((v) => !v)}
+                className="keycap px-3 py-1 font-mono-tech text-[10px] font-bold text-[#141414] uppercase"
+              >
+                {fullReveal ? "Pixelate" : "Reveal"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPortraitIdx((i) => (i + 1) % PORTRAITS.length)}
+                className="keycap keycap-dark px-3 py-1 font-mono-tech text-[10px] uppercase"
+              >
+                {PORTRAITS[portraitIdx].label} · Swap
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +339,7 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
           onClick={onScrollDown}
           className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#6B6B66] uppercase transition-colors hover:text-[#1F3DFF]"
         >
-          <span>Move cursor over portrait · Scroll to explore</span>
+          <span>Hover pixelated portrait to reveal · Scroll to explore</span>
           <ArrowDown className="h-3.5 w-3.5" />
         </button>
       </div>
