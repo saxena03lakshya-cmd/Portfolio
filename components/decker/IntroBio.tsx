@@ -1,7 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, Cpu, GraduationCap, Headphones, Rocket, ShieldCheck } from "lucide-react";
+import { Building2, GraduationCap, ShieldCheck } from "lucide-react";
+import {
+  TactileBrainIcon,
+  TactileEarIcon,
+  TactileRocketIcon,
+} from "@/components/decker/DeckerIcons";
 
 interface ChipDetail {
   id: string;
@@ -112,7 +117,7 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               style={{ ["--kr" as string]: "-3deg" }}
               className="kick-pill mx-1 cursor-pointer align-middle"
             >
-              <Headphones className="mr-1.5 h-4 w-4 text-[#1F3DFF]" />
+              <TactileEarIcon className="mr-1.5 h-5 w-5" />
               listen
             </button>{" "}
             <span className="text-[#8C8C87]">to users &amp; constraints,</span>
@@ -125,7 +130,7 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               style={{ ["--kr" as string]: "2deg" }}
               className="kick-pill mx-1 cursor-pointer align-middle"
             >
-              <Cpu className="mr-1.5 h-4 w-4 text-[#1F3DFF]" />
+              <TactileBrainIcon className="mr-1.5 h-5 w-5" />
               think
             </button>{" "}
             <span className="text-[#8C8C87]">systems first,</span>
@@ -139,7 +144,7 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               style={{ ["--kr" as string]: "-2deg" }}
               className="keycap keycap-blue mx-1 inline-flex h-11 -rotate-2 px-5 text-lg font-bold hover:rotate-0"
             >
-              <Rocket className="h-4 w-4" />
+              <TactileRocketIcon className="h-5 w-5" />
               ship
             </button>{" "}
             <span className="text-[#8C8C87]">offline AI &amp; full-stack code</span>

@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BarChart3, Brain, CheckCircle2, Ear, GitPullRequest, Paintbrush } from "lucide-react";
+import { GitPullRequest } from "lucide-react";
+import {
+  TactileBrainIcon,
+  TactileBrushIcon,
+  TactileChartIcon,
+  TactileCheckIcon,
+  TactileEarIcon,
+} from "@/components/decker/DeckerIcons";
 
 const PROCESS_STEPS = [
   {
     id: "listen",
     label: "Listen",
-    icon: Ear,
+    icon: TactileEarIcon,
     badge: "STEP 01 // FIELD & USER TELEMETRY",
     caption: "Interview stakeholders, inspect production logs & model system constraints before touching code.",
     scanPct: 12,
@@ -15,7 +22,7 @@ const PROCESS_STEPS = [
   {
     id: "think",
     label: "Think",
-    icon: Brain,
+    icon: TactileBrainIcon,
     badge: "STEP 02 // DETERMINISTIC ARCHITECTURE",
     caption: "Map failure modes, state machines, Verhoeff/HMAC bounds & latency budgets on paper first.",
     scanPct: 36,
@@ -23,7 +30,7 @@ const PROCESS_STEPS = [
   {
     id: "craft",
     label: "Design & Code",
-    icon: Paintbrush,
+    icon: TactileBrushIcon,
     badge: "STEP 03 // WIREFRAME → RENDER",
     caption: "Build modular Next.js, Java, Python & Three.js interfaces with zero-bloat shaders.",
     scanPct: 68,
@@ -31,7 +38,7 @@ const PROCESS_STEPS = [
   {
     id: "ship",
     label: "Ship",
-    icon: CheckCircle2,
+    icon: TactileCheckIcon,
     badge: "STEP 04 // ZERO-DROP CUTOVER",
     caption: "Verify automated test suites (5,000+ cases), DNS/redirects, and merge cleanly to production.",
     scanPct: 100,
@@ -39,7 +46,7 @@ const PROCESS_STEPS = [
   {
     id: "measure",
     label: "Measure",
-    icon: BarChart3,
+    icon: TactileChartIcon,
     badge: "STEP 05 // TELEMETRY & VERIFICATION",
     caption: "Track real latency, production error logs, and contract tests—then iterate what compounds.",
     scanPct: 100,
