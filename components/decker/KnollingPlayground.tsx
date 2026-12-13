@@ -2,173 +2,215 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { LayoutGrid } from "lucide-react";
 import {
-  Award,
-  BookOpen,
-  Code2,
-  Cpu,
-  Gamepad2,
-  Globe,
-  Laptop,
-  LayoutGrid,
-  Server,
-  ShieldCheck,
-  Terminal,
-  Wrench,
-} from "lucide-react";
+  AppEclipse,
+  AppFigma,
+  AppGitHub,
+  AppNextJs,
+  AppOllama,
+  AppShopify,
+  AppTerminal,
+  AppThreeJs,
+  AppTypeScript,
+  AppVSCode,
+  AppVercel,
+  AppWispr,
+  ItemAirPods,
+  ItemBadgePin,
+  ItemBlackShirt,
+  ItemCoffee,
+  ItemMacBook,
+  ItemNotebook,
+  ItemSkateboard,
+  ItemSunglasses,
+} from "@/components/decker/DeckerIcons";
 
-interface KnollItem {
+interface KnollEntry {
   id: string;
   label: string;
   tag: string;
   note: string;
-  icon: React.ComponentType<{ className?: string }>;
+  renderIcon: () => React.ReactNode;
   scatter: { x: number; y: number; r: number };
-  tint: string;
 }
 
-const ITEMS_SET: KnollItem[] = [
+const ITEMS_SET: KnollEntry[] = [
+  {
+    id: "k-shirt",
+    label: "Black shirt",
+    tag: "the uniform",
+    note: "Go-to studio uniform—seen in the hero portrait.",
+    renderIcon: () => <ItemBlackShirt />,
+    scatter: { x: 8, y: 12, r: -6 },
+  },
+  {
+    id: "k-glasses",
+    label: "Sunglasses",
+    tag: "tinted lenses",
+    note: "Yes, the ones from the portrait.",
+    renderIcon: () => <ItemSunglasses />,
+    scatter: { x: 31, y: 10, r: 5 },
+  },
   {
     id: "k-mac",
-    label: "macOS · FRIDAY",
-    tag: "F5 Daemon",
-    note: "Built a local offline voice assistant running whisper.cpp, Ollama & Kokoro ONNX on Mac.",
-    icon: Laptop,
-    scatter: { x: 14, y: 18, r: -6 },
-    tint: "bg-[#EEF0FF] text-[#1F3DFF]",
-  },
-  {
-    id: "k-fileguard",
-    label: "FileGuard + Eclipse AI",
-    tag: "Java · SQL",
-    note: "Built an offline local-LLM Eclipse plugin and a 5-format FileGuard SQL error classifier.",
-    icon: Terminal,
-    scatter: { x: 42, y: 12, r: 5 },
-    tint: "bg-[#E9FBF0] text-[#11823C]",
-  },
-  {
-    id: "k-pw",
-    label: "PWIOI · B.Tech",
-    tag: "CGPA 8.0",
-    note: "B.Tech Computer Science Engineering (2025–2029): OS, Networks, DBMS, DSA & OOP.",
-    icon: BookOpen,
-    scatter: { x: 70, y: 20, r: -4 },
-    tint: "bg-[#F5F5F3] text-[#141414]",
-  },
-  {
-    id: "k-gsa",
-    label: "Google Ambassador",
-    tag: "Campus Lead",
-    note: "Selected through a competitive interview to lead campus developer workshops & AI sessions.",
-    icon: Globe,
-    scatter: { x: 22, y: 52, r: 4 },
-    tint: "bg-[#EEF0FF] text-[#1F3DFF]",
-  },
-  {
-    id: "k-apex",
-    label: "APEX Recognition",
-    tag: "Core Tech",
-    note: "Awarded Certificate of Recognition at APEX Fashion Lab for D2C engineering & client handling.",
-    icon: Award,
-    scatter: { x: 54, y: 46, r: -7 },
-    tint: "bg-[#FFF3E0] text-[#B45309]",
+    label: "MacBook + FRIDAY",
+    tag: "F5 voice OS",
+    note: "Running whisper.cpp, Ollama & Kokoro ONNX completely offline.",
+    renderIcon: () => <ItemMacBook />,
+    scatter: { x: 55, y: 14, r: -4 },
   },
   {
     id: "k-skate",
-    label: "Skateboard Arena",
+    label: "Skateboard",
     tag: "Three.js P2P",
-    note: "3D multiplayer browser skate park built with Three.js & PeerJS WebRTC.",
-    icon: Gamepad2,
-    scatter: { x: 76, y: 56, r: 6 },
-    tint: "bg-[#F5F5F3] text-[#141414]",
+    note: "Inspiration for Skateboard Arena—multiplayer 3D skating over WebRTC.",
+    renderIcon: () => <ItemSkateboard />,
+    scatter: { x: 76, y: 18, r: 7 },
   },
   {
-    id: "k-ward",
-    label: "WardGuard M4",
-    tag: "CONTRACT OK",
-    note: "Offline CPU-only multilingual clinical PII firewall built at Yugaantar DevForge.",
-    icon: ShieldCheck,
-    scatter: { x: 12, y: 74, r: 3 },
-    tint: "bg-[#E9FBF0] text-[#11823C]",
+    id: "k-coffee",
+    label: "Coffee",
+    tag: "build fuel",
+    note: "Morning & late-night shipping fuel.",
+    renderIcon: () => <ItemCoffee />,
+    scatter: { x: 14, y: 54, r: 4 },
   },
   {
-    id: "k-hr",
-    label: "HackerRank + Cyfrin",
-    tag: "100+ Solved",
-    note: "100+ algorithmic problem-solving challenges + Cyfrin Updraft Blockchain Fundamentals.",
-    icon: Code2,
-    scatter: { x: 46, y: 74, r: -5 },
-    tint: "bg-[#F5F5F3] text-[#141414]",
+    id: "k-airpods",
+    label: "AirPods",
+    tag: "focus mode",
+    note: "Deep-work coding mode.",
+    renderIcon: () => <ItemAirPods />,
+    scatter: { x: 36, y: 56, r: -7 },
+  },
+  {
+    id: "k-notebook",
+    label: "PWIOI Notebook",
+    tag: "CGPA 8.0",
+    note: "B.Tech CSE (2025–2029): OS, Networks, DBMS, DSA & OOP.",
+    renderIcon: () => <ItemNotebook />,
+    scatter: { x: 58, y: 52, r: 5 },
+  },
+  {
+    id: "k-badge",
+    label: "Ambassador Pin",
+    tag: "Google + APEX",
+    note: "Google Student Ambassador & APEX Certificate of Recognition.",
+    renderIcon: () => <ItemBadgePin />,
+    scatter: { x: 78, y: 58, r: -5 },
   },
 ];
 
-const APPS_SET: KnollItem[] = [
+const APPS_SET: KnollEntry[] = [
   {
-    id: "a-next",
-    label: "Next.js 16",
+    id: "a-vscode",
+    label: "VS Code",
+    tag: "daily editor",
+    note: "Where TypeScript, Next.js, and Three.js builds come together.",
+    renderIcon: () => <AppVSCode />,
+    scatter: { x: 7, y: 10, r: -5 },
+  },
+  {
+    id: "a-github",
+    label: "GitHub",
+    tag: "@saxena03",
+    note: "Hosting FRIDAY, WardGuard, AI Learning Companion & Skateboard Arena.",
+    renderIcon: () => <AppGitHub />,
+    scatter: { x: 24, y: 16, r: 4 },
+  },
+  {
+    id: "a-nextjs",
+    label: "Next.js",
     tag: "App Router",
-    note: "Primary React & TypeScript framework powering AI Learning Companion & this portfolio.",
-    icon: Globe,
-    scatter: { x: 14, y: 16, r: -5 },
-    tint: "bg-[#141414] text-white",
+    note: "Server routes, RSC & TypeScript powering production web apps.",
+    renderIcon: () => <AppNextJs />,
+    scatter: { x: 42, y: 10, r: -3 },
+  },
+  {
+    id: "a-ts",
+    label: "TypeScript",
+    tag: "strict types",
+    note: "Paired with Zod schemas and 5,000+ Vitest test cases.",
+    renderIcon: () => <AppTypeScript />,
+    scatter: { x: 60, y: 15, r: 6 },
   },
   {
     id: "a-ollama",
     label: "Ollama",
-    tag: "Local LLMs",
-    note: "Running qwen2.5-coder:7b & llama3.2:3b offline without cloud dependency.",
-    icon: Cpu,
-    scatter: { x: 44, y: 14, r: 6 },
-    tint: "bg-[#EEF0FF] text-[#1F3DFF]",
-  },
-  {
-    id: "a-whisper",
-    label: "whisper.cpp & Kokoro",
-    tag: "Voice Stack",
-    note: "On-device speech-to-text & neural TTS powering FRIDAY with zero cloud latency.",
-    icon: Cpu,
-    scatter: { x: 72, y: 20, r: -4 },
-    tint: "bg-[#E9FBF0] text-[#11823C]",
+    tag: "local LLMs",
+    note: "Running qwen2.5-coder:7b & llama3.2:3b offline with zero API calls.",
+    renderIcon: () => <AppOllama />,
+    scatter: { x: 78, y: 12, r: -6 },
   },
   {
     id: "a-three",
-    label: "Three.js / R3F",
-    tag: "WebGL",
-    note: "Custom GLSL shaders, 3D geometry & interactive browser games.",
-    icon: Wrench,
-    scatter: { x: 20, y: 50, r: 4 },
-    tint: "bg-[#EEF0FF] text-[#1F3DFF]",
+    label: "Three.js",
+    tag: "WebGL / R3F",
+    note: "Custom GLSL shaders, interactive 3D worlds & real-time physics.",
+    renderIcon: () => <AppThreeJs />,
+    scatter: { x: 12, y: 52, r: 5 },
   },
   {
-    id: "a-shop",
-    label: "Shopify Liquid",
-    tag: "D2C Stack",
-    note: "End-to-end storefronts, DNS, and zero-drop URL redirects at APEX.",
-    icon: Server,
-    scatter: { x: 52, y: 48, r: -6 },
-    tint: "bg-[#E9FBF0] text-[#11823C]",
+    id: "a-vercel",
+    label: "Vercel",
+    tag: "deploy on push",
+    note: "Live deployments for AI Learning Companion and web builds.",
+    renderIcon: () => <AppVercel />,
+    scatter: { x: 28, y: 58, r: -4 },
+  },
+  {
+    id: "a-wispr",
+    label: "Wispr Flow",
+    tag: "voice to text",
+    note: "Talk, don't type—paired with local macOS voice workflows.",
+    renderIcon: () => <AppWispr />,
+    scatter: { x: 45, y: 52, r: 4 },
+  },
+  {
+    id: "a-figma",
+    label: "Figma",
+    tag: "where it starts",
+    note: "Layout systems, tokens & component specs before shipping code.",
+    renderIcon: () => <AppFigma />,
+    scatter: { x: 62, y: 56, r: -6 },
+  },
+  {
+    id: "a-shopify",
+    label: "Shopify",
+    tag: "APEX D2C",
+    note: "End-to-end client Liquid stores, DNS & zero-drop migrations.",
+    renderIcon: () => <AppShopify />,
+    scatter: { x: 79, y: 52, r: 5 },
+  },
+  {
+    id: "a-eclipse",
+    label: "Eclipse",
+    tag: "Java + LLM",
+    note: "Built an offline local LLM coding assistant plugin right inside Eclipse.",
+    renderIcon: () => <AppEclipse />,
+    scatter: { x: 20, y: 32, r: -3 },
   },
   {
     id: "a-term",
-    label: "Eclipse & Tomcat",
-    tag: "Java / SQL",
-    note: "Built offline LLM Eclipse plugin, FileGuard SQL scanner & Clinic Management System.",
-    icon: Terminal,
-    scatter: { x: 74, y: 56, r: 5 },
-    tint: "bg-[#F5F5F3] text-[#141414]",
+    label: "Terminal",
+    tag: "Bash / Zsh",
+    note: "Python, Apache Tomcat, MySQL, Git & LaunchAgent automation.",
+    renderIcon: () => <AppTerminal />,
+    scatter: { x: 54, y: 34, r: 3 },
   },
 ];
 
 /**
  * deckerj.com #play Knolling Desk Playground:
- * Toggle Items/Apps, drag cards freely across the dot-matrix board,
- * or flip Auto Layout to snap into a Figma-style blue selection frame.
+ * Rich desk illustrations (Items) & authentic macOS squircle icons (Apps),
+ * draggable across the dot-matrix canvas with Figma Auto Layout snap.
  */
 export function KnollingPlayground() {
   const boardRef = useRef<HTMLDivElement | null>(null);
-  const [dataset, setDataset] = useState<"items" | "apps">("items");
+  const [dataset, setDataset] = useState<"items" | "apps">("apps");
   const [autoLayout, setAutoLayout] = useState(false);
-  const [selectedNote, setSelectedNote] = useState<KnollItem>(ITEMS_SET[0]);
+  const [selectedNote, setSelectedNote] = useState<KnollEntry>(APPS_SET[0]);
 
   const list = dataset === "items" ? ITEMS_SET : APPS_SET;
 
@@ -184,15 +226,15 @@ export function KnollingPlayground() {
             Everything in its place. <span className="text-[#8C8C87]">Mostly.</span>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-[#6B6B66] sm:text-base">
-            Milestones and tools I live in. Drag items around the desk, click one for details, or
-            flip <strong>Auto layout</strong> to tidy up.
+            Objects on my desk and apps in my dock. Switch between <strong>Items</strong> and{" "}
+            <strong>Apps</strong>, drag them around, or flip <strong>Auto layout</strong> to tidy up.
           </p>
         </div>
 
         {/* Dot-Matrix Knolling Board */}
         <div
           ref={boardRef}
-          className="knoll-dots relative mt-10 min-h-[500px] overflow-hidden rounded-[32px] border-2 border-[#141414] p-5 shadow-[0_8px_0_#141414] sm:p-7"
+          className="knoll-dots relative mt-10 min-h-[540px] overflow-hidden rounded-[32px] border-2 border-[#141414] p-5 shadow-[0_8px_0_#141414] sm:p-7"
         >
           {/* Top Controls Bar */}
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
@@ -243,17 +285,17 @@ export function KnollingPlayground() {
 
           {/* Grid / Scattered Stage */}
           <div
-            className={`relative mt-6 min-h-[320px] transition-all duration-500 ${
+            className={`relative mt-6 min-h-[360px] transition-all duration-500 ${
               autoLayout
                 ? "grid grid-cols-2 gap-4 rounded-2xl border-2 border-[#1F3DFF] bg-[#1F3DFF]/[0.03] p-5 sm:grid-cols-3 lg:grid-cols-4"
-                : "h-[340px]"
+                : "h-[380px]"
             }`}
           >
             {/* Figma Selection Bounds Handles when Auto Layout is active */}
             {autoLayout && (
               <>
                 <span className="absolute -top-6 left-0 font-mono-tech text-[10px] font-semibold text-[#1F3DFF]">
-                  Frame / {dataset === "items" ? "Milestones" : "Toolbox"} · auto-grid
+                  Frame / {dataset === "items" ? "Desk Items" : "Apps Dock"} · auto-grid · gap 16
                 </span>
                 <span className="absolute -top-1.5 -left-1.5 h-3 w-3 border-2 border-[#1F3DFF] bg-white" />
                 <span className="absolute -top-1.5 -right-1.5 h-3 w-3 border-2 border-[#1F3DFF] bg-white" />
@@ -263,7 +305,6 @@ export function KnollingPlayground() {
             )}
 
             {list.map((item) => {
-              const Icon = item.icon;
               const isSelected = selectedNote.id === item.id;
               return (
                 <motion.div
@@ -288,20 +329,16 @@ export function KnollingPlayground() {
                           top: `${item.scatter.y}%`,
                         }
                   }
-                  className={`cursor-grab select-none rounded-2xl border-2 bg-white p-3.5 shadow-[0_5px_0_#141414] active:cursor-grabbing ${
-                    isSelected ? "border-[#1F3DFF]" : "border-[#141414]"
-                  } ${autoLayout ? "w-full" : "w-40 sm:w-44"}`}
+                  className={`flex cursor-grab flex-col items-center rounded-2xl border-2 bg-white/95 px-3 py-3 text-center shadow-[0_5px_0_#141414] backdrop-blur-xs select-none active:cursor-grabbing ${
+                    isSelected ? "border-[#1F3DFF] ring-2 ring-[#1F3DFF]/20" : "border-[#141414]"
+                  } ${autoLayout ? "w-full" : "w-32 sm:w-36"}`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`inline-flex rounded-xl p-2 ${item.tint}`}>
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono-tech text-[10px] font-semibold text-[#6B6B66]">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <div className="font-display mt-2.5 text-sm font-bold text-[#141414]">
+                  <div className="flex items-center justify-center">{item.renderIcon()}</div>
+                  <div className="font-display mt-2 text-xs font-bold text-[#141414] sm:text-sm">
                     {item.label}
+                  </div>
+                  <div className="font-mono-tech text-[9px] font-medium text-[#6B6B66]">
+                    {item.tag}
                   </div>
                 </motion.div>
               );
