@@ -222,8 +222,8 @@ export function KnollingPlayground() {
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             About me
           </span>
-          <h2 className="font-display mt-5 text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
-            Everything in its place. <span className="text-[#8C8C87]">Mostly.</span>
+          <h2 className="font-display mt-5 text-[clamp(38px,5.2vw,66px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
+            Everything in its place. <em className="italic text-[#7A7A75]">Mostly.</em>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm text-[#6B6B66] sm:text-base">
             Objects on my desk and apps in my dock. Switch between <strong>Items</strong> and{" "}
@@ -334,7 +334,7 @@ export function KnollingPlayground() {
                   } ${autoLayout ? "w-full" : "w-32 sm:w-36"}`}
                 >
                   <div className="flex items-center justify-center">{item.renderIcon()}</div>
-                  <div className="font-display mt-2 text-xs font-bold text-[#141414] sm:text-sm">
+                  <div className="font-ui mt-2 text-xs font-bold tracking-tight text-[#141414] sm:text-sm">
                     {item.label}
                   </div>
                   <div className="font-mono-tech text-[9px] font-medium text-[#6B6B66]">

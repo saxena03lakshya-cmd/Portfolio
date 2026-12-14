@@ -59,10 +59,10 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
         {/* Header & Filter Bar */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
               Selected work,
               <br />
-              <span className="text-[#8C8C87]">built &amp; shipped.</span>
+              <em className="italic text-[#7A7A75]">built &amp; shipped.</em>
             </h2>
           </div>
 
@@ -123,7 +123,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                     <span>{piece.views[0].specLabel}</span>
                     <span>{piece.views[0].telemetry}</span>
                   </div>
-                  <h3 className="font-display mt-3 text-2xl leading-tight font-extrabold sm:text-3xl">
+                  <h3 className="font-display mt-3 text-3xl leading-tight text-white sm:text-4xl">
                     {piece.title}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-white/75">
@@ -196,7 +196,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   <div className="font-mono-tech text-xs font-semibold text-[#1F3DFF] uppercase">
                     {activePiece.role}
                   </div>
-                  <h3 className="font-display mt-1 text-3xl leading-tight font-extrabold text-[#141414] sm:text-4xl">
+                  <h3 className="font-display mt-1 text-3xl leading-tight text-[#141414] sm:text-5xl">
                     {activePiece.title}
                   </h3>
                   <div className="mt-3 inline-block rounded-full bg-[#EEF0FF] px-3.5 py-1 font-mono-tech text-xs font-semibold text-[#1F3DFF]">

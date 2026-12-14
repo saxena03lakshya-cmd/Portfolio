@@ -211,10 +211,12 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
 
       {/* Centered Display Headline */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-        <h1 className="font-display text-[clamp(36px,5.2vw,66px)] leading-[0.98] font-extrabold tracking-[-0.035em] text-[#141414]">
-          I build AI systems,
+        <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] font-normal tracking-[-0.025em] text-[#141414]">
+          I build <em className="italic text-[#1F3DFF]">AI systems</em>,
           <br />
-          <span className="text-[#8C8C87]">ship code &amp; 3D web.</span>
+          <span className="text-[#7A7A75]">
+            ship code &amp; <em className="italic text-[#141414]">3D web</em>.
+          </span>
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#6B6B66] sm:text-base">
           Full-Stack Developer at <strong className="font-semibold text-[#141414]">APEX Fashion Lab</strong>{" "}
@@ -246,9 +248,9 @@ export function HeroStage({ onScrollDown }: HeroStageProps) {
 
           {/* Handwritten Formal Name Callout */}
           <div className="pointer-events-none absolute top-8 right-2 z-30 hidden rotate-3 text-left sm:right-12 md:block lg:right-24">
-            <div className="font-display text-lg leading-tight font-bold text-[#141414]">
+            <div className="font-display text-2xl leading-tight text-[#141414]">
               Lakshya Saxena
-              <span className="block text-xs font-medium text-[#8C8C87]">
+              <span className="font-ui block text-xs font-medium text-[#7A7A75]">
                 , if we&apos;re being formal
               </span>
             </div>

@@ -61,10 +61,10 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
         {/* Timezones Grid */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h3 className="font-display text-[clamp(28px,3.2vw,44px)] leading-[1.04] font-extrabold tracking-[-0.03em] text-white">
+            <h3 className="font-display text-[clamp(32px,3.8vw,52px)] leading-[1.02] font-normal tracking-[-0.02em] text-white">
               Based in India.
               <br />
-              <span className="text-white/65">
+              <span className="italic text-white/75">
                 Working across Bengaluru, Delhi &amp; Dubai UAE, on their time too.
               </span>
             </h3>
@@ -98,7 +98,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
                   <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
                     {z.city}
                   </div>
-                  <div className="font-display mt-2 text-2xl font-extrabold tracking-tight">
+                  <div className="font-ui mt-2 text-2xl font-bold tracking-tight">
                     {times[idx]}
                   </div>
                   <div className="font-mono-tech mt-1 text-[10px] text-[#1F3DFF]">
@@ -151,8 +151,8 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
 
         {/* Giant Edge-to-Edge Wordmark */}
         <div className="mt-14 select-none overflow-hidden text-center">
-          <div className="font-display text-[clamp(48px,11.5vw,152px)] leading-[0.86] font-extrabold tracking-[-0.045em] text-white">
-            Lakshya Saxena
+          <div className="font-display text-[clamp(52px,12.5vw,168px)] leading-[0.86] font-normal tracking-[-0.03em] text-white">
+            Lakshya <em className="italic">Saxena</em>
           </div>
         </div>
 

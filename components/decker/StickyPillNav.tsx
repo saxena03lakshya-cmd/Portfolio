@@ -65,7 +65,7 @@ export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
         type="button"
         onClick={() => onNavigate("top")}
         aria-label="LS — Back to top"
-        className="pill-card font-display pointer-events-auto inline-flex h-12 w-fit -rotate-3 items-center gap-2.5 justify-self-start px-4 text-xl font-extrabold tracking-tighter text-[#141414] hover:rotate-0"
+        className="pill-card font-ui pointer-events-auto inline-flex h-12 w-fit -rotate-3 items-center gap-2.5 justify-self-start px-4 text-base font-bold tracking-tight text-[#141414] hover:rotate-0"
       >
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1F3DFF] font-mono-tech text-[11px] font-bold text-white">
           LS

@@ -62,8 +62,8 @@ export function AiCraftBento() {
     <section id="ai" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
-            AI, 3D &amp; <span className="text-[#8C8C87]">full-stack craft.</span>
+          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
+            AI, 3D &amp; <em className="italic text-[#7A7A75]">full-stack craft.</em>
           </h2>
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             04 interactive modules
@@ -120,7 +120,7 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
                   Local-first voice &amp; Swift HUD.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
@@ -144,7 +144,7 @@ export function AiCraftBento() {
               </div>
 
               <div className="my-auto text-center">
-                <p className="font-display text-3xl leading-[1.18] font-extrabold tracking-tight text-[#141414] sm:text-4xl">
+                <p className="font-display text-4xl leading-[1.12] font-normal tracking-tight text-[#141414] sm:text-5xl">
                   <span className="block">Every shader</span>
                   <span className="my-1.5 flex items-center justify-center gap-3">
                     <span>here</span>
@@ -187,7 +187,7 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
                   3D worlds &amp; custom GLSL.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
@@ -287,7 +287,7 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
                   From layout to merged PR.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
@@ -335,7 +335,7 @@ export function AiCraftBento() {
                       <ShieldCheck className="h-3.5 w-3.5" />
                       {currentMod.mod} LAYER
                     </div>
-                    <div className="font-display text-base font-bold text-[#141414]">
+                    <div className="font-ui text-sm font-bold text-[#141414]">
                       {currentMod.title}
                     </div>
                   </div>
@@ -358,7 +358,7 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
                   CPU-only multilingual privacy engine.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">

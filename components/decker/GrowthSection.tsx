@@ -68,8 +68,8 @@ export function GrowthSection() {
         {/* Two-Column Header */}
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
-              Growth, <span className="text-[#8C8C87]">end to end.</span>
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
+              Growth, <em className="italic text-[#7A7A75]">end to end.</em>
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-[#6B6B66] sm:text-base lg:col-span-6">
@@ -176,7 +176,7 @@ export function GrowthSection() {
                     <span className="text-[#1F3DFF]">{st.num}</span>
                     <span className="text-[#6B6B66]">{st.metric}</span>
                   </div>
-                  <h3 className="font-display mt-2 text-lg font-bold text-[#141414]">
+                  <h3 className="font-ui mt-2 text-base font-bold tracking-tight text-[#141414]">
                     {st.title}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">{st.question}</p>

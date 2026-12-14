@@ -69,8 +69,8 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
       className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32"
     >
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-8">
-        <h2 className="font-display text-[clamp(28px,4.2vw,54px)] leading-[1.18] font-extrabold tracking-[-0.03em] text-[#141414]">
-          <span className="block text-[clamp(22px,2.8vw,36px)] font-bold text-[#141414]">
+        <h2 className="font-display text-[clamp(34px,4.8vw,64px)] leading-[1.12] font-normal tracking-[-0.02em] text-[#141414]">
+          <span className="font-ui block text-[clamp(18px,2.2vw,26px)] font-semibold tracking-tight text-[#141414]">
             I engineer at{" "}
             <button
               type="button"
@@ -120,7 +120,7 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               <TactileEarIcon className="mr-1.5 h-5 w-5" />
               listen
             </button>{" "}
-            <span className="text-[#8C8C87]">to users &amp; constraints,</span>
+            <span className="italic text-[#7A7A75]">to users &amp; constraints,</span>
           </span>
 
           <span className="mt-2 block">

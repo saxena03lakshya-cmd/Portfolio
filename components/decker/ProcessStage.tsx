@@ -90,10 +90,12 @@ export function ProcessStage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Heading */}
         <div className="text-center">
-          <h2 className="font-display text-[clamp(32px,4.5vw,56px)] leading-[1.02] font-extrabold tracking-[-0.035em] text-[#141414]">
+          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
             Many hats,
             <br />
-            <span className="text-[#8C8C87]">one job:</span> systems that work.
+            <span className="text-[#7A7A75]">
+              one job: <em className="italic text-[#141414]">systems that work.</em>
+            </span>
           </h2>
         </div>
 
@@ -179,7 +181,7 @@ export function ProcessStage() {
                     <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
                       PRODUCTION STACK
                     </div>
-                    <div className="font-display mt-2 text-3xl font-extrabold text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414]">
                       60 FPS
                     </div>
                     <div className="mt-1 text-xs text-[#6B6B66]">
@@ -190,7 +192,7 @@ export function ProcessStage() {
                     <div className="font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase">
                       OFFLINE AI + PRIVACY
                     </div>
-                    <div className="font-display mt-2 text-3xl font-extrabold text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414]">
                       0% Cloud
                     </div>
                     <div className="mt-1 text-xs text-[#6B6B66]">
@@ -201,7 +203,7 @@ export function ProcessStage() {
                     <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
                       SOCRATIC TEST SUITE
                     </div>
-                    <div className="font-display mt-2 text-3xl font-extrabold text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414]">
                       5,000+
                     </div>
                     <div className="mt-1 text-xs text-[#6B6B66]">
