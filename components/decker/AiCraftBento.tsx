@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { Check, Mic, ShieldCheck, Terminal } from "lucide-react";
+
+const Craft3DViewport = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Craft3DViewport),
+  { ssr: false }
+);
 
 const VOICE_TABS = [
   { id: "listen", label: "Listen", detail: "whisper.cpp · ggml-small.en-q5_1 (0% cloud)" },
@@ -143,37 +149,30 @@ export function AiCraftBento() {
                 </span>
               </div>
 
-              <div className="my-auto text-center">
-                <p className="font-display text-4xl leading-[1.12] font-normal tracking-tight text-[#141414] sm:text-5xl">
-                  <span className="block">Every shader</span>
-                  <span className="my-1.5 flex items-center justify-center gap-3">
-                    <span>here</span>
-                    {/* Interactive 3D Tactile Toggle */}
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={switchOn}
-                      onClick={() => setSwitchOn((s) => !s)}
-                      aria-label="Toggle shader mode"
-                      className={`relative inline-flex h-10 w-20 items-center rounded-full border-2 border-[#141414] p-1 transition-colors ${
-                        switchOn ? "bg-[#1F3DFF]" : "bg-[#E8E8E4]"
+              <div className="my-auto flex flex-col items-center gap-3 text-center">
+                <Craft3DViewport wireframe={!switchOn} />
+                <div className="flex items-center justify-center gap-3">
+                  <span className="font-display text-2xl text-[#141414]">
+                    {switchOn ? "Clearcoat Shader" : "CAD Wireframe"}
+                  </span>
+                  {/* Interactive 3D Tactile Toggle */}
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={switchOn}
+                    onClick={() => setSwitchOn((s) => !s)}
+                    aria-label="Toggle 3D shader mode"
+                    className={`relative inline-flex h-8 w-16 items-center rounded-full border-2 border-[#141414] p-0.5 transition-colors ${
+                      switchOn ? "bg-[#1F3DFF]" : "bg-[#E8E8E4]"
+                    }`}
+                  >
+                    <span
+                      className={`h-6 w-6 rounded-full border-2 border-[#141414] bg-white shadow-[0_2px_0_#141414] transition-transform ${
+                        switchOn ? "translate-x-7" : "translate-x-0"
                       }`}
-                    >
-                      <span
-                        className={`h-7 w-7 rounded-full border-2 border-[#141414] bg-white shadow-[0_2px_0_#141414] transition-transform ${
-                          switchOn ? "translate-x-9" : "translate-x-0"
-                        }`}
-                      />
-                    </button>
-                    <span>is</span>
-                  </span>
-                  <span className="block text-[#8C8C87]">
-                    built in{" "}
-                    <span className="inline-block rounded-lg border-2 border-[#141414] bg-[#EEF0FF] px-2.5 py-0.5 text-[#1F3DFF]">
-                      code
-                    </span>
-                  </span>
-                </p>
+                    />
+                  </button>
+                </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-2 font-mono-tech text-[10px] text-[#6B6B66] uppercase">

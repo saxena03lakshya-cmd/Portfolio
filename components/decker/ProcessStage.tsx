@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { GitPullRequest } from "lucide-react";
+
+const Process3DCube = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Process3DCube),
+  { ssr: false }
+);
 import {
   TactileBrainIcon,
   TactileBrushIcon,
@@ -88,10 +94,10 @@ export function ProcessStage() {
       className="bg-[#EEF0FF] py-24 text-[#141414] sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* Heading */}
+        {/* Heading with live 3D spinning keycap cube */}
         <div className="text-center">
           <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
-            Many hats,
+            <Process3DCube /> Many hats,
             <br />
             <span className="text-[#7A7A75]">
               one job: <em className="italic text-[#141414]">systems that work.</em>

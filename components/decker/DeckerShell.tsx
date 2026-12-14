@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Lenis from "lenis";
 import { StickyPillNav } from "@/components/decker/StickyPillNav";
 import { HeroStage } from "@/components/decker/HeroStage";
@@ -11,6 +12,11 @@ import { AiCraftBento } from "@/components/decker/AiCraftBento";
 import { WorkShowcase } from "@/components/decker/WorkShowcase";
 import { KnollingPlayground } from "@/components/decker/KnollingPlayground";
 import { ContactFooter } from "@/components/decker/ContactFooter";
+
+const Hero3DTotem = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Hero3DTotem),
+  { ssr: false }
+);
 
 export function DeckerShell() {
   const lenisRef = useRef<Lenis | null>(null);
@@ -56,7 +62,10 @@ export function DeckerShell() {
       <StickyPillNav onNavigate={scrollToSection} />
 
       <main>
-        <HeroStage onScrollDown={() => scrollToSection("about")} />
+        <HeroStage
+          onScrollDown={() => scrollToSection("about")}
+          rightSlot={<Hero3DTotem />}
+        />
         <IntroBio
           onOpenCaseStudy={(pieceId) => {
             setExternalPieceId(pieceId);
