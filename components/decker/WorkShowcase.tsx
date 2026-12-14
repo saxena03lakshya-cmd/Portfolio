@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { CHESS_PIECES, ChessPieceProject } from "@/content/content";
+import { PixelPortrait } from "@/components/decker/PixelPortrait";
 
 type FilterCat = "All" | "AI & Systems" | "Full-Stack" | "Java & 3D";
 
@@ -204,7 +205,13 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   </div>
                 </div>
 
-                {/* 3-Tab View Switcher */}
+                {/* Pixelated Specimen inside Drawer */}
+                <PixelPortrait
+                  src={activePiece.image}
+                  alt={activePiece.title}
+                  blockSize={12}
+                  className="aspect-[16/8] w-full rounded-2xl border-2 border-[#141414]"
+                />
                 <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-4">
                   <div className="flex flex-wrap gap-1.5">
                     {activePiece.views.map((v, idx) => (
