@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Check, Mic, ShieldCheck, Terminal } from "lucide-react";
+import { Tilt3DCard } from "@/components/decker/Tilt3DCard";
 
 const Craft3DViewport = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Craft3DViewport),
@@ -78,7 +79,7 @@ export function AiCraftBento() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Card 01: Offline Voice & Liquid Glass HUD (aiMob) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-3deg" }}>
@@ -135,10 +136,10 @@ export function AiCraftBento() {
               </div>
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">01</small>
             </div>
-          </article>
+          </Tilt3DCard>
 
           {/* Card 02: 3D & Interactive Shaders (ai3d) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "3deg" }}>
@@ -195,10 +196,10 @@ export function AiCraftBento() {
               </div>
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">02</small>
             </div>
-          </article>
+          </Tilt3DCard>
 
           {/* Card 03: Design -> React -> Git -> PR (aiShip) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-2deg" }}>
@@ -295,10 +296,10 @@ export function AiCraftBento() {
               </div>
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">03</small>
             </div>
-          </article>
+          </Tilt3DCard>
 
           {/* Card 04: WardGuard Clinical Privacy Firewall (aiFeel) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "2deg" }}>
@@ -366,7 +367,7 @@ export function AiCraftBento() {
               </div>
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">04</small>
             </div>
-          </article>
+          </Tilt3DCard>
         </div>
       </div>
     </section>

@@ -457,3 +457,53 @@ export function Footer3DRing() {
     </div>
   );
 }
+
+function CrystalMesh() {
+  const ref = useRef<THREE.Mesh | null>(null);
+  useFrame((_, delta) => {
+    if (!ref.current) return;
+    ref.current.rotation.y += delta * 1.3;
+    ref.current.rotation.x += delta * 0.45;
+  });
+  return (
+    <mesh ref={ref}>
+      <octahedronGeometry args={[0.92, 0]} />
+      <meshPhysicalMaterial
+        color="#1F3DFF"
+        metalness={0.5}
+        roughness={0.08}
+        clearcoat={1}
+        iridescence={0.9}
+      />
+    </mesh>
+  );
+}
+
+/**
+ * Tiny live spinning 3D crystal badge inside StickyPillNav.
+ */
+export function Nav3DCrystal() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  if (reduced) {
+    return (
+      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1F3DFF] font-mono-tech text-[11px] font-bold text-white">
+        LS
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-[#1F3DFF]/10">
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 2.7], fov: 36 }} gl={{ alpha: true, antialias: true }}>
+        <ambientLight intensity={0.8} />
+        <directionalLight position={[3, 4, 4]} intensity={2.2} color="#FFFFFF" />
+        <CrystalMesh />
+      </Canvas>
+    </span>
+  );
+}

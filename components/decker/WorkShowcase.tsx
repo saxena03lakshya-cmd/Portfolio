@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { CHESS_PIECES, ChessPieceProject } from "@/content/content";
 import { PixelPortrait } from "@/components/decker/PixelPortrait";
+import { Tilt3DCard } from "@/components/decker/Tilt3DCard";
 
 const Work3DHologram = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Work3DHologram),
@@ -94,7 +95,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
         {/* Project Cards Grid */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {visible.map((piece, idx) => (
-            <article
+            <Tilt3DCard
               key={piece.id}
               onClick={() => {
                 setActivePiece(piece);
@@ -109,7 +110,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   setDrawerTab(0);
                 }
               }}
-              className={`group flex cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-6 shadow-[0_7px_0_#141414] transition-all hover:-translate-y-1 hover:bg-white hover:shadow-[0_11px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_7px_0_#2B4BFF] dark:hover:bg-[#171B29] dark:hover:shadow-[0_11px_0_#2B4BFF] ${
+              className={`group flex cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-6 shadow-[0_7px_0_#141414] hover:bg-white hover:shadow-[0_11px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_7px_0_#2B4BFF] dark:hover:bg-[#171B29] dark:hover:shadow-[0_11px_0_#2B4BFF] ${
                 idx === 0 && visible.length % 2 === 1 ? "md:col-span-2" : ""
               }`}
             >
@@ -156,7 +157,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   Case study <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </article>
+            </Tilt3DCard>
           ))}
         </div>
       </div>

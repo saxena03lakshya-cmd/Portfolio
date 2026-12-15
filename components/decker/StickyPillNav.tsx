@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { Check, Copy, Moon, Sun } from "lucide-react";
 import { PROFILE } from "@/content/content";
 import { useTheme } from "@/components/decker/ThemeProvider";
+
+const Nav3DCrystal = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Nav3DCrystal),
+  { ssr: false }
+);
 
 export const NAV_SECTIONS = [
   { id: "what", label: "Process" },
@@ -69,9 +75,7 @@ export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
         aria-label="LS — Back to top"
         className="pill-card font-ui pointer-events-auto inline-flex h-12 w-fit -rotate-3 items-center gap-2.5 justify-self-start px-4 text-base font-bold tracking-tight text-[#141414] hover:rotate-0 dark:text-[#F3F4F6]"
       >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1F3DFF] font-mono-tech text-[11px] font-bold text-white">
-          LS
-        </span>
+        <Nav3DCrystal />
         <span>Lakshya</span>
       </button>
 
