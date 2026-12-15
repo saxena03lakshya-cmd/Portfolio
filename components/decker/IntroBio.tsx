@@ -66,11 +66,11 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
   return (
     <section
       id="about"
-      className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32"
+      className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]"
     >
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-8">
-        <h2 className="font-display text-[clamp(34px,4.8vw,64px)] leading-[1.12] font-normal tracking-[-0.02em] text-[#141414]">
-          <span className="font-ui block text-[clamp(18px,2.2vw,26px)] font-semibold tracking-tight text-[#141414]">
+        <h2 className="font-display text-[clamp(34px,4.8vw,64px)] leading-[1.12] font-normal tracking-[-0.02em] text-[#141414] dark:text-[#F3F4F6]">
+          <span className="font-ui block text-[clamp(18px,2.2vw,26px)] font-semibold tracking-tight text-[#141414] dark:text-[#F3F4F6]">
             I engineer at{" "}
             <button
               type="button"
@@ -165,11 +165,11 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
         </h2>
 
         {/* Interactive Fact Drawer Pill */}
-        <div className="mx-auto mt-10 max-w-2xl rounded-[24px] border-2 border-[#141414] bg-[#F5F5F3] px-6 py-4 text-left shadow-[0_5px_0_#141414]">
-          <div className="font-mono-tech text-[11px] font-semibold tracking-wider text-[#1F3DFF] uppercase">
+        <div className="mx-auto mt-10 max-w-2xl rounded-[24px] border-2 border-[#141414] bg-[#F5F5F3] px-6 py-4 text-left shadow-[0_5px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_5px_0_#2B4BFF]">
+          <div className="font-mono-tech text-[11px] font-semibold tracking-wider text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
             {activeFact.label}
           </div>
-          <p className="mt-1 text-sm leading-relaxed text-[#141414]">{activeFact.fact}</p>
+          <p className="mt-1 text-sm leading-relaxed text-[#141414] dark:text-[#E5E7EB]">{activeFact.fact}</p>
         </div>
       </div>
     </section>

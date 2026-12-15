@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Moon, Sun } from "lucide-react";
 import { PROFILE } from "@/content/content";
+import { useTheme } from "@/components/decker/ThemeProvider";
 
 export const NAV_SECTIONS = [
   { id: "what", label: "Process" },
@@ -24,6 +25,7 @@ interface StickyPillNavProps {
 export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
   const [activeId, setActiveId] = useState<string>("what");
   const [copied, setCopied] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const els = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
@@ -65,7 +67,7 @@ export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
         type="button"
         onClick={() => onNavigate("top")}
         aria-label="LS — Back to top"
-        className="pill-card font-ui pointer-events-auto inline-flex h-12 w-fit -rotate-3 items-center gap-2.5 justify-self-start px-4 text-base font-bold tracking-tight text-[#141414] hover:rotate-0"
+        className="pill-card font-ui pointer-events-auto inline-flex h-12 w-fit -rotate-3 items-center gap-2.5 justify-self-start px-4 text-base font-bold tracking-tight text-[#141414] hover:rotate-0 dark:text-[#F3F4F6]"
       >
         <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1F3DFF] font-mono-tech text-[11px] font-bold text-white">
           LS
@@ -87,8 +89,8 @@ export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
               onClick={() => onNavigate(item.id)}
               className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
                 isActive
-                  ? "bg-[#141414] text-white"
-                  : "text-[#6B6B66] hover:text-[#141414]"
+                  ? "bg-[#141414] text-white dark:bg-[#1F3DFF]"
+                  : "text-[#6B6B66] hover:text-[#141414] dark:text-[#A1A6B3] dark:hover:text-white"
               }`}
             >
               {item.label}
@@ -97,31 +99,49 @@ export function StickyPillNav({ onNavigate }: StickyPillNavProps) {
         })}
       </nav>
 
-      {/* Right Email + Tactile 3D Keycap Pill */}
-      <div className="pill-card pointer-events-auto inline-flex h-12 items-center gap-2 justify-self-end pr-1.5 pl-4">
-        <span className="font-mono-tech hidden text-xs text-[#6B6B66] sm:inline">
-          {PROFILE.email}
-        </span>
-        <span className="font-mono-tech text-xs text-[#6B6B66] sm:hidden">Email</span>
+      {/* Right Theme Switch + Email Keycap Pill */}
+      <div className="pointer-events-auto flex items-center gap-2 justify-self-end">
         <button
           type="button"
-          onClick={copyEmail}
-          className={`keycap h-8 px-3 text-xs font-semibold ${
-            copied ? "keycap-green" : "keycap-blue"
-          }`}
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+          className="pill-card inline-flex h-12 w-12 items-center justify-center text-[#141414] dark:text-[#F3F4F6]"
         >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5" />
-              Copied
-            </>
+          {theme === "dark" ? (
+            <Sun className="h-4 w-4 text-[#FFD24C]" />
           ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              Copy
-            </>
+            <Moon className="h-4 w-4 text-[#1F3DFF]" />
           )}
         </button>
+
+        <div className="pill-card inline-flex h-12 items-center gap-2 pr-1.5 pl-4">
+          <span className="font-mono-tech hidden text-xs text-[#6B6B66] sm:inline dark:text-[#A1A6B3]">
+            {PROFILE.email}
+          </span>
+          <span className="font-mono-tech text-xs text-[#6B6B66] sm:hidden dark:text-[#A1A6B3]">
+            Email
+          </span>
+          <button
+            type="button"
+            onClick={copyEmail}
+            className={`keycap h-8 px-3 text-xs font-semibold ${
+              copied ? "keycap-green" : "keycap-blue"
+            }`}
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5" />
+                Copied
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" />
+                Copy
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </header>
   );

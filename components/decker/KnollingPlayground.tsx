@@ -215,17 +215,17 @@ export function KnollingPlayground() {
   const list = dataset === "items" ? ITEMS_SET : APPS_SET;
 
   return (
-    <section id="play" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
+    <section id="play" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header */}
         <div className="text-center">
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             About me
           </span>
-          <h2 className="font-display mt-5 text-[clamp(38px,5.2vw,66px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
-            Everything in its place. <em className="italic text-[#7A7A75]">Mostly.</em>
+          <h2 className="font-display mt-5 text-[clamp(38px,5.2vw,66px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
+            Everything in its place. <em className="italic text-[#7A7A75] dark:text-[#989CA8]">Mostly.</em>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-[#6B6B66] sm:text-base">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-[#6B6B66] sm:text-base dark:text-[#A1A6B3]">
             Objects on my desk and apps in my dock. Switch between <strong>Items</strong> and{" "}
             <strong>Apps</strong>, drag them around, or flip <strong>Auto layout</strong> to tidy up.
           </p>
@@ -234,7 +234,7 @@ export function KnollingPlayground() {
         {/* Dot-Matrix Knolling Board */}
         <div
           ref={boardRef}
-          className="knoll-dots relative mt-10 min-h-[540px] overflow-hidden rounded-[32px] border-2 border-[#141414] p-5 shadow-[0_8px_0_#141414] sm:p-7"
+          className="knoll-dots relative mt-10 min-h-[540px] overflow-hidden rounded-[32px] border-2 border-[#141414] p-5 shadow-[0_8px_0_#141414] sm:p-7 dark:border-[#2B4BFF] dark:shadow-[0_8px_0_#2B4BFF]"
         >
           {/* Top Controls Bar */}
           <div className="relative z-20 flex flex-wrap items-center justify-between gap-3">
@@ -329,15 +329,15 @@ export function KnollingPlayground() {
                           top: `${item.scatter.y}%`,
                         }
                   }
-                  className={`flex cursor-grab flex-col items-center rounded-2xl border-2 bg-white/95 px-3 py-3 text-center shadow-[0_5px_0_#141414] backdrop-blur-xs select-none active:cursor-grabbing ${
-                    isSelected ? "border-[#1F3DFF] ring-2 ring-[#1F3DFF]/20" : "border-[#141414]"
+                  className={`flex cursor-grab flex-col items-center rounded-2xl border-2 bg-white/95 px-3 py-3 text-center shadow-[0_5px_0_#141414] backdrop-blur-xs select-none active:cursor-grabbing dark:bg-[#161925]/95 dark:shadow-[0_5px_0_#2B4BFF] ${
+                    isSelected ? "border-[#1F3DFF] ring-2 ring-[#1F3DFF]/20" : "border-[#141414] dark:border-white/20"
                   } ${autoLayout ? "w-full" : "w-32 sm:w-36"}`}
                 >
                   <div className="flex items-center justify-center">{item.renderIcon()}</div>
-                  <div className="font-ui mt-2 text-xs font-bold tracking-tight text-[#141414] sm:text-sm">
+                  <div className="font-ui mt-2 text-xs font-bold tracking-tight text-[#141414] sm:text-sm dark:text-white">
                     {item.label}
                   </div>
-                  <div className="font-mono-tech text-[9px] font-medium text-[#6B6B66]">
+                  <div className="font-mono-tech text-[9px] font-medium text-[#6B6B66] dark:text-[#989CA8]">
                     {item.tag}
                   </div>
                 </motion.div>
@@ -346,12 +346,12 @@ export function KnollingPlayground() {
           </div>
 
           {/* Bottom Annotation Callout Pill (#anno) */}
-          <div className="relative z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#141414] bg-white px-5 py-3 shadow-[0_4px_0_#141414]">
+          <div className="relative z-20 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#141414] bg-white px-5 py-3 shadow-[0_4px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_4px_0_#2B4BFF]">
             <div>
-              <span className="font-mono-tech mr-2 text-[11px] font-bold text-[#1F3DFF] uppercase">
+              <span className="font-mono-tech mr-2 text-[11px] font-bold text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
                 {selectedNote.label}:
               </span>
-              <span className="text-xs text-[#141414] sm:text-sm">{selectedNote.note}</span>
+              <span className="text-xs text-[#141414] sm:text-sm dark:text-[#E5E7EB]">{selectedNote.note}</span>
             </div>
             <span className="font-mono-tech text-[10px] text-[#8C8C87] uppercase">
               {autoLayout ? "TIDY GRID" : "DRAG TO ARRANGE"}

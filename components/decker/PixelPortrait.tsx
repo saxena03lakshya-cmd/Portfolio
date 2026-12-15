@@ -107,7 +107,7 @@ export function PixelPortrait({
       ptr.x += (ptr.tx - ptr.x) * 0.22;
       ptr.y += (ptr.ty - ptr.y) * 0.22;
 
-      ctx.fillStyle = "#EAEAE6";
+      ctx.fillStyle = document.documentElement.classList.contains("dark") ? "#111520" : "#EAEAE6";
       ctx.fillRect(0, 0, w, h);
 
       const pCol = ptr.x * cols;

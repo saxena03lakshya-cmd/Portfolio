@@ -41,7 +41,7 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-white pt-24 pb-8 sm:pt-28"
+      className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-white pt-24 pb-8 transition-colors duration-300 sm:pt-28 dark:bg-[#0B0C10]"
     >
       {/* Floating radial-masked background code glyphs */}
       <div
@@ -58,7 +58,7 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
           <span
             key={g.text}
             style={{ left: g.x, top: g.y, transform: `rotate(${g.rot}deg)` }}
-            className="font-mono-tech absolute text-xs font-medium text-[#C8C8C2]"
+            className="font-mono-tech absolute text-xs font-medium text-[#C8C8C2] dark:text-[#3A3F54]"
           >
             {g.text}
           </span>
@@ -67,15 +67,15 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
 
       {/* Centered Editorial Display Headline */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-        <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] font-normal tracking-[-0.025em] text-[#141414]">
-          I build <em className="italic text-[#1F3DFF]">AI systems</em>,
+        <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
+          I build <em className="italic text-[#1F3DFF] dark:text-[#5B78FF]">AI systems</em>,
           <br />
-          <span className="text-[#7A7A75]">
-            ship code &amp; <em className="italic text-[#141414]">3D web</em>.
+          <span className="text-[#7A7A75] dark:text-[#989CA8]">
+            ship code &amp; <em className="italic text-[#141414] dark:text-[#F3F4F6]">3D web</em>.
           </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#63635E] sm:text-base">
-          Full-Stack Developer at <strong className="font-semibold text-[#141414]">APEX Fashion Lab</strong>{" "}
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#63635E] sm:text-base dark:text-[#A1A6B3]">
+          Full-Stack Developer at <strong className="font-semibold text-[#141414] dark:text-white">APEX Fashion Lab</strong>{" "}
           · Offline AI &amp; WebGL Engineer, still hands-on.
         </p>
       </div>
@@ -104,13 +104,13 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
 
           {/* Handwritten Formal Name Callout */}
           <div className="pointer-events-none absolute top-6 right-2 z-30 hidden rotate-3 text-left sm:right-10 md:block lg:right-16">
-            <div className="font-display text-2xl leading-tight text-[#141414]">
+            <div className="font-display text-2xl leading-tight text-[#141414] dark:text-[#F3F4F6]">
               Lakshya Saxena
-              <span className="font-ui block text-xs font-medium text-[#7A7A75]">
+              <span className="font-ui block text-xs font-medium text-[#7A7A75] dark:text-[#989CA8]">
                 , if we&apos;re being formal
               </span>
             </div>
-            <svg viewBox="0 0 108 44" className="mt-1 h-8 w-20 stroke-[#141414]" fill="none" strokeWidth="2.2">
+            <svg viewBox="0 0 108 44" className="mt-1 h-8 w-20 stroke-[#141414] dark:stroke-[#F3F4F6]" fill="none" strokeWidth="2.2">
               <path d="M98 6C82 26 48 34 8 24m0 0 10-7m9 7 8 9" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
@@ -126,7 +126,7 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
             alt="Lakshya Saxena pixelated portrait"
             blockSize={pixelSize}
             fullReveal={fullReveal}
-            className="aspect-[1120/1500] w-[min(78vw,340px)] rounded-[36px] border-2 border-[#141414] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px]"
+            className="aspect-[1120/1500] w-[min(78vw,340px)] rounded-[36px] border-2 border-[#141414] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px] dark:border-[#2B4BFF] dark:shadow-[0_14px_0_#2B4BFF,0_28px_60px_rgba(0,0,0,0.55)]"
           >
             {/* Pixel Size Selector */}
             <div className="absolute top-3 right-3 z-20 flex gap-1 rounded-full border border-[#141414]/20 bg-white/85 p-0.5 backdrop-blur-sm">
@@ -175,7 +175,7 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
         <button
           type="button"
           onClick={onScrollDown}
-          className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#63635E] uppercase transition-colors hover:text-[#1F3DFF]"
+          className="font-mono-tech inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#63635E] uppercase transition-colors hover:text-[#1F3DFF] dark:text-[#989CA8] dark:hover:text-[#5B78FF]"
         >
           <span>Hover pixelated portrait to reveal · Scroll to explore</span>
           <ArrowDown className="h-3.5 w-3.5" />

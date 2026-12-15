@@ -63,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-white text-[#141414] antialiased selection:bg-[#1F3DFF] selection:text-white">
+      <body className="bg-white text-[#141414] antialiased transition-colors duration-300 selection:bg-[#1F3DFF] selection:text-white dark:bg-[#0B0C10] dark:text-[#F3F4F6]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

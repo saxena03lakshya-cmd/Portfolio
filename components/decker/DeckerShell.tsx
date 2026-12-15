@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Lenis from "lenis";
+import { ThemeProvider } from "@/components/decker/ThemeProvider";
 import { StickyPillNav } from "@/components/decker/StickyPillNav";
 import { HeroStage } from "@/components/decker/HeroStage";
 import { IntroBio } from "@/components/decker/IntroBio";
@@ -57,30 +58,32 @@ export function DeckerShell() {
   };
 
   return (
-    <div className="relative min-h-screen bg-white text-[#141414]">
-      <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-40" />
-      <StickyPillNav onNavigate={scrollToSection} />
+    <ThemeProvider>
+      <div className="relative min-h-screen bg-white text-[#141414] transition-colors duration-300 dark:bg-[#0B0C10] dark:text-[#F3F4F6]">
+        <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-40" />
+        <StickyPillNav onNavigate={scrollToSection} />
 
-      <main>
-        <HeroStage
-          onScrollDown={() => scrollToSection("about")}
-          rightSlot={<Hero3DTotem />}
-        />
-        <IntroBio
-          onOpenCaseStudy={(pieceId) => {
-            setExternalPieceId(pieceId);
-          }}
-        />
-        <ProcessStage />
-        <GrowthSection />
-        <AiCraftBento />
-        <WorkShowcase
-          externalPieceId={externalPieceId}
-          onClearExternal={() => setExternalPieceId(null)}
-        />
-        <KnollingPlayground />
-        <ContactFooter onBackToTop={() => scrollToSection("top")} />
-      </main>
-    </div>
+        <main>
+          <HeroStage
+            onScrollDown={() => scrollToSection("about")}
+            rightSlot={<Hero3DTotem />}
+          />
+          <IntroBio
+            onOpenCaseStudy={(pieceId) => {
+              setExternalPieceId(pieceId);
+            }}
+          />
+          <ProcessStage />
+          <GrowthSection />
+          <AiCraftBento />
+          <WorkShowcase
+            externalPieceId={externalPieceId}
+            onClearExternal={() => setExternalPieceId(null)}
+          />
+          <KnollingPlayground />
+          <ContactFooter onBackToTop={() => scrollToSection("top")} />
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }

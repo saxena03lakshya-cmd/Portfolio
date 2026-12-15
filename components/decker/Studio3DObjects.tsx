@@ -111,7 +111,7 @@ export function Hero3DTotem() {
         }
       }}
       title="Click to boost 3D spin"
-      className="group relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center rounded-[28px] border-2 border-[#141414] bg-[#F5F5F3]/90 shadow-[0_6px_0_#141414] backdrop-blur-sm transition-transform hover:-translate-y-1"
+      className="group relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center rounded-[28px] border-2 border-[#141414] bg-[#F5F5F3]/90 shadow-[0_6px_0_#141414] backdrop-blur-sm transition-transform hover:-translate-y-1 dark:border-[#2B4BFF] dark:bg-[#131620]/90 dark:shadow-[0_6px_0_#2B4BFF]"
     >
       <div className="h-36 w-36">
         <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.3], fov: 40 }} gl={{ alpha: true, antialias: true }}>
@@ -121,7 +121,7 @@ export function Hero3DTotem() {
           </Float>
         </Canvas>
       </div>
-      <span className="font-mono-tech absolute bottom-2 rounded-full border border-[#141414]/15 bg-white px-2.5 py-0.5 text-[9px] font-semibold text-[#141414] uppercase">
+      <span className="font-mono-tech absolute bottom-2 rounded-full border border-[#141414]/15 bg-white px-2.5 py-0.5 text-[9px] font-semibold text-[#141414] uppercase dark:border-white/15 dark:bg-[#1E2333] dark:text-white">
         {boost ? "3D BOOST: ON" : "3D · CLICK ME"}
       </span>
     </div>
@@ -147,7 +147,7 @@ export function Craft3DViewport({ wireframe }: { wireframe: boolean }) {
   }
 
   return (
-    <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9]">
+    <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] dark:border-white/10 dark:bg-[#141824]">
       <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.2], fov: 38 }} gl={{ alpha: true, antialias: true }}>
         <StudioLights />
         <Float speed={1.8} rotationIntensity={0.3} floatIntensity={0.35}>

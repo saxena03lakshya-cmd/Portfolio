@@ -91,16 +91,16 @@ export function ProcessStage() {
     <section
       id="what"
       ref={sectionRef}
-      className="bg-[#EEF0FF] py-24 text-[#141414] sm:py-32"
+      className="bg-[#EEF0FF] py-24 text-[#141414] transition-colors duration-300 sm:py-32 dark:bg-[#101426] dark:text-[#F3F4F6]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Heading with live 3D spinning keycap cube */}
         <div className="text-center">
-          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
+          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
             <Process3DCube /> Many hats,
             <br />
-            <span className="text-[#7A7A75]">
-              one job: <em className="italic text-[#141414]">systems that work.</em>
+            <span className="text-[#7A7A75] dark:text-[#989CA8]">
+              one job: <em className="italic text-[#141414] dark:text-[#F3F4F6]">systems that work.</em>
             </span>
           </h2>
         </div>
@@ -138,9 +138,9 @@ export function ProcessStage() {
 
         {/* Central Browser / Product Frame (cframe) */}
         <div className="relative mx-auto mt-12 max-w-4xl">
-          <div className="overflow-hidden rounded-[26px] border-2 border-[#141414] bg-white shadow-[0_12px_0_#141414,0_28px_70px_rgba(31,61,255,0.12)]">
+          <div className="overflow-hidden rounded-[26px] border-2 border-[#141414] bg-white shadow-[0_12px_0_#141414,0_28px_70px_rgba(31,61,255,0.12)] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_12px_0_#2B4BFF,0_28px_70px_rgba(0,0,0,0.45)]">
             {/* Chrome Window Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] bg-[#F5F5F3] px-5 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] bg-[#F5F5F3] px-5 py-3 dark:border-white/15 dark:bg-[#181C29]">
               <div className="flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full border border-[#141414] bg-[#FF5F56]" />
                 <span className="h-3 w-3 rounded-full border border-[#141414] bg-[#FFBD2E]" />
@@ -155,7 +155,7 @@ export function ProcessStage() {
             </div>
 
             {/* Frame Body: Wireframe -> Rendered Scan Sweep */}
-            <div className="relative min-h-[340px] overflow-hidden bg-white p-6 sm:p-8">
+            <div className="relative min-h-[340px] overflow-hidden bg-white p-6 sm:p-8 dark:bg-[#131620]">
               {/* Underlying Wireframe Blueprint Grid */}
               <div className="grid grid-cols-1 gap-4 opacity-50 sm:grid-cols-3">
                 <div className="rounded-2xl border-2 border-dashed border-[#8C8C87]/50 p-4">
@@ -177,42 +177,42 @@ export function ProcessStage() {
 
               {/* Rendered Production Layer clipped by scan progress */}
               <div
-                className="absolute inset-0 bg-white p-6 transition-[clip-path] duration-500 ease-out sm:p-8"
+                className="absolute inset-0 bg-white p-6 transition-[clip-path] duration-500 ease-out sm:p-8 dark:bg-[#131620]"
                 style={{
                   clipPath: `inset(0 ${100 - current.scanPct}% 0 0)`,
                 }}
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-5">
-                    <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
+                  <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-5 dark:border-white/15 dark:bg-[#1A1E2B]">
+                    <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase dark:text-[#989CA8]">
                       PRODUCTION STACK
                     </div>
-                    <div className="font-display mt-2 text-4xl text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414] dark:text-white">
                       60 FPS
                     </div>
-                    <div className="mt-1 text-xs text-[#6B6B66]">
+                    <div className="mt-1 text-xs text-[#6B6B66] dark:text-[#989CA8]">
                       Three.js P2P + Next.js + Shopify
                     </div>
                   </div>
-                  <div className="rounded-2xl border-2 border-[#141414] bg-[#EEF0FF] p-5">
-                    <div className="font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase">
+                  <div className="rounded-2xl border-2 border-[#141414] bg-[#EEF0FF] p-5 dark:border-[#2B4BFF] dark:bg-[#141B38]">
+                    <div className="font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
                       OFFLINE AI + PRIVACY
                     </div>
-                    <div className="font-display mt-2 text-4xl text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414] dark:text-white">
                       0% Cloud
                     </div>
-                    <div className="mt-1 text-xs text-[#6B6B66]">
+                    <div className="mt-1 text-xs text-[#6B6B66] dark:text-[#989CA8]">
                       FRIDAY macOS + WardGuard
                     </div>
                   </div>
-                  <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-5">
-                    <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
+                  <div className="rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] p-5 dark:border-white/15 dark:bg-[#1A1E2B]">
+                    <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase dark:text-[#989CA8]">
                       SOCRATIC TEST SUITE
                     </div>
-                    <div className="font-display mt-2 text-4xl text-[#141414]">
+                    <div className="font-display mt-2 text-4xl text-[#141414] dark:text-white">
                       5,000+
                     </div>
-                    <div className="mt-1 text-xs text-[#6B6B66]">
+                    <div className="mt-1 text-xs text-[#6B6B66] dark:text-[#989CA8]">
                       Vitest fuzz &amp; state assertions
                     </div>
                   </div>
@@ -242,12 +242,12 @@ export function ProcessStage() {
 
               {/* Pull Request Verification Card (visible on Ship / Measure) */}
               <div
-                className={`mt-6 rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_6px_0_#141414] transition-all duration-500 sm:ml-auto sm:max-w-md ${
+                className={`mt-6 rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_6px_0_#141414] transition-all duration-500 sm:ml-auto sm:max-w-md dark:border-[#2B4BFF] dark:bg-[#181C29] dark:shadow-[0_6px_0_#2B4BFF] ${
                   stepIdx >= 3 ? "translate-y-0 opacity-100" : "translate-y-4 opacity-40"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#6B6B66]">
-                  <span className="flex items-center gap-1.5 font-semibold text-[#141414]">
+                <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#6B6B66] dark:text-[#989CA8]">
+                  <span className="flex items-center gap-1.5 font-semibold text-[#141414] dark:text-white">
                     <GitPullRequest className="h-3.5 w-3.5 text-[#1F3DFF]" />
                     Pull request #482 · lakshya/core
                   </span>
@@ -255,7 +255,7 @@ export function ProcessStage() {
                     Merge → prod
                   </span>
                 </div>
-                <p className="mt-2 text-xs font-semibold text-[#141414]">
+                <p className="mt-2 text-xs font-semibold text-[#141414] dark:text-[#F3F4F6]">
                   feat(systems): offline inference, Shopify DNS &amp; WebGL P2P
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-3 font-mono-tech text-[10px] text-[#11823C]">

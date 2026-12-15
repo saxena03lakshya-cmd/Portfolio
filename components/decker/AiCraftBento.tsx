@@ -65,11 +65,11 @@ export function AiCraftBento() {
   const currentMod = PRIVACY_MODULES[moduleIdx];
 
   return (
-    <section id="ai" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
+    <section id="ai" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
-            AI, 3D &amp; <em className="italic text-[#7A7A75]">full-stack craft.</em>
+          <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
+            AI, 3D &amp; <em className="italic text-[#7A7A75] dark:text-[#989CA8]">full-stack craft.</em>
           </h2>
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             04 interactive modules
@@ -78,8 +78,8 @@ export function AiCraftBento() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Card 01: Offline Voice & Liquid Glass HUD (aiMob) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414]">
-            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5">
+          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-3deg" }}>
                   Offline Voice · Swift
@@ -113,7 +113,7 @@ export function AiCraftBento() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2.5 rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] px-4 py-3 text-xs font-medium text-[#141414]">
+                <div className="flex items-center gap-2.5 rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] px-4 py-3 text-xs font-medium text-[#141414] dark:border-white/10 dark:bg-[#171B26] dark:text-[#E5E7EB]">
                   <Mic className="h-4 w-4 text-[#1F3DFF]" />
                   <span className="font-mono-tech">{VOICE_TABS[voiceTab].detail}</span>
                 </div>
@@ -126,10 +126,10 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414] dark:text-white">
                   Local-first voice &amp; Swift HUD.
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">
                   whisper.cpp, Ollama and Kokoro ONNX running completely offline on macOS with F5 interception.
                 </p>
               </div>
@@ -138,8 +138,8 @@ export function AiCraftBento() {
           </article>
 
           {/* Card 02: 3D & Interactive Shaders (ai3d) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414]">
-            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5">
+          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "3deg" }}>
                   Three.js &amp; GLSL
@@ -152,7 +152,7 @@ export function AiCraftBento() {
               <div className="my-auto flex flex-col items-center gap-3 text-center">
                 <Craft3DViewport wireframe={!switchOn} />
                 <div className="flex items-center justify-center gap-3">
-                  <span className="font-display text-2xl text-[#141414]">
+                  <span className="font-display text-2xl text-[#141414] dark:text-white">
                     {switchOn ? "Clearcoat Shader" : "CAD Wireframe"}
                   </span>
                   {/* Interactive 3D Tactile Toggle */}
@@ -186,10 +186,10 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414] dark:text-white">
                   3D worlds &amp; custom GLSL.
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">
                   From Skateboard Arena (Three.js + WebRTC P2P multiplayer) to custom stipple &amp; ripple shaders.
                 </p>
               </div>
@@ -198,8 +198,8 @@ export function AiCraftBento() {
           </article>
 
           {/* Card 03: Design -> React -> Git -> PR (aiShip) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414]">
-            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5">
+          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-2deg" }}>
                   React · Git
@@ -286,10 +286,10 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414] dark:text-white">
                   From layout to merged PR.
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">
                   Full-stack ownership across Next.js App Router, Zod validation, Vitest suites, and live Shopify cutovers.
                 </p>
               </div>
@@ -298,8 +298,8 @@ export function AiCraftBento() {
           </article>
 
           {/* Card 04: WardGuard Clinical Privacy Firewall (aiFeel) */}
-          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414]">
-            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5">
+          <article className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+            <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "2deg" }}>
                   WardGuard · Yugaantar
@@ -328,13 +328,13 @@ export function AiCraftBento() {
                   ))}
                 </div>
 
-                <div className="flex items-end justify-between gap-4 rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4">
+                <div className="flex items-end justify-between gap-4 rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4 dark:border-white/10 dark:bg-[#171B26]">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase">
+                    <div className="flex items-center gap-1.5 font-mono-tech text-[10px] font-semibold text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
                       <ShieldCheck className="h-3.5 w-3.5" />
                       {currentMod.mod} LAYER
                     </div>
-                    <div className="font-ui text-sm font-bold text-[#141414]">
+                    <div className="font-ui text-sm font-bold text-[#141414] dark:text-white">
                       {currentMod.title}
                     </div>
                   </div>
@@ -357,10 +357,10 @@ export function AiCraftBento() {
 
             <div className="mt-4 flex items-end justify-between gap-4 px-1">
               <div>
-                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414]">
+                <h3 className="font-ui text-lg font-bold tracking-tight text-[#141414] dark:text-white">
                   CPU-only multilingual privacy engine.
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">
+                <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">
                   Sanitizes FHIR R4, CSV, JSON &amp; Hinglish clinical notes with SHA-256 audit manifests.
                 </p>
               </div>

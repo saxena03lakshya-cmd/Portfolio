@@ -55,15 +55,15 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
   const visible = CHESS_PIECES.filter((p) => matchesFilter(p, filter));
 
   return (
-    <section id="work" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
+    <section id="work" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header & Filter Bar */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
               Selected work,
               <br />
-              <em className="italic text-[#7A7A75]">built &amp; shipped.</em>
+              <em className="italic text-[#7A7A75] dark:text-[#989CA8]">built &amp; shipped.</em>
             </h2>
           </div>
 
@@ -103,7 +103,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   setDrawerTab(0);
                 }
               }}
-              className={`group flex cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-6 shadow-[0_7px_0_#141414] transition-all hover:-translate-y-1 hover:bg-white hover:shadow-[0_11px_0_#141414] ${
+              className={`group flex cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-6 shadow-[0_7px_0_#141414] transition-all hover:-translate-y-1 hover:bg-white hover:shadow-[0_11px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_7px_0_#2B4BFF] dark:hover:bg-[#171B29] dark:hover:shadow-[0_11px_0_#2B4BFF] ${
                 idx === 0 && visible.length % 2 === 1 ? "md:col-span-2" : ""
               }`}
             >
@@ -132,7 +132,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   </p>
                 </div>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#6B6B66]">{piece.context}</p>
+                <p className="mt-4 text-sm leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">{piece.context}</p>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E8E4] pt-4">
@@ -174,10 +174,10 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
               transition={{ type: "spring", stiffness: 280, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="fixed top-3 right-3 bottom-3 flex w-[min(740px,calc(100vw-24px))] flex-col overflow-y-auto rounded-[32px] border-2 border-[#141414] bg-white shadow-[-24px_0_70px_rgba(0,0,0,0.18)]"
+              className="fixed top-3 right-3 bottom-3 flex w-[min(740px,calc(100vw-24px))] flex-col overflow-y-auto rounded-[32px] border-2 border-[#141414] bg-white shadow-[-24px_0_70px_rgba(0,0,0,0.18)] dark:border-[#2B4BFF] dark:bg-[#0E1018]"
             >
               {/* Sticky Frosted Drawer Bar */}
-              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E8E8E4] bg-white/85 px-6 py-4 backdrop-blur-md">
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E8E8E4] bg-white/85 px-6 py-4 backdrop-blur-md dark:border-white/10 dark:bg-[#0E1018]/85">
                 <span className="kick-pill h-8 px-3.5 text-xs" style={{ ["--kr" as string]: "0deg" }}>
                   case study · {activePiece.duration}
                 </span>
@@ -197,7 +197,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   <div className="font-mono-tech text-xs font-semibold text-[#1F3DFF] uppercase">
                     {activePiece.role}
                   </div>
-                  <h3 className="font-display mt-1 text-3xl leading-tight text-[#141414] sm:text-5xl">
+                  <h3 className="font-display mt-1 text-3xl leading-tight text-[#141414] sm:text-5xl dark:text-white">
                     {activePiece.title}
                   </h3>
                   <div className="mt-3 inline-block rounded-full bg-[#EEF0FF] px-3.5 py-1 font-mono-tech text-xs font-semibold text-[#1F3DFF]">
@@ -240,21 +240,21 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                 </div>
 
                 {/* Context / Craft / Outcome */}
-                <div className="space-y-4 text-sm leading-relaxed text-[#141414]">
-                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4">
-                    <div className="font-mono-tech text-[10px] font-bold text-[#6B6B66] uppercase">
+                <div className="space-y-4 text-sm leading-relaxed text-[#141414] dark:text-[#E5E7EB]">
+                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4 dark:border-white/10 dark:bg-[#151824]">
+                    <div className="font-mono-tech text-[10px] font-bold text-[#6B6B66] uppercase dark:text-[#989CA8]">
                       01 / Context &amp; Problem
                     </div>
                     <p className="mt-1.5">{activePiece.context}</p>
                   </div>
-                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4">
-                    <div className="font-mono-tech text-[10px] font-bold text-[#1F3DFF] uppercase">
+                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] p-4 dark:border-white/10 dark:bg-[#151824]">
+                    <div className="font-mono-tech text-[10px] font-bold text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
                       02 / Architecture &amp; Craft
                     </div>
                     <p className="mt-1.5">{activePiece.architecture}</p>
                   </div>
-                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#EEF0FF]/70 p-4">
-                    <div className="font-mono-tech text-[10px] font-bold text-[#141414] uppercase">
+                  <div className="rounded-2xl border border-[#E8E8E4] bg-[#EEF0FF]/70 p-4 dark:border-[#2B4BFF]/40 dark:bg-[#131935]">
+                    <div className="font-mono-tech text-[10px] font-bold text-[#141414] uppercase dark:text-white">
                       03 / Impact &amp; Proof
                     </div>
                     <p className="mt-1.5">{activePiece.impact}</p>

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --brand: #1f3dff;
@@ -11,8 +12,24 @@
   --muted: #63635e;
   --line: #e8e8e4;
   --indigo-panel: #eef0ff;
+  --card-bg: #ffffff;
+  --shadow-ink: #141414;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+html.dark {
+  --bg: #0b0c10;
+  --p1: #13151d;
+  --p2: #171a24;
+  --tile: #1a1e2a;
+  --ink: #f3f4f6;
+  --g: #989ca8;
+  --muted: #a1a6b3;
+  --line: rgba(255, 255, 255, 0.14);
+  --indigo-panel: #101426;
+  --card-bg: #131620;
+  --shadow-ink: #2b4bff;
 }
 
 @layer base {
@@ -24,6 +41,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
@@ -59,15 +77,15 @@
 /* Signature 2px-bordered pill with hard lip shadow */
 .pill-card {
   border-radius: 999px;
-  background: #ffffff;
-  border: 2px solid var(--ink);
-  box-shadow: 0 4px 0 var(--ink);
-  transition: transform 0.45s var(--spring), box-shadow 0.25s var(--ease);
+  background: var(--card-bg);
+  border: 2px solid var(--shadow-ink);
+  box-shadow: 0 4px 0 var(--shadow-ink);
+  transition: transform 0.45s var(--spring), box-shadow 0.25s var(--ease), background-color 0.25s ease;
 }
 
 .pill-card:hover {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 2px 0 var(--shadow-ink);
 }
 
 /* Tilted sticker badge */
@@ -78,21 +96,21 @@
   height: 40px;
   padding: 0 18px;
   border-radius: 999px;
-  background: #ffffff;
-  border: 2px solid var(--ink);
+  background: var(--card-bg);
+  border: 2px solid var(--shadow-ink);
   font-family: var(--font-jakarta), system-ui, sans-serif;
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.015em;
   color: var(--ink);
-  box-shadow: 0 4px 0 var(--ink);
+  box-shadow: 0 4px 0 var(--shadow-ink);
   rotate: var(--kr, -2deg);
-  transition: transform 0.45s var(--spring), box-shadow 0.25s var(--ease);
+  transition: transform 0.45s var(--spring), box-shadow 0.25s var(--ease), background-color 0.25s ease;
 }
 
 .kick-pill:hover {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--ink);
+  box-shadow: 0 2px 0 var(--shadow-ink);
 }
 
 .kick-pill.say::after {
@@ -102,9 +120,9 @@
   bottom: -8px;
   width: 13px;
   height: 13px;
-  background: #ffffff;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  background: var(--card-bg);
+  border-right: 2px solid var(--shadow-ink);
+  border-bottom: 2px solid var(--shadow-ink);
   transform: rotate(45deg) skew(8deg, 8deg);
   border-radius: 0 0 3px 0;
 }
@@ -129,6 +147,16 @@
     0 3px 0 var(--lip),
     0 8px 18px var(--drop);
   transition: transform 0.22s var(--spring), box-shadow 0.22s var(--ease);
+}
+
+html.dark .keycap:not(.keycap-blue):not(.keycap-green):not(.keycap-dark):not(.keycap-red) {
+  --lip: #090b12;
+  --top: #23283a;
+  --bot: #171b28;
+  --edge: rgba(255, 255, 255, 0.16);
+  --drop: rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3f4f6;
 }
 
 .keycap:active {
@@ -178,6 +206,10 @@
 /* Knolling dot-matrix canvas */
 .knoll-dots {
   background: radial-gradient(circle, #e3e3df 1px, transparent 1.3px) 0 0 / 24px 24px, #ffffff;
+}
+
+html.dark .knoll-dots {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1.3px) 0 0 / 24px 24px, #0f121a;
 }
 
 /* Subtle paper grain */

@@ -63,25 +63,25 @@ export function GrowthSection() {
   const active = STAGES[activeIdx];
 
   return (
-    <section id="growth" className="border-t border-[#E8E8E4] bg-white py-24 sm:py-32">
+    <section id="growth" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Two-Column Header */}
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414]">
-              Growth, <em className="italic text-[#7A7A75]">end to end.</em>
+            <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
+              Growth, <em className="italic text-[#7A7A75] dark:text-[#989CA8]">end to end.</em>
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#6B6B66] sm:text-base lg:col-span-6">
+          <p className="text-sm leading-relaxed text-[#6B6B66] sm:text-base lg:col-span-6 dark:text-[#A1A6B3]">
             I engineer across the full loop—from deterministic local AI models and production Shopify
             infrastructure to Java/SQL backends and WebGL multiplayer systems verified by hard tests.
           </p>
         </div>
 
         {/* Interactive Curve Card */}
-        <div className="mt-12 rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-5 shadow-[0_8px_0_#141414] sm:p-8">
+        <div className="mt-12 rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-5 shadow-[0_8px_0_#141414] sm:p-8 dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_8px_0_#2B4BFF]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#141414] uppercase">
+            <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#141414] uppercase dark:text-white">
               <TrendingUp className="h-4 w-4 text-[#1F3DFF]" />
               <span>STAGE {active.num} · {active.title}</span>
             </div>
@@ -91,7 +91,7 @@ export function GrowthSection() {
           </div>
 
           {/* Responsive Area SVG */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E4] bg-white p-3 sm:p-4">
+          <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E4] bg-white p-3 sm:p-4 dark:border-white/10 dark:bg-[#0D1018]">
             <svg viewBox="0 0 840 240" className="h-48 w-full sm:h-60" aria-label="Growth curve">
               <defs>
                 <linearGradient id="jrGrad" x1="0" y1="0" x2="0" y2="1">
@@ -168,25 +168,25 @@ export function GrowthSection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`rounded-2xl border-2 p-4 text-left transition-all ${
                     isActive
-                      ? "border-[#141414] bg-white shadow-[0_5px_0_#141414]"
-                      : "border-[#E8E8E4] bg-[#F5F5F3]/70 hover:border-[#8C8C87]"
+                      ? "border-[#141414] bg-white shadow-[0_5px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#181D2C] dark:shadow-[0_5px_0_#2B4BFF]"
+                      : "border-[#E8E8E4] bg-[#F5F5F3]/70 hover:border-[#8C8C87] dark:border-white/10 dark:bg-[#0D1018] dark:hover:border-white/30"
                   }`}
                 >
                   <div className="flex items-center justify-between font-mono-tech text-[11px] font-semibold">
-                    <span className="text-[#1F3DFF]">{st.num}</span>
-                    <span className="text-[#6B6B66]">{st.metric}</span>
+                    <span className="text-[#1F3DFF] dark:text-[#7B95FF]">{st.num}</span>
+                    <span className="text-[#6B6B66] dark:text-[#989CA8]">{st.metric}</span>
                   </div>
-                  <h3 className="font-ui mt-2 text-base font-bold tracking-tight text-[#141414]">
+                  <h3 className="font-ui mt-2 text-base font-bold tracking-tight text-[#141414] dark:text-white">
                     {st.title}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#6B6B66]">{st.question}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">{st.question}</p>
                 </button>
               );
             })}
           </div>
 
           {/* Active Stage Verified Narrative */}
-          <div className="mt-5 rounded-2xl border border-[#E8E8E4] bg-white px-5 py-3.5 text-sm leading-relaxed text-[#141414]">
+          <div className="mt-5 rounded-2xl border border-[#E8E8E4] bg-white px-5 py-3.5 text-sm leading-relaxed text-[#141414] dark:border-white/10 dark:bg-[#0D1018] dark:text-[#E5E7EB]">
             <strong className="font-mono-tech mr-2 text-xs text-[#1F3DFF] uppercase">
               VERIFIED:
             </strong>
