@@ -19,6 +19,11 @@ const Hero3DTotem = dynamic(
   { ssr: false }
 );
 
+const Hero3DShapeSwitcher = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Hero3DShapeSwitcher),
+  { ssr: false }
+);
+
 export function DeckerShell() {
   const lenisRef = useRef<Lenis | null>(null);
   const [externalPieceId, setExternalPieceId] = useState<string | null>(null);
@@ -66,7 +71,8 @@ export function DeckerShell() {
         <main>
           <HeroStage
             onScrollDown={() => scrollToSection("about")}
-            rightSlot={<Hero3DTotem />}
+            leftSlot={<Hero3DTotem />}
+            rightSlot={<Hero3DShapeSwitcher />}
           />
           <IntroBio
             onOpenCaseStudy={(pieceId) => {

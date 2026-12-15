@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUp, Check, Copy, Heart, Mail } from "lucide-react";
 import { PROFILE } from "@/content/content";
+
+const Footer3DRing = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Footer3DRing),
+  { ssr: false }
+);
 
 const TIMEZONES = [
   { city: "Bengaluru", tz: "Asia/Kolkata", note: "Home base" },
@@ -149,9 +155,10 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
           </button>
         </div>
 
-        {/* Giant Edge-to-Edge Wordmark */}
-        <div className="mt-14 select-none overflow-hidden text-center">
-          <div className="font-display text-[clamp(52px,12.5vw,168px)] leading-[0.86] font-normal tracking-[-0.03em] text-white">
+        {/* Giant Edge-to-Edge Wordmark + 3D Orbital Centerpiece */}
+        <div className="mt-14 flex flex-col items-center justify-center gap-2 overflow-hidden text-center">
+          <Footer3DRing />
+          <div className="font-display select-none text-[clamp(52px,12.5vw,168px)] leading-[0.86] font-normal tracking-[-0.03em] text-white">
             Lakshya <em className="italic">Saxena</em>
           </div>
         </div>

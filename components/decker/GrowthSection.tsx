@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { TrendingUp } from "lucide-react";
+
+const Growth3DBars = dynamic(
+  () => import("@/components/decker/Studio3DObjects").then((m) => m.Growth3DBars),
+  { ssr: false }
+);
 
 const STAGES = [
   {
@@ -90,71 +96,73 @@ export function GrowthSection() {
             </span>
           </div>
 
-          {/* Responsive Area SVG */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E4] bg-white p-3 sm:p-4 dark:border-white/10 dark:bg-[#0D1018]">
-            <svg viewBox="0 0 840 240" className="h-48 w-full sm:h-60" aria-label="Growth curve">
-              <defs>
-                <linearGradient id="jrGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#1F3DFF" stopOpacity="0.22" />
-                  <stop offset="100%" stopColor="#1F3DFF" stopOpacity="0.01" />
-                </linearGradient>
-              </defs>
+          {/* Responsive Area SVG + Interactive 3D Stage Pillars */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="relative overflow-hidden rounded-2xl border border-[#E8E8E4] bg-white p-3 sm:p-4 lg:col-span-7 dark:border-white/10 dark:bg-[#0D1018]">
+              <svg viewBox="0 0 840 240" className="h-48 w-full" aria-label="Growth curve">
+                <defs>
+                  <linearGradient id="jrGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#1F3DFF" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#1F3DFF" stopOpacity="0.01" />
+                  </linearGradient>
+                </defs>
 
-              {/* Subtle grid lines */}
-              {[60, 120, 180].map((y) => (
-                <line
-                  key={y}
-                  x1="20"
-                  y1={y}
-                  x2="820"
-                  y2={y}
-                  stroke="#E8E8E4"
-                  strokeDasharray="4 4"
+                {[60, 120, 180].map((y) => (
+                  <line
+                    key={y}
+                    x1="20"
+                    y1={y}
+                    x2="820"
+                    y2={y}
+                    stroke="#E8E8E4"
+                    strokeDasharray="4 4"
+                  />
+                ))}
+
+                <path
+                  d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36 L 790 225 L 40 225 Z"
+                  fill="url(#jrGrad)"
                 />
-              ))}
 
-              {/* Area Fill */}
-              <path
-                d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36 L 790 225 L 40 225 Z"
-                fill="url(#jrGrad)"
-              />
+                <path
+                  d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36"
+                  fill="none"
+                  stroke="#1F3DFF"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                />
 
-              {/* Curve Stroke */}
-              <path
-                d="M 40 215 C 140 205, 210 175, 290 155 C 390 130, 440 120, 520 105 C 620 86, 680 56, 790 36"
-                fill="none"
-                stroke="#1F3DFF"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
+                {STAGES.map((st, idx) => {
+                  const isActive = idx === activeIdx;
+                  return (
+                    <g
+                      key={st.id}
+                      onClick={() => setActiveIdx(idx)}
+                      className="cursor-pointer"
+                    >
+                      <circle
+                        cx={st.x}
+                        cy={st.y}
+                        r={isActive ? 16 : 11}
+                        fill={isActive ? "rgba(31,61,255,0.16)" : "transparent"}
+                      />
+                      <circle
+                        cx={st.x}
+                        cy={st.y}
+                        r={isActive ? 7 : 5}
+                        fill={isActive ? "#1F3DFF" : "#FFFFFF"}
+                        stroke="#141414"
+                        strokeWidth="2.5"
+                      />
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
 
-              {/* Stage Nodes */}
-              {STAGES.map((st, idx) => {
-                const isActive = idx === activeIdx;
-                return (
-                  <g
-                    key={st.id}
-                    onClick={() => setActiveIdx(idx)}
-                    className="cursor-pointer"
-                  >
-                    <circle
-                      cx={st.x}
-                      cy={st.y}
-                      r={isActive ? 16 : 11}
-                      fill={isActive ? "rgba(31,61,255,0.16)" : "transparent"}
-                    />
-                    <circle
-                      cx={st.x}
-                      cy={st.y}
-                      r={isActive ? 7 : 5}
-                      fill={isActive ? "#1F3DFF" : "#FFFFFF"}
-                      stroke="#141414"
-                      strokeWidth="2.5"
-                    />
-                  </g>
-                );
-              })}
-            </svg>
+            <div className="lg:col-span-5">
+              <Growth3DBars activeIdx={activeIdx} onSelect={setActiveIdx} />
+            </div>
           </div>
 
           {/* 4 Interactive Stage Selector Cards */}

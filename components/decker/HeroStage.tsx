@@ -23,6 +23,7 @@ const PORTRAITS = [
 
 interface HeroStageProps {
   onScrollDown: () => void;
+  leftSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
 }
 
@@ -30,9 +31,9 @@ interface HeroStageProps {
  * deckerj.com-inspired Hero Stage:
  * - Instrument Serif + Plus Jakarta Sans editorial typography
  * - Crisp quantized PixelPortrait with hover liquid-glass lens reveal & pixel density switcher
- * - Tilted "Hi, I'm LS" speech sticker with waving hand & formal name arrow callout
+ * - Framed symmetrically by two live Three.js/R3F 3D studio widgets
  */
-export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
+export function HeroStage({ onScrollDown, leftSlot, rightSlot }: HeroStageProps) {
   const [portraitIdx, setPortraitIdx] = useState(0);
   const [pixelSize, setPixelSize] = useState<10 | 16 | 24>(16);
   const [fullReveal, setFullReveal] = useState(false);
@@ -115,9 +116,12 @@ export function HeroStage({ onScrollDown, rightSlot }: HeroStageProps) {
             </svg>
           </div>
 
-          {/* 3D Floating Companion Slot (Left Desktop) */}
+          {/* 3D Floating Companion Slots (Desktop) */}
+          {leftSlot && (
+            <div className="absolute bottom-6 left-4 z-20 hidden lg:block">{leftSlot}</div>
+          )}
           {rightSlot && (
-            <div className="absolute bottom-6 left-4 z-20 hidden lg:block">{rightSlot}</div>
+            <div className="absolute right-4 bottom-6 z-20 hidden lg:block">{rightSlot}</div>
           )}
 
           {/* Pixelated Portrait Card */}
