@@ -19,16 +19,16 @@
 }
 
 html.dark {
-  --bg: #0b0c10;
-  --p1: #13151d;
-  --p2: #171a24;
-  --tile: #1a1e2a;
+  --bg: #07080f;
+  --p1: #0b0d18;
+  --p2: #101322;
+  --tile: #14182a;
   --ink: #f3f4f6;
   --g: #989ca8;
   --muted: #a1a6b3;
   --line: rgba(255, 255, 255, 0.14);
-  --indigo-panel: #101426;
-  --card-bg: #131620;
+  --indigo-panel: #0a0d1c;
+  --card-bg: #0b0d18;
   --shadow-ink: #2b4bff;
 }
 

@@ -29,6 +29,11 @@ const SkillRose3D = dynamic(
   { ssr: false }
 );
 
+const GlobalScatterBackdrop = dynamic(
+  () => import("@/components/decker/GlobalScatterBackdrop").then((m) => m.GlobalScatterBackdrop),
+  { ssr: false }
+);
+
 export function DeckerShell() {
   const lenisRef = useRef<Lenis | null>(null);
   const [externalPieceId, setExternalPieceId] = useState<string | null>(null);
@@ -61,7 +66,7 @@ export function DeckerShell() {
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: id === "top" ? 0 : -16 });
+      lenisRef.current.scrollTo(el, { offset: id === "top" ? 0 : -84 });
     } else {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -69,11 +74,12 @@ export function DeckerShell() {
 
   return (
     <ThemeProvider>
-      <div className="relative min-h-screen bg-white text-[#141414] transition-colors duration-300 dark:bg-[#0B0C10] dark:text-[#F3F4F6]">
+      <div className="relative min-h-screen bg-white text-[#141414] transition-colors duration-300 dark:bg-[#07080F] dark:text-[#F3F4F6]">
+        <GlobalScatterBackdrop />
         <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-40" />
         <StickyPillNav onNavigate={scrollToSection} />
 
-        <main>
+        <main className="relative z-10">
           <HeroStage
             onScrollDown={() => scrollToSection("about")}
             leftSlot={<Hero3DTotem />}
