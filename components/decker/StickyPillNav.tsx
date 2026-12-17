@@ -15,6 +15,7 @@ export const NAV_SECTIONS = [
   { id: "what", label: "Process" },
   { id: "growth", label: "Growth" },
   { id: "ai", label: "AI & Craft" },
+  { id: "rose-3d", label: "3D Rose" },
   { id: "work", label: "Work" },
   { id: "play", label: "Play" },
   { id: "contact", label: "Contact" },

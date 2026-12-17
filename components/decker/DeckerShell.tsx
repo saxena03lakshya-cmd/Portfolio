@@ -24,6 +24,11 @@ const Hero3DShapeSwitcher = dynamic(
   { ssr: false }
 );
 
+const SkillRose3D = dynamic(
+  () => import("@/components/decker/SkillRose3D").then((m) => m.SkillRose3D),
+  { ssr: false }
+);
+
 export function DeckerShell() {
   const lenisRef = useRef<Lenis | null>(null);
   const [externalPieceId, setExternalPieceId] = useState<string | null>(null);
@@ -82,6 +87,7 @@ export function DeckerShell() {
           <ProcessStage />
           <GrowthSection />
           <AiCraftBento />
+          <SkillRose3D />
           <WorkShowcase
             externalPieceId={externalPieceId}
             onClearExternal={() => setExternalPieceId(null)}
