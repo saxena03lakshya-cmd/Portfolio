@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUp, Check, Copy, Heart, Mail } from "lucide-react";
 import { PROFILE } from "@/content/content";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const Footer3DRing = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Footer3DRing),
@@ -61,7 +62,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
   return (
     <section
       id="contact"
-      className="overflow-hidden rounded-t-[40px] bg-[#1F3DFF] pt-20 pb-10 text-white"
+      className="scroll-mt-24 overflow-hidden rounded-t-[40px] bg-[#1F3DFF] pt-20 pb-10 text-white"
     >
       <footer className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Timezones Grid */}
@@ -97,8 +98,9 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
           <div className="relative pb-6 lg:col-span-7">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {TIMEZONES.map((z, idx) => (
-                <div
+                <ScatterItem
                   key={z.city}
+                  index={idx}
                   className="rounded-[22px] border-2 border-[#141414] bg-white p-4 text-[#141414] shadow-[0_5px_0_#141414]"
                 >
                   <div className="font-mono-tech text-[10px] font-semibold text-[#6B6B66] uppercase">
@@ -110,7 +112,7 @@ export function ContactFooter({ onBackToTop }: ContactFooterProps) {
                   <div className="font-mono-tech mt-1 text-[10px] text-[#1F3DFF]">
                     {z.note}
                   </div>
-                </div>
+                </ScatterItem>
               ))}
             </div>
             <span

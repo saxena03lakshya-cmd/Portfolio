@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Check, Mic, ShieldCheck, Terminal } from "lucide-react";
 import { Tilt3DCard } from "@/components/decker/Tilt3DCard";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const Craft3DViewport = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Craft3DViewport),
@@ -66,20 +67,21 @@ export function AiCraftBento() {
   const currentMod = PRIVACY_MODULES[moduleIdx];
 
   return (
-    <section id="ai" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
+    <section id="ai" className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <ScatterItem index={0} className="mb-12 flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
             AI, 3D &amp; <em className="italic text-[#7A7A75] dark:text-[#989CA8]">full-stack craft.</em>
           </h2>
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             04 interactive modules
           </span>
-        </div>
+        </ScatterItem>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Card 01: Offline Voice & Liquid Glass HUD (aiMob) */}
-          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <ScatterItem index={0}>
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3]/90 p-5 shadow-[0_6px_0_#141414] backdrop-blur-md dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-3deg" }}>
@@ -137,9 +139,11 @@ export function AiCraftBento() {
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">01</small>
             </div>
           </Tilt3DCard>
+          </ScatterItem>
 
           {/* Card 02: 3D & Interactive Shaders (ai3d) */}
-          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <ScatterItem index={1}>
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3]/90 p-5 shadow-[0_6px_0_#141414] backdrop-blur-md dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "3deg" }}>
@@ -197,9 +201,11 @@ export function AiCraftBento() {
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">02</small>
             </div>
           </Tilt3DCard>
+          </ScatterItem>
 
           {/* Card 03: Design -> React -> Git -> PR (aiShip) */}
-          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <ScatterItem index={2}>
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3]/90 p-5 shadow-[0_6px_0_#141414] backdrop-blur-md dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "-2deg" }}>
@@ -297,9 +303,11 @@ export function AiCraftBento() {
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">03</small>
             </div>
           </Tilt3DCard>
+          </ScatterItem>
 
           {/* Card 04: WardGuard Clinical Privacy Firewall (aiFeel) */}
-          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3] p-5 shadow-[0_6px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_6px_0_#2B4BFF]">
+          <ScatterItem index={3}>
+          <Tilt3DCard maxTilt={4} className="rounded-[26px] border-2 border-[#141414] bg-[#F5F5F3]/90 p-5 shadow-[0_6px_0_#141414] backdrop-blur-md dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_6px_0_#2B4BFF]">
             <div className="relative flex h-[340px] flex-col justify-between overflow-hidden rounded-[20px] border border-[#E8E8E4] bg-white p-5 dark:border-white/10 dark:bg-[#0D1018]">
               <div className="flex items-center justify-between">
                 <span className="kick-pill h-8 px-3 text-xs" style={{ ["--kr" as string]: "2deg" }}>
@@ -368,6 +376,7 @@ export function AiCraftBento() {
               <small className="font-mono-tech text-xs font-semibold text-[#8C8C87]">04</small>
             </div>
           </Tilt3DCard>
+          </ScatterItem>
         </div>
       </div>
     </section>

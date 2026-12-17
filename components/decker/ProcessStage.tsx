@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { GitPullRequest } from "lucide-react";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const Process3DCube = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Process3DCube),
@@ -91,11 +92,11 @@ export function ProcessStage() {
     <section
       id="what"
       ref={sectionRef}
-      className="bg-[#EEF0FF] py-24 text-[#141414] transition-colors duration-300 sm:py-32 dark:bg-[#101426] dark:text-[#F3F4F6]"
+      className="scroll-mt-24 border-t border-[#E8E8E4] bg-[#EEF0FF]/75 py-24 text-[#141414] backdrop-blur-xs transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0A0D1C]/65 dark:text-[#F3F4F6]"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Heading with live 3D spinning keycap cube */}
-        <div className="text-center">
+        <ScatterItem index={0} className="text-center">
           <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
             <Process3DCube /> Many hats,
             <br />
@@ -103,7 +104,7 @@ export function ProcessStage() {
               one job: <em className="italic text-[#141414] dark:text-[#F3F4F6]">systems that work.</em>
             </span>
           </h2>
-        </div>
+        </ScatterItem>
 
         {/* 5-Step Pill Bar */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -112,7 +113,7 @@ export function ProcessStage() {
             const active = idx === stepIdx;
             const done = idx < stepIdx;
             return (
-              <div key={s.id} className="flex items-center gap-2 sm:gap-3">
+              <ScatterItem key={s.id} index={idx + 1} className="flex items-center gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setStepIdx(idx)}
@@ -124,20 +125,20 @@ export function ProcessStage() {
                   <span>{s.label}</span>
                 </button>
                 {idx < PROCESS_STEPS.length - 1 && (
-                  <span className="hidden h-1 w-6 overflow-hidden rounded-full bg-[#141414]/15 md:block">
+                  <span className="hidden h-1 w-6 overflow-hidden rounded-full bg-[#141414]/15 md:block dark:bg-white/15">
                     <span
                       className="block h-full bg-[#1F3DFF] transition-all duration-300"
                       style={{ width: idx < stepIdx ? "100%" : "0%" }}
                     />
                   </span>
                 )}
-              </div>
+              </ScatterItem>
             );
           })}
         </div>
 
         {/* Central Browser / Product Frame (cframe) */}
-        <div className="relative mx-auto mt-12 max-w-4xl">
+        <ScatterItem index={3} className="relative mx-auto mt-12 max-w-4xl">
           <div className="overflow-hidden rounded-[26px] border-2 border-[#141414] bg-white shadow-[0_12px_0_#141414,0_28px_70px_rgba(31,61,255,0.12)] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_12px_0_#2B4BFF,0_28px_70px_rgba(0,0,0,0.45)]">
             {/* Chrome Window Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#141414] bg-[#F5F5F3] px-5 py-3 dark:border-white/15 dark:bg-[#181C29]">
@@ -267,10 +268,10 @@ export function ProcessStage() {
             </div>
           </div>
 
-          <p className="mx-auto mt-6 max-w-xl text-center text-sm font-medium text-[#6B6B66]">
+          <p className="mx-auto mt-6 max-w-xl text-center text-sm font-medium text-[#6B6B66] dark:text-[#989CA8]">
             {current.caption}
           </p>
-        </div>
+        </ScatterItem>
       </div>
     </section>
   );

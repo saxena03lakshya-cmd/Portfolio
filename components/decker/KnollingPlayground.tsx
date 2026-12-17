@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { LayoutGrid } from "lucide-react";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 import {
   AppEclipse,
   AppFigma,
@@ -215,10 +216,10 @@ export function KnollingPlayground() {
   const list = dataset === "items" ? ITEMS_SET : APPS_SET;
 
   return (
-    <section id="play" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
+    <section id="play" className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header */}
-        <div className="text-center">
+        <ScatterItem index={0} className="text-center">
           <span className="kick-pill h-9 px-4 text-xs" style={{ ["--kr" as string]: "2deg" }}>
             About me
           </span>
@@ -229,9 +230,10 @@ export function KnollingPlayground() {
             Objects on my desk and apps in my dock. Switch between <strong>Items</strong> and{" "}
             <strong>Apps</strong>, drag them around, or flip <strong>Auto layout</strong> to tidy up.
           </p>
-        </div>
+        </ScatterItem>
 
         {/* Dot-Matrix Knolling Board */}
+        <ScatterItem index={1}>
         <div
           ref={boardRef}
           className="knoll-dots relative mt-10 min-h-[540px] overflow-hidden rounded-[32px] border-2 border-[#141414] p-5 shadow-[0_8px_0_#141414] sm:p-7 dark:border-[#2B4BFF] dark:shadow-[0_8px_0_#2B4BFF]"
@@ -304,7 +306,7 @@ export function KnollingPlayground() {
               </>
             )}
 
-            {list.map((item) => {
+            {list.map((item, idx) => {
               const isSelected = selectedNote.id === item.id;
               return (
                 <motion.div
@@ -314,12 +316,20 @@ export function KnollingPlayground() {
                   dragConstraints={boardRef}
                   dragElastic={0.2}
                   onClick={() => setSelectedNote(item)}
+                  initial={{ opacity: 0, scale: 0.72, y: 24 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   animate={
                     autoLayout
                       ? { x: 0, y: 0, rotate: 0 }
                       : { rotate: item.scatter.r }
                   }
-                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 260,
+                    damping: 24,
+                    delay: idx * 0.045,
+                  }}
                   style={
                     autoLayout
                       ? undefined
@@ -358,6 +368,7 @@ export function KnollingPlayground() {
             </span>
           </div>
         </div>
+        </ScatterItem>
       </div>
     </section>
   );

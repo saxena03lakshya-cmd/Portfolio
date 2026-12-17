@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Search, Sparkles } from "lucide-react";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const SKILL_PHRASES = [
   { text: "FRIDAY · Offline OS", cat: "AI & Voice", color: "#4660FF" },
@@ -148,12 +149,12 @@ const CAMERA_PRESETS: Record<PhaseMode, { pos: [number, number, number]; target:
  */
 export function SkillRose3D() {
   const hostRef = useRef<HTMLDivElement | null>(null);
-  const [phase, setPhase] = useState<PhaseMode>("bloom");
+  const [phase, setPhase] = useState<PhaseMode>("scatter");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<number>(-1);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const phaseRef = useRef<PhaseMode>("bloom");
+  const phaseRef = useRef<PhaseMode>("scatter");
   const highlightRef = useRef<number>(-1);
 
   useEffect(() => {
@@ -208,7 +209,7 @@ export function SkillRose3D() {
     const H = Math.max(380, rect.height);
 
     const camera = new THREE.PerspectiveCamera(42, W / H, 0.05, 60);
-    camera.position.set(...CAMERA_PRESETS.bloom.pos);
+    camera.position.set(...CAMERA_PRESETS.scatter.pos);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
@@ -378,8 +379,8 @@ export function SkillRose3D() {
     const uniforms = {
       uAtlas: { value: atlasTex },
       uTime: { value: 0 },
-      uGather: { value: 1.0 },
-      uBloom: { value: 1.0 },
+      uGather: { value: 0.05 },
+      uBloom: { value: 0.0 },
       uHighlightId: { value: -1.0 },
     };
 
@@ -419,8 +420,8 @@ export function SkillRose3D() {
 
     let lastPhase = phaseRef.current;
     let tweenCamera = false;
-    const desiredCamPos = new THREE.Vector3(...CAMERA_PRESETS.bloom.pos);
-    const desiredTarget = new THREE.Vector3(...CAMERA_PRESETS.bloom.target);
+    const desiredCamPos = new THREE.Vector3(...CAMERA_PRESETS.scatter.pos);
+    const desiredTarget = new THREE.Vector3(...CAMERA_PRESETS.scatter.target);
 
     let rafId = 0;
     let prev = performance.now();
@@ -482,11 +483,11 @@ export function SkillRose3D() {
   return (
     <section
       id="rose-3d"
-      className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]"
+      className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <ScatterItem index={0} className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <span className="kick-pill h-8 px-3.5 text-xs" style={{ ["--kr" as string]: "-2deg" }}>
               <Sparkles className="mr-1.5 h-3.5 w-3.5 text-[#1F3DFF]" />
@@ -500,10 +501,10 @@ export function SkillRose3D() {
             Built with a custom Three.js instanced glyph atlas and quaternion-slerp GLSL bloom shader.
             Drag to orbit 360°, zoom into petals, or search any skill to spotlight it.
           </p>
-        </div>
+        </ScatterItem>
 
         {/* 3D Rose Canvas Card */}
-        <div className="mt-10 overflow-hidden rounded-[32px] border-2 border-[#141414] bg-[#07080F] shadow-[0_10px_0_#141414] dark:border-[#2B4BFF] dark:shadow-[0_10px_0_#2B4BFF]">
+        <ScatterItem index={1} className="mt-10 overflow-hidden rounded-[32px] border-2 border-[#141414] bg-[#07080F] shadow-[0_10px_0_#141414] dark:border-[#2B4BFF] dark:shadow-[0_10px_0_#2B4BFF]">
           {/* Top Phase & Search HUD */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#0B0D18] px-5 py-3.5">
             {/* Phase Buttons */}
@@ -601,7 +602,7 @@ export function SkillRose3D() {
               );
             })}
           </div>
-        </div>
+        </ScatterItem>
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import { CHESS_PIECES, ChessPieceProject } from "@/content/content";
 import { PixelPortrait } from "@/components/decker/PixelPortrait";
 import { Tilt3DCard } from "@/components/decker/Tilt3DCard";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const Work3DHologram = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Work3DHologram),
@@ -62,10 +63,10 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
   const visible = CHESS_PIECES.filter((p) => matchesFilter(p, filter));
 
   return (
-    <section id="work" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
+    <section id="work" className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Header & Filter Bar */}
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <ScatterItem index={0} className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
               Selected work,
@@ -90,13 +91,17 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
               </button>
             ))}
           </div>
-        </div>
+        </ScatterItem>
 
         {/* Project Cards Grid */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {visible.map((piece, idx) => (
-            <Tilt3DCard
+            <ScatterItem
               key={piece.id}
+              index={idx}
+              className={idx === 0 && visible.length % 2 === 1 ? "md:col-span-2" : ""}
+            >
+            <Tilt3DCard
               onClick={() => {
                 setActivePiece(piece);
                 setDrawerTab(0);
@@ -110,9 +115,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                   setDrawerTab(0);
                 }
               }}
-              className={`group flex cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-6 shadow-[0_7px_0_#141414] hover:bg-white hover:shadow-[0_11px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_7px_0_#2B4BFF] dark:hover:bg-[#171B29] dark:hover:shadow-[0_11px_0_#2B4BFF] ${
-                idx === 0 && visible.length % 2 === 1 ? "md:col-span-2" : ""
-              }`}
+              className="group flex h-full cursor-pointer flex-col justify-between rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9]/90 p-6 shadow-[0_7px_0_#141414] backdrop-blur-md hover:bg-white hover:shadow-[0_11px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_7px_0_#2B4BFF] dark:hover:bg-[#111528] dark:hover:shadow-[0_11px_0_#2B4BFF]"
             >
               <div>
                 {/* Top Strip */}
@@ -158,6 +161,7 @@ export function WorkShowcase({ externalPieceId, onClearExternal }: WorkShowcaseP
                 </span>
               </div>
             </Tilt3DCard>
+            </ScatterItem>
           ))}
         </div>
       </div>

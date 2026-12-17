@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Building2, GraduationCap, ShieldCheck } from "lucide-react";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 import {
   TactileBrainIcon,
   TactileEarIcon,
@@ -66,11 +67,12 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
   return (
     <section
       id="about"
-      className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]"
+      className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10"
     >
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-8">
         <h2 className="font-display text-[clamp(34px,4.8vw,64px)] leading-[1.12] font-normal tracking-[-0.02em] text-[#141414] dark:text-[#F3F4F6]">
-          <span className="font-ui block text-[clamp(18px,2.2vw,26px)] font-semibold tracking-tight text-[#141414] dark:text-[#F3F4F6]">
+          <ScatterItem index={0}>
+            <span className="font-ui block text-[clamp(18px,2.2vw,26px)] font-semibold tracking-tight text-[#141414] dark:text-[#F3F4F6]">
             I engineer at{" "}
             <button
               type="button"
@@ -107,8 +109,10 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
               </button>
               .
             </span>
-          </span>
+            </span>
+          </ScatterItem>
 
+          <ScatterItem index={1}>
           <span className="mt-8 block">
             I{" "}
             <button
@@ -122,7 +126,9 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
             </button>{" "}
             <span className="italic text-[#7A7A75]">to users &amp; constraints,</span>
           </span>
+          </ScatterItem>
 
+          <ScatterItem index={2}>
           <span className="mt-2 block">
             <button
               type="button"
@@ -135,7 +141,9 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
             </button>{" "}
             <span className="text-[#8C8C87]">systems first,</span>
           </span>
+          </ScatterItem>
 
+          <ScatterItem index={3}>
           <span className="mt-2 block">
             <span className="text-[#8C8C87]">and</span>{" "}
             <button
@@ -149,7 +157,9 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
             </button>{" "}
             <span className="text-[#8C8C87]">offline AI &amp; full-stack code</span>
           </span>
+          </ScatterItem>
 
+          <ScatterItem index={4}>
           <span className="mt-2 block">
             <span className="text-[#8C8C87]">with</span>{" "}
             <button
@@ -162,15 +172,18 @@ export function IntroBio({ onOpenCaseStudy }: IntroBioProps) {
             </button>{" "}
             <span className="text-[#8C8C87]">verified test assertions.</span>
           </span>
+          </ScatterItem>
         </h2>
 
         {/* Interactive Fact Drawer Pill */}
-        <div className="mx-auto mt-10 max-w-2xl rounded-[24px] border-2 border-[#141414] bg-[#F5F5F3] px-6 py-4 text-left shadow-[0_5px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_5px_0_#2B4BFF]">
+        <ScatterItem index={5}>
+        <div className="mx-auto mt-10 max-w-2xl rounded-[24px] border-2 border-[#141414] bg-[#F5F5F3]/90 px-6 py-4 text-left shadow-[0_5px_0_#141414] backdrop-blur-md dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_5px_0_#2B4BFF]">
           <div className="font-mono-tech text-[11px] font-semibold tracking-wider text-[#1F3DFF] uppercase dark:text-[#7B95FF]">
             {activeFact.label}
           </div>
           <p className="mt-1 text-sm leading-relaxed text-[#141414] dark:text-[#E5E7EB]">{activeFact.fact}</p>
         </div>
+        </ScatterItem>
       </div>
     </section>
   );

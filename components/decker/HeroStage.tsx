@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { PixelPortrait } from "@/components/decker/PixelPortrait";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const FLOATING_GLYPHS = [
   { text: "5,000+ Vitest", x: "8%", y: "22%", rot: -8 },
@@ -42,7 +43,7 @@ export function HeroStage({ onScrollDown, leftSlot, rightSlot }: HeroStageProps)
   return (
     <section
       id="top"
-      className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-white pt-24 pb-8 transition-colors duration-300 sm:pt-28 dark:bg-[#0B0C10]"
+      className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-transparent pt-28 pb-10 transition-colors duration-300"
     >
       {/* Floating radial-masked background code glyphs */}
       <div
@@ -68,17 +69,21 @@ export function HeroStage({ onScrollDown, leftSlot, rightSlot }: HeroStageProps)
 
       {/* Centered Editorial Display Headline */}
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
-        <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
-          I build <em className="italic text-[#1F3DFF] dark:text-[#5B78FF]">AI systems</em>,
-          <br />
-          <span className="text-[#7A7A75] dark:text-[#989CA8]">
-            ship code &amp; <em className="italic text-[#141414] dark:text-[#F3F4F6]">3D web</em>.
-          </span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#63635E] sm:text-base dark:text-[#A1A6B3]">
-          Full-Stack Developer at <strong className="font-semibold text-[#141414] dark:text-white">APEX Fashion Lab</strong>{" "}
-          · Offline AI &amp; WebGL Engineer, still hands-on.
-        </p>
+        <ScatterItem index={0}>
+          <h1 className="font-display text-[clamp(44px,6.4vw,84px)] leading-[0.95] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
+            I build <em className="italic text-[#1F3DFF] dark:text-[#5B78FF]">AI systems</em>,
+            <br />
+            <span className="text-[#7A7A75] dark:text-[#989CA8]">
+              ship code &amp; <em className="italic text-[#141414] dark:text-[#F3F4F6]">3D web</em>.
+            </span>
+          </h1>
+        </ScatterItem>
+        <ScatterItem index={1}>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#63635E] sm:text-base dark:text-[#A1A6B3]">
+            Full-Stack Developer at <strong className="font-semibold text-[#141414] dark:text-white">APEX Fashion Lab</strong>{" "}
+            · Offline AI &amp; WebGL Engineer, still hands-on.
+          </p>
+        </ScatterItem>
       </div>
 
       {/* Centered Portrait Stage + Optional Interactive 3D Companion */}
@@ -118,20 +123,25 @@ export function HeroStage({ onScrollDown, leftSlot, rightSlot }: HeroStageProps)
 
           {/* 3D Floating Companion Slots (Desktop) */}
           {leftSlot && (
-            <div className="absolute bottom-6 left-4 z-20 hidden lg:block">{leftSlot}</div>
+            <ScatterItem index={3} className="absolute bottom-6 left-4 z-20 hidden lg:block">
+              {leftSlot}
+            </ScatterItem>
           )}
           {rightSlot && (
-            <div className="absolute right-4 bottom-6 z-20 hidden lg:block">{rightSlot}</div>
+            <ScatterItem index={4} className="absolute right-4 bottom-6 z-20 hidden lg:block">
+              {rightSlot}
+            </ScatterItem>
           )}
 
           {/* Pixelated Portrait Card */}
-          <PixelPortrait
-            src={PORTRAITS[portraitIdx].src}
-            alt="Lakshya Saxena pixelated portrait"
-            blockSize={pixelSize}
-            fullReveal={fullReveal}
-            className="aspect-[1120/1500] w-[min(78vw,340px)] rounded-[36px] border-2 border-[#141414] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px] dark:border-[#2B4BFF] dark:shadow-[0_14px_0_#2B4BFF,0_28px_60px_rgba(0,0,0,0.55)]"
-          >
+          <ScatterItem index={2}>
+            <PixelPortrait
+              src={PORTRAITS[portraitIdx].src}
+              alt="Lakshya Saxena pixelated portrait"
+              blockSize={pixelSize}
+              fullReveal={fullReveal}
+              className="aspect-[1120/1500] w-[min(78vw,340px)] rounded-[36px] border-2 border-[#141414] shadow-[0_14px_0_#141414,0_28px_60px_rgba(0,0,0,0.12)] sm:w-[360px] dark:border-[#2B4BFF] dark:shadow-[0_14px_0_#2B4BFF,0_28px_60px_rgba(0,0,0,0.55)]"
+            >
             {/* Pixel Size Selector */}
             <div className="absolute top-3 right-3 z-20 flex gap-1 rounded-full border border-[#141414]/20 bg-white/85 p-0.5 backdrop-blur-sm">
               {([10, 16, 24] as const).map((sz) => (
@@ -170,7 +180,8 @@ export function HeroStage({ onScrollDown, leftSlot, rightSlot }: HeroStageProps)
                 {PORTRAITS[portraitIdx].label} · Swap
               </button>
             </div>
-          </PixelPortrait>
+            </PixelPortrait>
+          </ScatterItem>
         </div>
       </div>
 

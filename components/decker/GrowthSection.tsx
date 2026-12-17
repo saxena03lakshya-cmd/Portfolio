@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { TrendingUp } from "lucide-react";
+import { ScatterItem } from "@/components/decker/ScatterItem";
 
 const Growth3DBars = dynamic(
   () => import("@/components/decker/Studio3DObjects").then((m) => m.Growth3DBars),
@@ -69,10 +70,10 @@ export function GrowthSection() {
   const active = STAGES[activeIdx];
 
   return (
-    <section id="growth" className="border-t border-[#E8E8E4] bg-white py-24 transition-colors duration-300 sm:py-32 dark:border-white/10 dark:bg-[#0B0C10]">
+    <section id="growth" className="scroll-mt-24 border-t border-[#E8E8E4] bg-transparent py-24 transition-colors duration-300 sm:py-32 dark:border-white/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* Two-Column Header */}
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <ScatterItem index={0} className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="font-display text-[clamp(38px,5.2vw,68px)] leading-[0.98] font-normal tracking-[-0.025em] text-[#141414] dark:text-[#F3F4F6]">
               Growth, <em className="italic text-[#7A7A75] dark:text-[#989CA8]">end to end.</em>
@@ -82,10 +83,10 @@ export function GrowthSection() {
             I engineer across the full loop—from deterministic local AI models and production Shopify
             infrastructure to Java/SQL backends and WebGL multiplayer systems verified by hard tests.
           </p>
-        </div>
+        </ScatterItem>
 
         {/* Interactive Curve Card */}
-        <div className="mt-12 rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9] p-5 shadow-[0_8px_0_#141414] sm:p-8 dark:border-[#2B4BFF] dark:bg-[#131620] dark:shadow-[0_8px_0_#2B4BFF]">
+        <ScatterItem index={1} className="mt-12 rounded-[28px] border-2 border-[#141414] bg-[#FAFAF9]/90 p-5 shadow-[0_8px_0_#141414] backdrop-blur-md sm:p-8 dark:border-[#2B4BFF] dark:bg-[#0B0D18]/85 dark:shadow-[0_8px_0_#2B4BFF]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 font-mono-tech text-xs font-semibold text-[#141414] uppercase dark:text-white">
               <TrendingUp className="h-4 w-4 text-[#1F3DFF]" />
@@ -170,11 +171,11 @@ export function GrowthSection() {
             {STAGES.map((st, idx) => {
               const isActive = idx === activeIdx;
               return (
+                <ScatterItem key={st.id} index={idx} className="h-full">
                 <button
-                  key={st.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`rounded-2xl border-2 p-4 text-left transition-all ${
+                  className={`h-full w-full rounded-2xl border-2 p-4 text-left transition-all ${
                     isActive
                       ? "border-[#141414] bg-white shadow-[0_5px_0_#141414] dark:border-[#2B4BFF] dark:bg-[#181D2C] dark:shadow-[0_5px_0_#2B4BFF]"
                       : "border-[#E8E8E4] bg-[#F5F5F3]/70 hover:border-[#8C8C87] dark:border-white/10 dark:bg-[#0D1018] dark:hover:border-white/30"
@@ -189,6 +190,7 @@ export function GrowthSection() {
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-[#6B6B66] dark:text-[#A1A6B3]">{st.question}</p>
                 </button>
+                </ScatterItem>
               );
             })}
           </div>
@@ -200,7 +202,7 @@ export function GrowthSection() {
             </strong>
             {active.detail}
           </div>
-        </div>
+        </ScatterItem>
       </div>
     </section>
   );
