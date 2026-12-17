@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, Lightformer, RoundedBox } from "@react-three/drei";
+import { Environment, Float, Lightformer, OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
 function StudioLights() {
@@ -114,15 +114,16 @@ export function Hero3DTotem() {
       className="group relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center rounded-[28px] border-2 border-[#141414] bg-[#F5F5F3]/90 shadow-[0_6px_0_#141414] backdrop-blur-sm transition-transform hover:-translate-y-1 dark:border-[#2B4BFF] dark:bg-[#131620]/90 dark:shadow-[0_6px_0_#2B4BFF]"
     >
       <div className="h-36 w-36">
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.3], fov: 40 }} gl={{ alpha: true, antialias: true }}>
+        <Canvas dpr={[1, 1.5]} camera={{ position: [2.1, 1.75, 2.8], fov: 38 }} gl={{ alpha: true, antialias: true }}>
           <StudioLights />
+          <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.07} />
           <Float speed={2} rotationIntensity={0.25} floatIntensity={0.4}>
             <SculptedTotem boost={boost} />
           </Float>
         </Canvas>
       </div>
       <span className="font-mono-tech absolute bottom-2 rounded-full border border-[#141414]/15 bg-white px-2.5 py-0.5 text-[9px] font-semibold text-[#141414] uppercase dark:border-white/15 dark:bg-[#1E2333] dark:text-white">
-        {boost ? "3D BOOST: ON" : "3D · CLICK ME"}
+        {boost ? "ORBIT · BOOST ON" : "DRAG 3D · CLICK"}
       </span>
     </div>
   );
@@ -227,8 +228,9 @@ export function Hero3DShapeSwitcher() {
       className="group relative flex h-44 w-44 cursor-pointer flex-col items-center justify-center rounded-[28px] border-2 border-[#141414] bg-[#F5F5F3]/90 shadow-[0_6px_0_#141414] backdrop-blur-sm transition-transform hover:-translate-y-1 dark:border-[#2B4BFF] dark:bg-[#131620]/90 dark:shadow-[0_6px_0_#2B4BFF]"
     >
       <div className="h-36 w-36">
-        <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.2], fov: 40 }} gl={{ alpha: true, antialias: true }}>
+        <Canvas dpr={[1, 1.5]} camera={{ position: [-1.95, 1.65, 2.7], fov: 38 }} gl={{ alpha: true, antialias: true }}>
           <StudioLights />
+          <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.07} />
           <Float speed={2.1} rotationIntensity={0.25} floatIntensity={0.35}>
             <MorphingGyroMesh mode={mode} />
           </Float>
@@ -261,8 +263,9 @@ export function Craft3DViewport({ wireframe }: { wireframe: boolean }) {
 
   return (
     <div className="relative h-36 w-full overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] dark:border-white/10 dark:bg-[#141824]">
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.2], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [1.85, 1.5, 2.7], fov: 38 }} gl={{ alpha: true, antialias: true }}>
         <StudioLights />
+        <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} />
         <Float speed={1.8} rotationIntensity={0.3} floatIntensity={0.35}>
           <SculptedTotem wireframe={wireframe} />
         </Float>
@@ -382,13 +385,14 @@ export function Growth3DBars({
   if (reduced) return null;
 
   return (
-    <div className="relative h-56 w-full cursor-pointer overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] dark:border-white/10 dark:bg-[#0D1018]">
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.15, 4.4], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <div className="relative h-56 w-full cursor-grab overflow-hidden rounded-2xl border border-[#E8E8E4] bg-[#FAFAF9] active:cursor-grabbing dark:border-white/10 dark:bg-[#0D1018]">
+      <Canvas dpr={[1, 1.5]} camera={{ position: [2.2, 2.1, 3.85], fov: 38 }} gl={{ alpha: true, antialias: true }}>
         <StudioLights />
+        <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.07} minPolarAngle={0.4} maxPolarAngle={1.45} />
         <GrowthPillarsScene activeIdx={activeIdx} onSelect={onSelect} />
       </Canvas>
       <span className="pointer-events-none absolute top-3 left-3 rounded-full border border-[#141414]/15 bg-white/85 px-2.5 py-0.5 font-mono-tech text-[9px] font-semibold text-[#141414] uppercase backdrop-blur-sm dark:border-white/15 dark:bg-[#171B26]/85 dark:text-white">
-        3D STAGE PILLARS · CLICK ANY BAR
+        3D ORBIT PILLARS · DRAG OR CLICK BAR
       </span>
     </div>
   );
@@ -407,9 +411,10 @@ export function Work3DHologram({ tabIndex }: { tabIndex: number }) {
   if (reduced) return null;
 
   return (
-    <div className="relative h-40 w-full overflow-hidden rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] dark:border-[#2B4BFF] dark:bg-[#131620]">
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.1], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <div className="relative h-40 w-full cursor-grab overflow-hidden rounded-2xl border-2 border-[#141414] bg-[#F5F5F3] active:cursor-grabbing dark:border-[#2B4BFF] dark:bg-[#131620]">
+      <Canvas dpr={[1, 1.5]} camera={{ position: [1.9, 1.55, 2.55], fov: 38 }} gl={{ alpha: true, antialias: true }}>
         <StudioLights />
+        <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} />
         <Float speed={2} rotationIntensity={0.25} floatIntensity={0.35}>
           <MorphingGyroMesh mode={tabIndex % 3} />
         </Float>
@@ -448,8 +453,9 @@ export function Footer3DRing() {
       title="Click to boost 3D ring"
       className="h-32 w-32 cursor-pointer"
     >
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 3.1], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [1.85, 1.55, 2.6], fov: 38 }} gl={{ alpha: true, antialias: true }}>
         <StudioLights />
+        <OrbitControls enableZoom={false} enablePan={false} enableDamping dampingFactor={0.08} />
         <Float speed={1.9} rotationIntensity={0.35} floatIntensity={0.4}>
           <SculptedTotem boost={boost} />
         </Float>
