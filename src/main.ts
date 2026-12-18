@@ -16,6 +16,17 @@ const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const root = document.documentElement;
 if (reduced) root.classList.add("calm");
 
+/* ---------- anime controls (public/kits, MIT): loaded only when they are about to be needed ---------- */
+const loaded = new Map<string, Promise<void>>();
+const kit = (path: string) => {
+  if (!loaded.has(path)) loaded.set(path, new Promise((ok, no) => { const s = document.createElement("script"); s.src = `/kits/${path}.js`; s.onload = () => ok(); s.onerror = () => no(new Error(path)); document.head.append(s); }));
+  return loaded.get(path)!;
+};
+const near = (sel: string, paths: string[], then?: () => void) => {
+  const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); Promise.all(paths.map(kit)).then(() => { then?.(); ScrollTrigger.refresh(); }).catch((err) => console.warn("control unavailable", err)); }, { rootMargin: "150% 0px" });
+  io.observe($(sel));
+};
+
 /* ---------- smooth scroll ---------- */
 let lenis: Lenis | null = null;
 if (!reduced) {
@@ -28,11 +39,8 @@ const film = $(".film");
 const goTo = (y: number, instant = false) => { if (lenis) lenis.scrollTo(y, instant ? { immediate: true, force: true } : { duration: 1.2 }); else scrollTo(0, y); };
 const filmEnd = () => film.offsetTop + film.offsetHeight - innerHeight;
 $(".skip").addEventListener("click", () => goTo(filmEnd(), true));
-$$<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-  e.preventDefault();
-  const id = a.getAttribute("href")!;
-  goTo(id === "#top" ? 0 : $(id).getBoundingClientRect().top + scrollY + (id === "#work" && !reduced ? innerHeight * 2.1 : 0), true);
-}));
+const jump = (id: string) => goTo(id === "#top" ? 0 : $(id).getBoundingClientRect().top + scrollY + (id === "#work" && !reduced ? innerHeight * 2.1 : 0), true);
+$$<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); jump(a.getAttribute("href")!); }));
 ScrollTrigger.create({ trigger: film, start: "bottom 40%", end: "max", onToggle: (s) => root.classList.toggle("past-film", s.isActive) });
 
 /* ---------- the film ---------- */
@@ -40,14 +48,70 @@ ScrollTrigger.create({ trigger: film, start: "bottom 40%", end: "max", onToggle:
   const hero = $(".hero");
   if (reduced) { hero.classList.add("no-gl", "is-ready"); return; }
   try {
-    const f = await createFilm(hero, film);
+    const bar = $<HTMLElement & { set?: (v: number) => void }>("cockpit-loading"), boot = $(".boot");
+    const first = !sessionStorage.getItem("seen");                // the full ignition plays once per visit
+    let k = 0;
+    const feed = () => bar.set?.(Math.min(0.99, k));
+    if (first) customElements.whenDefined("cockpit-loading").then(() => { boot.classList.add("has-bar"); feed(); });
+    const f = await createFilm(hero, film, (v) => { k = v; boot.style.setProperty("--k", String(v)); feed(); });
+    if (first && bar.set) {
+      await new Promise<void>((ok) => { bar.addEventListener("cockpit:done", () => setTimeout(ok, 1250), { once: true }); setTimeout(ok, 2600); bar.set!(1); });
+    }
+    sessionStorage.setItem("seen", "1");
     hero.classList.add("is-ready");
+    setTimeout(() => boot.remove(), 600);
     if (import.meta.env.DEV) (window as any).__film = f;
   } catch (err) {
     console.error("3D intro unavailable, showing the still hero", err);
     root.classList.add("calm"); hero.classList.add("no-gl", "is-ready"); ScrollTrigger.refresh();
   }
 })();
+
+/* ---------- buttons with an impact, and the command palette ---------- */
+{
+  kit("sakuga/button").catch(() => {});
+  $$("[data-go]").forEach((b) => b.addEventListener("click", () => setTimeout(() => jump(b.dataset.go!), reduced ? 0 : 520)));
+  $$("[data-open]").forEach((b) => b.addEventListener("click", () => window.open(b.dataset.open!, "_blank", "noopener")));
+
+  const open = (u: string) => () => { window.open(u, "_blank", "noopener"); };
+  const G = "https://github.com/saxena03lakshya-cmd";
+  const items = [
+    ["Projects", () => jump("#work")], ["Experience", () => jump("#experience")], ["Skills", () => jump("#skills")], ["GitHub activity", () => jump("#github")],
+    ["Contact", () => jump("#contact")], ["Open resume", open("/Lakshya-Saxena-Resume.pdf")], ["Open GitHub", open(G)], ["Open LinkedIn", open("https://www.linkedin.com/in/lakshya-saxena-07a662384/")], ["Replay the intro", () => jump("#top")],
+  ] as [string, () => void][];
+  (window as any).PALETTE_ITEMS = items.map(([label], i) => ({ id: String(i), label, activeText: label }));
+  const wrap = $(".palette"), el = $<any>("sakuga-command");
+  let back: HTMLElement | null = null;
+  const hide = () => { if (wrap.hidden) return; wrap.hidden = true; lenis?.start(); back?.focus({ preventScroll: true }); };
+  const show = async () => { await kit("sakuga/command"); back = document.activeElement as HTMLElement; wrap.hidden = false; lenis?.stop(); el.cutIn(); };
+  $(".nav__cmd").addEventListener("click", show);
+  addEventListener("keydown", (e) => {                             // runs first, so the palette is on screen before it plays its entrance
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); e.stopImmediatePropagation(); wrap.hidden ? show() : hide(); }
+    else if (e.key === "Escape") hide();
+  }, { capture: true });
+  wrap.addEventListener("pointerdown", (e) => { if (e.target === wrap) hide(); });
+  el.addEventListener("close", hide);
+  el.addEventListener("execute", (e: CustomEvent) => { const run = items[Number(e.detail.item.id)][1]; if (/^Open /.test(e.detail.item.label)) { run(); hide(); } else setTimeout(() => { hide(); run(); }, reduced ? 0 : 520); });
+}
+
+/* ---------- the other controls ---------- */
+(window as any).DECK_CARDS = [
+  { num: "Google Student Ambassador", tag: "Campus", note: "Selected through a competitive interview" },
+  { num: "Certificate of Recognition", tag: "APEX Fashion Lab", note: "Core Tech Team" },
+  { num: "Blockchain Fundamentals", tag: "Cyfrin Updraft", note: "Course certificate" },
+  { num: "100+ challenges", tag: "HackerRank", note: "Problem solving" },
+];
+near(".certs", ["sakuga/swipe-deck"]);
+near(".skills", ["sakuga/segmented"], () => {
+  const seg = $("sakuga-segmented");
+  seg.addEventListener("change", (e) => { const v = (e as CustomEvent).detail.value as string; $$(".plank").forEach((p) => { p.classList.toggle("is-lit", p.dataset.k === v); p.classList.toggle("is-dim", v !== "All" && p.dataset.k !== v); }); });
+});
+near(".git", ["cockpit/dial"], () => { const d = $<any>("cockpit-dial"), set = () => $(".git").style.setProperty("--gain", String(0.25 + (d.value / 100) * 2.6)); d.addEventListener("input", set); set(); });
+near(".contact", ["cockpit/launch", "sakuga/copy"], () => {
+  const note = $("[data-launch]");
+  $("cockpit-launch").addEventListener("cockpit:launch", () => { note.textContent = "Launched. Your email app should be open."; location.href = "mailto:lakshya03saxena@gmail.com?subject=Hello%20Lakshya"; });
+});
+near(".work", ["cockpit/agent"], () => document.dispatchEvent(new Event("agent-ready")));
 
 /* ---------- headings: letters swing open on their left edge, like the title ---------- */
 $$("[data-swing]").forEach((el) => {
@@ -138,11 +202,5 @@ if (!reduced) {
   ScrollTrigger.refresh();
 })();
 
-/* ---------- contact ---------- */
-const mail = $<HTMLButtonElement>("[data-copy]");
-mail.addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(mail.dataset.copy!); } catch { location.href = `mailto:${mail.dataset.copy}`; return; }
-  mail.classList.add("copied"); setTimeout(() => mail.classList.remove("copied"), 1800);
-});
 addEventListener("load", () => ScrollTrigger.refresh());
 document.fonts.ready.then(() => ScrollTrigger.refresh());

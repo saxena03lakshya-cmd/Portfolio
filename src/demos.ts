@@ -16,6 +16,7 @@ function friday(el: HTMLElement): Demo {
   el.innerHTML = `
     <span class="demo-tag">How it works — wake → listen → think → speak</span>
     <canvas class="demo-canvas"></canvas>
+    <div class="friday-bot"></div>
     <div class="friday-say"><small>YOU</small><span data-say></span></div>
     <div class="friday-stages"><span>WAKE</span><span>WHISPER</span><span>OLLAMA</span><span>KOKORO</span></div>`;
   const canvas = el.querySelector("canvas")!;
@@ -30,6 +31,10 @@ function friday(el: HTMLElement): Demo {
     ["“Friday, set an alarm for seven.”", "Alarm set for 7:00 AM."],
     ["“Friday, open Safari.”", "Opening Safari."],
   ];
+  // once the hologram has loaded it takes over from the plain reactor and acts out each stage
+  let bot: any = null;
+  document.addEventListener("agent-ready", () => { bot = document.createElement("cockpit-agent"); el.querySelector(".friday-bot")!.append(bot); el.classList.add("has-bot"); }, { once: true });
+  const act = (state: string, task: string) => bot?.set?.(state, task.replace(/[“”]/g, "").slice(0, 34));
   let raf = 0, alive = false, level = 0, target = 0, stage = -1;
 
   const draw = (time: number) => {
@@ -79,11 +84,11 @@ function friday(el: HTMLElement): Demo {
     let k = 0;
     while (alive) {
       const [q, a] = lines[k++ % lines.length];
-      who.textContent = "YOU"; setStage(0); target = 0.15; say.textContent = "";
+      who.textContent = "YOU"; setStage(0); target = 0.15; say.textContent = ""; act("standby", "waiting for her name");
       await wait(700);
-      setStage(1); target = 0.6; await type(q); await wait(500);
-      setStage(2); target = 0.1; await wait(900);
-      who.textContent = "FRIDAY"; setStage(3); target = 1; await type(a); await wait(1400);
+      setStage(1); target = 0.6; act("working", q); await type(q); await wait(500);
+      setStage(2); target = 0.1; act("thinking", "local model"); await wait(900);
+      who.textContent = "FRIDAY"; setStage(3); target = 1; act(k % 4 === 0 ? "done" : "working", a); await type(a); await wait(1400);
       target = 0; await wait(600);
     }
   };

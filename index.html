@@ -14,55 +14,32 @@
 </head>
 <body>
   <header class="nav"><a href="#top" class="plate" aria-label="Back to top">LAKSHYA</a>
-    <nav aria-label="Sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#contact">Contact</a></nav></header>
+    <nav aria-label="Sections"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#contact">Contact</a><button type="button" class="nav__cmd" aria-label="Open the command palette"><span>⌘K</span></button></nav></header>
+  <div class="palette" hidden><sakuga-command></sakuga-command></div>
   <main id="top">
     <section class="film"><div class="hero">
       <canvas class="stage__gl" aria-hidden="true"></canvas>
       <div class="room" aria-hidden="true">
-        <svg class="room__bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="rg" cx=".5" cy=".43" r=".72"><stop offset=".3" stop-color="#ffd9a0"/><stop offset=".48" stop-color="#2f50ff"/><stop offset=".78" stop-color="#1226a8"/><stop offset="1" stop-color="#050a26"/></radialGradient>
-            <radialGradient id="fog" gradientUnits="userSpaceOnUse" cx="800" cy="400" r="760"><stop class="fog0" offset="0" stop-color="#fff8ea"/><stop class="fog1" offset=".02" stop-color="#fff8ea"/></radialGradient>
-            <radialGradient id="ry" gradientUnits="userSpaceOnUse" cx="800" cy="385" r="1000"><stop offset=".3" stop-color="#fff0d6" stop-opacity=".95"/><stop offset="1" stop-color="#ffb35a" stop-opacity="0"/></radialGradient>
-            <mask id="scr"><rect x="-800" y="-800" width="3200" height="2500" fill="#fff"/><path d="M318 118L1282 118L1268 648L332 648Z" fill="#000"/></mask>
-          </defs>
-          <path class="room__screen"  d="M318 118L1282 118L1268 648L332 648Z" fill="url(#fog)"/>
-          <g mask="url(#scr)">
-            <rect width="1600" height="900" fill="url(#rg)"/><path d="M800 385L-99 1586L-166 1533ZM800 385L2290 214L2297 289ZM800 385L101 -942L167 -975ZM800 385L265 1786L174 1748ZM800 385L-657 741L-677 646ZM800 385L331 1810L242 1777ZM800 385L1108 -1083L1180 -1066ZM800 385L-595 936L-608 902ZM800 385L971 -1105L1024 -1098ZM800 385L-2 -883L28 -901ZM800 385L2111 1113L2094 1144ZM800 385L1326 -1020L1361 -1006ZM800 385L2008 -504L2039 -460ZM800 385L-544 -281L-520 -327ZM800 385L-299 -636L-277 -659ZM800 385L-398 1288L-455 1206ZM800 385L1476 1724L1406 1757ZM800 385L127 1725L84 1703ZM800 385L2286 590L2282 615ZM800 385L2210 -127L2238 -40ZM800 385L1231 -1052L1316 -1024ZM800 385L2231 -66L2241 -31ZM800 385L-511 -344L-479 -399ZM800 385L-563 -241L-518 -331ZM800 385L845 -1114L948 -1108ZM800 385L1939 1361L1888 1418ZM800 385L85 -934L160 -972ZM800 385L-337 -593L-276 -660ZM800 385L358 1818L264 1786ZM800 385L-426 1249L-466 1189ZM800 385L1971 -552L2020 -488ZM800 385L271 1788L231 1773ZM800 385L139 1731L73 1697ZM800 385L2298 303L2300 400Z" fill="url(#ry)"/>
-            <path d="M296 96L1304 96L1288 672L312 672Z" fill="#0e1430" stroke="#03050f" stroke-width="10"/>
-            <path d="M710 672h180l22 74H688Z" fill="#0a0f26" stroke="#03050f" stroke-width="8"/>
-            <path d="M0 900L0 800L300 742H1300L1600 800V900Z" fill="#0b1554" stroke="#03050f" stroke-width="10"/>
-            <path d="M300 742H1300L1420 766H180Z" fill="#ffb648" opacity=".75"/>
-            <path d="M120 900l40-150h110l10 150zM1330 900l6-118h120l34 118z" fill="#060a1c"/>
-          </g>
-          <path d="M318 118L1282 118L1268 648L332 648Z" fill="none" stroke="#03050f" stroke-width="9"/>
+        <svg class="room__bg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+          <defs><radialGradient id="fog" gradientUnits="userSpaceOnUse" cx="640" cy="440" r="760"><stop class="fog0" offset="0" stop-color="#fffdf2"/><stop class="fog1" offset=".02" stop-color="#fffbe6"/></radialGradient>
+            <mask id="scr"><rect x="-1280" y="-720" width="3840" height="2160" fill="#fff"/><path d="M-60 150L0 157Q640 186 1254 170L1268 780L-60 780Z" fill="#000"/></mask></defs>
+          <path class="room__screen" d="M-60 148L0 155Q640 184 1256 168L1270 780L-60 780Z" fill="url(#fog)"/>
+          <image href="/reel/room.webp" width="1280" height="720" mask="url(#scr)"/>
         </svg>
-        <svg class="room__head" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-          <g stroke="#ffb03a" stroke-width="9" stroke-linejoin="round">
-            <path d="M430 910C440 760 560 706 704 676Q736 660 738 600H862Q864 660 896 676C1040 706 1160 760 1170 910Z" fill="#070a18"/>
-            <path d="M923 452Q958 489 922 501Q936 531 898 545Q907 575 866 578Q863 622 831 602Q816 637 790 599Q754 633 752 594Q731 597 714 557Q672 568 686 527Q645 520 676 477Q657 449 682 429Q651 399 691 384Q685 353 719 344Q724 292 753 315Q760 286 790 297Q799 278 830 305Q853 278 868 324Q900 317 897 362Q934 374 923 401Q946 426 923 452Z" fill="#05070f"/>
-          </g>
-          <path d="M842 497c11 -11 21 3 11 11s-11 -2 -3 -7M787 578c15 -15 31 5 15 15s-15 -3 -5 -11M767 563c11 -11 21 3 11 11s-11 -2 -3 -7M724 522c14 -14 28 4 14 14s-14 -3 -4 -10M888 528c11 -11 21 3 11 11s-11 -2 -3 -7M795 557c12 -12 23 3 12 12s-12 -2 -3 -8M793 480c10 -10 19 3 10 10s-10 -2 -3 -7M765 428c14 -14 28 4 14 14s-14 -3 -4 -10M759 503c17 -17 33 5 17 17s-17 -3 -5 -12M730 461c16 -16 32 5 16 16s-16 -3 -5 -11M813 487c16 -16 33 5 16 16s-16 -3 -5 -11M817 408c11 -11 21 3 11 11s-11 -2 -3 -7M793 329c11 -11 21 3 11 11s-11 -2 -3 -7M894 416c14 -14 28 4 14 14s-14 -3 -4 -10M776 467c9 -9 19 3 9 9s-9 -2 -3 -7M839 441c15 -15 29 4 15 15s-15 -3 -4 -10M796 563c14 -14 28 4 14 14s-14 -3 -4 -10M791 491c15 -15 30 4 15 15s-15 -3 -4 -10M835 471c13 -13 27 4 13 13s-13 -3 -4 -9M845 382c11 -11 22 3 11 11s-11 -2 -3 -8M832 431c9 -9 18 3 9 9s-9 -2 -3 -6M793 521c9 -9 19 3 9 9s-9 -2 -3 -7M823 507c14 -14 27 4 14 14s-14 -3 -4 -10M835 497c16 -16 32 5 16 16s-16 -3 -5 -11M878 441c15 -15 29 4 15 15s-15 -3 -4 -10M774 434c9 -9 19 3 9 9s-9 -2 -3 -6M901 466c15 -15 29 4 15 15s-15 -3 -4 -10M819 447c14 -14 28 4 14 14s-14 -3 -4 -10M716 463c12 -12 23 3 12 12s-12 -2 -3 -8M825 452c13 -13 27 4 13 13s-13 -3 -4 -9M792 333c15 -15 30 4 15 15s-15 -3 -4 -10M774 349c16 -16 33 5 16 16s-16 -3 -5 -11M752 529c16 -16 32 5 16 16s-16 -3 -5 -11M839 404c15 -15 31 5 15 15s-15 -3 -5 -11M846 389c14 -14 28 4 14 14s-14 -3 -4 -10M747 509c14 -14 28 4 14 14s-14 -3 -4 -10M867 496c17 -17 34 5 17 17s-17 -3 -5 -12M862 383c12 -12 24 4 12 12s-12 -2 -4 -8M793 368c13 -13 25 4 13 13s-13 -3 -4 -9M813 426c15 -15 30 5 15 15s-15 -3 -5 -11M872 468c13 -13 26 4 13 13s-13 -3 -4 -9M810 549c13 -13 26 4 13 13s-13 -3 -4 -9M723 372c11 -11 22 3 11 11s-11 -2 -3 -8M845 456c14 -14 29 4 14 14s-14 -3 -4 -10M810 490c16 -16 32 5 16 16s-16 -3 -5 -11M769 394c16 -16 32 5 16 16s-16 -3 -5 -11M763 535c11 -11 21 3 11 11s-11 -2 -3 -7M717 498c16 -16 33 5 16 16s-16 -3 -5 -11M839 409c14 -14 27 4 14 14s-14 -3 -4 -10M788 485c13 -13 26 4 13 13s-13 -3 -4 -9M850 355c15 -15 29 4 15 15s-15 -3 -4 -10M841 436c10 -10 21 3 10 10s-10 -2 -3 -7M759 468c11 -11 21 3 11 11s-11 -2 -3 -7M735 498c13 -13 26 4 13 13s-13 -3 -4 -9M762 555c17 -17 34 5 17 17s-17 -3 -5 -12M777 461c9 -9 19 3 9 9s-9 -2 -3 -6M815 434c15 -15 29 4 15 15s-15 -3 -4 -10M758 429c15 -15 31 5 15 15s-15 -3 -5 -11M830 456c13 -13 25 4 13 13s-13 -3 -4 -9M893 469c11 -11 22 3 11 11s-11 -2 -3 -8" fill="none" stroke="#1c2440" stroke-width="5" stroke-linecap="round"/>
-          <path d="M520 900C540 800 620 760 720 735M1080 900C1060 800 980 760 880 735M800 690V900" fill="none" stroke="#1d2644" stroke-width="6"/>
-          <path d="M676 500C662 250 938 250 924 500" fill="none" stroke="#03050f" stroke-width="40"/><path d="M676 500C662 250 938 250 924 500" fill="none" stroke="#f1ebe4" stroke-width="25"/>
-          <g fill="#f1ebe4" stroke="#03050f" stroke-width="9"><rect x="640" y="446" width="56" height="128" rx="26"/><rect x="904" y="446" width="56" height="128" rx="26"/></g>
-          <path d="M652 470v80M948 470v80" stroke="#ffb03a" stroke-width="7"/>
-        </svg>
-        
+        <svg class="room__head" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><image href="/reel/head.webp" width="1280" height="720"/></svg>
       </div>
-      <div class="cmds" aria-hidden="true"><b class="cmd" data-panel="1" style="left:6%;top:13%"><i>$</i> npm run dev</b><b class="cmd" data-panel="2" style="left:6%;bottom:16%"><i>$</i> coffee --refill</b><b class="cmd" data-panel="3" style="left:39%;top:9%"><i>$</i> git push</b><b class="cmd" data-panel="4" style="left:6%;top:13%"><i>$</i> deploy --prod</b></div>
       <span class="hero__logo" aria-hidden="true"><span class="plate">LAKSHYA</span></span>
       <span class="hero__open">Open to work</span>
       <div class="hero__copy">
         <h1 class="hero__h1" aria-label="Lakshya Saxena, Full Stack Developer"><span>FULL STACK</span><span>DEVELOPER</span></h1>
         <p class="hero__sub">Websites that ship, and AI tools that run offline.</p>
-        <div class="hero__btns"><a class="btn" href="#work">See projects</a><a class="btn btn--line" href="/Lakshya-Saxena-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+        <div class="hero__btns"><sakuga-button data-go="#work">See projects</sakuga-button><sakuga-button variant="secondary" data-open="/Lakshya-Saxena-Resume.pdf">Resume</sakuga-button></div>
       </div>
       <img class="hero__me" src="/intro/me-beach.webp" alt="Lakshya Saxena in a black shirt and sunglasses" />
       <p class="cue" aria-hidden="true"><span>Scroll to play</span><i></i></p>
       <button class="skip" type="button">Skip intro</button>
       <div class="film__bar" aria-hidden="true"></div>
-      <div class="boot" aria-hidden="true"><i></i></div>
+      <div class="boot"><i></i><cockpit-loading></cockpit-loading></div>
     </div></section>
 
     <section class="about" id="about"><p class="about__text">My name means <em>the aim.</em> I study computer science, ship production websites for fashion brands, and build AI tools that keep working with the <em>Wi-Fi off.</em></p></section>
@@ -78,17 +55,22 @@
 
     <section class="exp" id="experience"><h2 data-swing>EXPERIENCE</h2><ol class="doors"><li class="door"><p class="door__when mono">Jun 2026 to now</p><div><h3>Full Stack Developer</h3><p class="door__org">APEX Fashion Lab · Core Tech Team · Remote</p><ul><li>Build, configure and maintain client websites and Shopify stores end to end, including domain, DNS and URL-redirect setup during site migrations.</li><li>Debug production issues across front end, back end and third-party platforms, tracing root causes through logs, error output and configuration.</li><li>Serve as the technical point of contact for clients and internal teams.</li></ul></div></li><li class="door"><p class="door__when mono">6 months</p><div><h3>Intern, Founder's Office</h3><p class="door__org">ZUZUVI</p><ul><li>Worked directly with the founder on operations and client management.</li><li>Coordinated work across departments and communicated with senior stakeholders.</li></ul></div></li><li class="door"><p class="door__when mono">Campus</p><div><h3>Google Student Ambassador</h3><p class="door__org">Selected through a competitive interview</p><ul><li>Led community engagement on campus.</li></ul></div></li><li class="door"><p class="door__when mono">2025 to 2029</p><div><h3>B.Tech, Computer Science</h3><p class="door__org">PWIOI · Medhavi Skills University · CGPA 8.0</p><ul><li>Operating systems, computer networks, DBMS, data structures and algorithms, OOP.</li></ul></div></li></ol></section>
 
-    <section class="skills" id="skills"><h2 data-swing>SKILLS</h2><ul class="planks"><li class="plank"><h3>Languages</h3><p>Java, JavaScript, TypeScript, Python, C/C++, SQL, HTML/CSS</p></li><li class="plank"><h3>Web &amp; backend</h3><p>Next.js, Java Servlets, JDBC, Apache Tomcat, Shopify Liquid</p></li><li class="plank"><h3>Data &amp; infra</h3><p>MySQL, DNS and domains, URL redirects, site migrations</p></li><li class="plank"><h3>AI</h3><p>Local LLMs, Ollama, whisper.cpp, Gemini API, prompt-injection defence</p></li><li class="plank"><h3>Tools</h3><p>Git and GitHub, VS Code, Eclipse, Bash and Zsh, macOS, Windows</p></li><li class="plank"><h3>Certificates</h3><p>APEX Certificate of Recognition, Cyfrin Updraft Blockchain Fundamentals, HackerRank 100+ challenges</p></li></ul></section>
+    <section class="skills" id="skills"><h2 data-swing>SKILLS</h2><sakuga-segmented options="All,Languages,Web,Data,AI,Tools"></sakuga-segmented><ul class="planks"><li class="plank" data-k="Languages"><h3>Languages</h3><p>Java, JavaScript, TypeScript, Python, C/C++, SQL, HTML/CSS</p></li><li class="plank" data-k="Web"><h3>Web &amp; backend</h3><p>Next.js, Java Servlets, JDBC, Apache Tomcat, Shopify Liquid</p></li><li class="plank" data-k="Data"><h3>Data &amp; infra</h3><p>MySQL, DNS and domains, URL redirects, site migrations</p></li><li class="plank" data-k="AI"><h3>AI</h3><p>Local LLMs, Ollama, whisper.cpp, Gemini API, prompt-injection defence</p></li><li class="plank" data-k="Tools"><h3>Tools</h3><p>Git and GitHub, VS Code, Eclipse, Bash and Zsh, macOS, Windows</p></li></ul></section>
+
+    <section class="certs" id="certificates"><h2 data-swing>PROOF</h2><div class="certs__deck"><sakuga-swipe-deck></sakuga-swipe-deck></div></section>
 
     <section class="git" id="github"><div class="git__copy"><h2 data-swing>GITHUB</h2><p class="git__line"><b data-gh-total>Public code</b> <span data-gh-cap>from the last year</span></p>
-      <a class="btn" href="https://github.com/saxena03lakshya-cmd" target="_blank" rel="noopener">saxena03lakshya-cmd ↗</a></div><div class="git__scene"><div class="gh" data-gh></div></div></section>
+      <a class="btn" href="https://github.com/saxena03lakshya-cmd" target="_blank" rel="noopener">saxena03lakshya-cmd ↗</a><div class="git__dial"><cockpit-dial value="40"></cockpit-dial><p>Turn the dial to raise the activity field.</p></div></div><div class="git__scene"><div class="gh" data-gh></div></div></section>
 
     <section class="contact" id="contact"><h2 data-swing>LET'S BUILD</h2>
-      <button class="contact__mail" data-copy="lakshya03saxena@gmail.com">lakshya03saxena@gmail.com</button>
+      <a class="contact__mail" href="mailto:lakshya03saxena@gmail.com">lakshya03saxena@gmail.com</a>
+      <div class="contact__launch"><cockpit-launch></cockpit-launch><p data-launch>Lift the orange guard, then hold the red button to open an email to me.</p></div>
+      <sakuga-copy value="lakshya03saxena@gmail.com" label="Copy my email"></sakuga-copy>
       <p class="contact__note">Open to developer roles, and to relocating to the UAE.</p>
       <div class="btns"><a class="btn" href="https://www.linkedin.com/in/lakshya-saxena-07a662384/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn btn--line" href="https://github.com/saxena03lakshya-cmd" target="_blank" rel="noopener">GitHub ↗</a><a class="btn btn--line" href="/Lakshya-Saxena-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
-      <footer><span>© 2026 Lakshya Saxena</span><a href="#top">Back to the start ↑</a></footer></section>
+      <footer><span>© 2026 Lakshya Saxena</span><span class="credit">Controls adapted from <a href="https://github.com/finktheartist/sakuga-vfx" target="_blank" rel="noopener">Sakuga VFX</a> and <a href="https://github.com/finktheartist/cockpit-ui" target="_blank" rel="noopener">Cockpit UI</a> by Justin Finkelman</span><a href="#top">Back to the start ↑</a></footer></section>
   </main>
+  <script async src="/kits/cockpit/loading.js"></script>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

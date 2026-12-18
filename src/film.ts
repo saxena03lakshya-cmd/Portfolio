@@ -1,4 +1,4 @@
-/* The scroll film: stills -> over the shoulder -> corridor inside the name -> metal title -> walk-in -> hero.
+/* The scroll film: your video, frame by frame -> into the monitor -> corridor inside the name -> metal title -> walk-in -> hero.
    Every frame is a pure function of one clock. Scrolling drives that clock, forwards and backwards. */
 import * as THREE from "three";
 import { Font, type FontData } from "three/examples/jsm/loaders/FontLoader.js";
@@ -9,17 +9,33 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { wallArt } from "./walls";
 
 /* ---------- timing (seconds) ---------- */
-const PANEL = 0.74;                 // each comic panel
 const T = {
-  room: PANEL * 6,                  // monitor scene starts
-  fly: PANEL * 6 + 0.75,            // camera goes into the screen
-  rise: 8.3,                        // camera lifts out of the corridor
-  title: 11.7,                      // name is fully readable
-  walk: 12.7,                       // you walk in
-  logo: 13.7,                       // name flies to the corner, as you pass it
-  arrive: 16,                       // you stop on the right
-  end: 16.9,
+  reel: 6.5,                        // the video plays across this stretch
+  push: 6.65,                       // its last shot runs backwards: the camera pushes in on the monitor
+  fly: 7.3,                         // over the shoulder and into the screen
+  rise: 10.4,                       // camera lifts out of the corridor
+  title: 13.8,                      // name is fully readable
+  walk: 14.8,                       // you walk in
+  logo: 15.8,                       // name flies to the corner, as you pass it
+  arrive: 18.1,                     // you stop on the right
+  end: 19,
 };
+
+/* ---------- the video ---------- */
+const FRAMES = 84;                                  // public/reel/{l,s}/000..083.webp
+const CUTS = [10, 23, 39, 49, 59, 74];              // last frame of each shot
+const FOCUS = [0.3, 0.43, 0.5, 0.47, 0.27, 0.5, 0.5]; // what to keep in view on a tall phone, per shot
+const MELT = 4;                                     // a cut lasts this many frames, melting through light
+/** the glowing screen in frames 75..83: centre x, centre y, width (px of 1280x720). Used to line frames up so the push-in does not ghost. */
+const SCREEN: [number, number, number][] = [[637, 480, 1236], [637.5, 435, 915], [638, 414.5, 762], [638.5, 400.5, 673], [639, 391.5, 616], [638.5, 385, 577], [638.5, 380, 547], [638.5, 376.5, 527], [638.5, 374, 511]];
+const units = FRAMES - 1 + CUTS.length * (MELT - 1);
+/** clock -> position in frames (10.5 = halfway between frames 10 and 11) */
+function reelAt(t: number) {
+  if (t >= T.push) { const k = clamp((t - T.push) / (T.fly - T.push)); return FRAMES - 1 - 8 * (0.35 * k + 0.65 * k * k); }
+  let u = clamp(t / T.reel) * units;
+  for (let i = 0; i < FRAMES - 1; i++) { const w = CUTS.includes(i) ? MELT : 1; if (u <= w) return i + u / w; u -= w; }
+  return FRAMES - 1;
+}
 const CAP = 10;                     // letter height in world units
 const DEPTH = 3;                    // how deep the letters are cut (= corridor height)
 
@@ -48,7 +64,7 @@ const loadImg = (src: string) => new Promise<HTMLImageElement>((ok, no) => {
 
 export interface Film { tl: gsap.core.Timeline; progress(): number }
 
-export async function createFilm(root: HTMLElement, track_: HTMLElement): Promise<Film> {
+export async function createFilm(root: HTMLElement, track_: HTMLElement, onProgress: (k: number) => void): Promise<Film> {
   const $ = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s)!;
   const canvas = $<HTMLCanvasElement>(".stage__gl");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -56,11 +72,30 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  const [panels, beach, stone] = await Promise.all([
-    Promise.all([1, 2, 3, 4, 5, 6].map((i) => loadImg(`/intro/panel-${i}.jpg`))),
-    loadImg("/intro/me-beach.webp"), loadImg("/intro/me-stone.webp"),
+  const net = (navigator as any).connection;        // the lighter set is for slow or data-saving connections
+  const dir = `/reel/${net?.saveData || /2g|3g/.test(net?.effectiveType ?? "") ? "s" : "l"}/`;
+  let got = 0;
+  const step1 = <X,>(p: Promise<X>) => p.then((v) => { onProgress(++got / (FRAMES + 3)); return v; });
+  const [blobs, eyes, beach, stone] = await Promise.all([
+    Promise.all(Array.from({ length: FRAMES }, (_, i) => step1(fetch(`${dir}${String(i).padStart(3, "0")}.webp`).then((r) => { if (!r.ok) throw new Error(`frame ${i}`); return r.blob(); })))),
+    step1(loadImg("/intro/panel-6.jpg")), step1(loadImg("/intro/me-beach.webp")), step1(loadImg("/intro/me-stone.webp")),
     document.fonts.load('800 40px "Saira Condensed"'), document.fonts.load('40px "IBM Plex Mono"'), document.fonts.load('40px "Inter Variable"'),
   ]);
+
+  /* decoded frames near the playhead only, so memory stays small */
+  const decoded = new Map<number, ImageBitmap>(), pending = new Set<number>();
+  let redraw = () => {};
+  const decode = async (i: number) => {
+    if (i < 0 || i >= FRAMES || decoded.has(i) || pending.has(i)) return;
+    pending.add(i);
+    try { decoded.set(i, await createImageBitmap(blobs[i])); redraw(); } finally { pending.delete(i); }
+  };
+  const around = (i: number) => {
+    for (let d = 0; d <= 12; d++) { decode(i + d); decode(i - d); }
+    if (decoded.size > 40) for (const [k, b] of decoded) if (Math.abs(k - i) > 18) { b.close(); decoded.delete(k); }
+  };
+  const nearest = (i: number) => { for (let d = 0; d < FRAMES; d++) { if (decoded.has(i - d)) return i - d; if (decoded.has(i + d)) return i + d; } return 0; };
+  await Promise.all([0, 1, 2, 3, 4, 5].map(decode));
 
   const tex = (src: TexImageSource) => {
     const x = new THREE.Texture(src as HTMLImageElement);
@@ -69,57 +104,47 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
   };
 
   /* =============== 1. comic =============== */
-  const panelTex = panels.map(tex);
-  const comicU = {
-    uA: { value: panelTex[0] }, uB: { value: panelTex[0] }, uK: { value: 0 }, uTint: { value: 0 },
-    uZa: { value: 1 }, uZb: { value: 1 }, uOa: { value: new THREE.Vector2() }, uOb: { value: new THREE.Vector2() },
-    uAspect: { value: 1.78 }, uFlash: { value: 0 },
-  };
+  const slot = () => { const x = new THREE.Texture(decoded.get(0)); x.colorSpace = THREE.SRGBColorSpace; x.flipY = false; x.generateMipmaps = false; x.minFilter = THREE.LinearFilter; x.needsUpdate = true; x.userData.i = 0; return x; };
+  const slotA = slot(), slotB = slot();
+  const show = (s: THREE.Texture, want: number) => { const i = decoded.has(want) ? want : nearest(want); if (s.userData.i === i) return; s.image = decoded.get(i); s.userData.i = i; s.needsUpdate = true; };
+  const comicU = { uA: { value: slotA }, uB: { value: slotB }, uK: { value: 0 }, uMelt: { value: 0 }, uSoft: { value: 0.25 }, uFa: { value: 0.5 }, uFb: { value: 0.5 }, uSa: { value: new THREE.Vector3(0.5, 0.5, 1) }, uSb: { value: new THREE.Vector3(0.5, 0.5, 1) }, uAspect: { value: 1.78 } };
   const comicScene = new THREE.Scene();
   const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   comicScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     uniforms: comicU, depthTest: false,
     vertexShader: "varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }",
     fragmentShader: /* glsl */ `
-      varying vec2 v; uniform sampler2D uA,uB; uniform float uK,uTint,uZa,uZb,uAspect,uFlash; uniform vec2 uOa,uOb;
-      vec3 pic(sampler2D t, vec2 p, float z, vec2 o){
+      varying vec2 v; uniform sampler2D uA,uB; uniform float uSoft,uK,uMelt,uFa,uFb,uAspect; uniform vec3 uSa,uSb;
+      vec3 pic(sampler2D t, vec2 p, float f, vec3 al){
         float r=uAspect/(16./9.); vec2 s=r>1.?vec2(1.,1./r):vec2(r,1.);
-        return texture2D(t, clamp(p*s/z+.5+o,.002,.998)).rgb; }
+        vec2 c=vec2(clamp(f,s.x*.5,1.-s.x*.5),.5);
+        vec2 q=p*s+c; q.y=1.-q.y; q=al.xy+(q-mix(uSa.xy,uSb.xy,uK))*al.z; q=1.-abs(1.-abs(q)); return texture2D(t, clamp(q,.002,.998)).rgb; }
       void main(){
-        vec2 p=v-.5; float b=sin(3.14159*uK); vec3 c=vec3(0.); float m=smoothstep(.38,.62,uK);
-        float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.2)))*43758.5);
-        for(int i=0;i<16;i++){ float f=1.-(float(i)+j)/16.*.42*b;
-          c+=mix(pic(uA,p*f,uZa+b*.35,uOa),pic(uB,p*f,uZb+(1.-m)*.3*b,uOb),m); }
-        c/=16.;
-        float l=dot(c,vec3(.3,.59,.11));
-        vec3 gold=mix(vec3(.10,.22,1.),vec3(1.,.86,.62),smoothstep(.12,.7,l))*(.6+l*1.1);
-        c=mix(c,gold,b*.8); c+=b*.16;
-        c=mix(c,vec3(l*.06,l*.16,l*1.5+.03),uTint);
-        c=mix(c,vec3(1.,.95,.86),uFlash);
+        vec2 p=v-.5; vec3 c;
+        if(uMelt<.5){ c=mix(pic(uA,p,uFa,uSa),pic(uB,p,uFb,uSb),smoothstep(.5-uSoft,.5+uSoft,uK)); }
+        else {
+          float b=sin(3.14159*uK), m=smoothstep(.36,.64,uK); c=vec3(0.);
+          float j=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.2)))*43758.5);
+          for(int i=0;i<16;i++){ float f=1.-(float(i)+j)/16.*.42*b;
+            c+=mix(pic(uA,p*f/(1.+b*.25),uFa,uSa),pic(uB,p*f/(1.+(1.-m)*.3*b),uFb,uSb),m); }
+          c/=16.; float l=dot(c,vec3(.3,.59,.11));
+          vec3 gold=mix(vec3(1.,.40,.04),vec3(1.,.93,.64),smoothstep(.1,.75,l))*(.55+l*1.1);
+          c=mix(c,gold,b*.75)+b*.12;
+        }
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`,
   })));
-  // start / end framing of every panel: zoom, x, y
-  const FR: [number, number, number, number, number, number][] = [
-    [3.4, 0.02, 0.1, 1.06, 0, 0], [1.35, 0.06, 0.02, 1.05, 0, 0], [1.3, 0, 0.04, 1.03, 0, 0],
-    [1.4, 0, 0, 1.04, 0, 0], [1.38, 0.03, 0, 1.05, 0, 0], [1.12, 0, 0, 1.3, 0.02, 0.02],
-  ];
-  function drawComic(t: number) {
-    const half = 0.17;
-    const i = clamp(Math.floor(t / PANEL), 0, 5);
-    const frame = (n: number, tt: number, z: { value: number }, o: THREE.Vector2) => {
-      const f = FR[n], raw = clamp((tt - n * PANEL + half) / (PANEL + half * 2)), k = 1 - Math.pow(1 - raw, 3);
-      z.value = f[0] + (f[3] - f[0]) * k; o.set(f[1] + (f[4] - f[1]) * k, f[2] + (f[5] - f[2]) * k);
-    };
-    const local = t - i * PANEL;
-    let a = i, b = i, k = 0;
-    if (local > PANEL - half && i < 5) { b = i + 1; k = (local - (PANEL - half)) / (half * 2); }
-    else if (local < half && i > 0) { a = i - 1; k = 0.5 + local / (half * 2); }
-    comicU.uA.value = panelTex[a]; comicU.uB.value = panelTex[b]; comicU.uK.value = k;
-    frame(a, t, comicU.uZa, comicU.uOa.value); frame(b, t, comicU.uZb, comicU.uOb.value);
-    comicU.uTint.value = 1 - step(t, 0.28, 0.5);
-    comicU.uFlash.value = 0;
+  const shot = (i: number) => { let n = 0; while (n < CUTS.length && i > CUTS[n]) n++; return n; };
+  function drawReel(t: number) {
+    const p = reelAt(t), a = Math.min(FRAMES - 1, Math.floor(p)), b = Math.min(FRAMES - 1, a + 1);
+    around(a); show(slotA, a); show(slotB, b);
+    comicU.uK.value = p - a; comicU.uMelt.value = CUTS.includes(a) ? 1 : 0;
+    comicU.uFa.value = FOCUS[shot(a)]; comicU.uFb.value = FOCUS[shot(b)];
+    comicU.uSoft.value = a >= 75 ? 0.07 : 0.25;
+    const k = p - a, A = SCREEN[a - 75], B = SCREEN[b - 75];
+    if (A && B) { const w = Math.exp(Math.log(A[2]) * (1 - k) + Math.log(B[2]) * k); comicU.uSa.value.set(A[0] / 1280, A[1] / 720, A[2] / w); comicU.uSb.value.set(B[0] / 1280, B[1] / 720, B[2] / w); }
+    else { comicU.uSa.value.set(0.5, 0.5, 1); comicU.uSb.value.set(0.5, 0.5, 1); }
     renderer.render(comicScene, flat);
   }
 
@@ -155,7 +180,7 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
   const SIZE = (100 * CAP) / (probe.max.y - probe.min.y);
   const advance = (ch: string) => { const d = (fontData as any), gl = d.glyphs[ch]; return (gl.ha * SIZE) / d.resolution; };
 
-  const art = wallArt({ beach, stone, eyes: panels[5] });
+  const art = wallArt({ beach, stone, eyes });
   const wallU = { uRed: { value: 0 }, uLit: { value: 1 } };
   const wallMat = (c: HTMLCanvasElement, mirror: boolean) => new THREE.ShaderMaterial({
     uniforms: { uT: { value: tex(c) }, ...wallU, uM: { value: mirror ? 1 : 0 } },
@@ -397,7 +422,7 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
 
     const red = step(t, T.rise + 1.9, T.title - 0.25);
     floorU.uRed.value = red; wallU.uRed.value = step(t, T.title - 0.35, T.title + 0.4); wallU.uLit.value = step(t, T.rise, T.rise + 1);
-    endU.uMix.value = step(t, 6.9, 7.5); endU.uTime.value = t;
+    endU.uMix.value = step(t, T.rise - 1.4, T.rise - 0.8); endU.uTime.value = t;
     const sz = 1 - 0.62 * step(t, T.rise + 1.9, T.title + 0.2);
     floor.position.z = -DEPTH * sz; shade.position.z = -DEPTH * sz + 0.04;
     (shade.material as THREE.ShadowMaterial).opacity = 0.42 * red;
@@ -431,18 +456,11 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
 
   /* =============== 3. DOM layers =============== */
   const tl = gsap.timeline({ paused: true });
-  root.querySelectorAll<HTMLElement>(".cmd").forEach((p) => {
-    const at = Number(p.dataset.panel) * PANEL + 0.1;
-    tl.fromTo(p, { autoAlpha: 0, x: -50, rotationY: 70 }, { autoAlpha: 1, x: 0, rotationY: 0, duration: 0.2, ease: "power3.out" }, at)
-      .to(p, { autoAlpha: 0, x: 60, duration: 0.14, ease: "power2.in" }, at + PANEL - 0.2);
-  });
-  // last still dissolves into the room, then the camera goes over the right shoulder and into the screen
-  const origin = "50% 42.8%", F = T.fly;
-  tl.fromTo(".room", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "none" }, T.room - 0.22)
-    .fromTo(".room__bg", { scale: 1.1, transformOrigin: origin }, { scale: 1, duration: 0.95, ease: "power1.out" }, T.room - 0.22)
-    .fromTo(".room__head", { scale: 0.94, xPercent: 0, yPercent: 0, filter: "blur(0px)", transformOrigin: "50% 60%" }, { scale: 1.08, duration: 0.95, ease: "none" }, T.room - 0.22)
-    .to(".room__head", { scale: 2.7, xPercent: -62, yPercent: 64, filter: "blur(14px)", duration: 0.85, ease: "power2.in" }, F - 0.02)
-    .to(".room__bg", { keyframes: [{ scale: 1.25, xPercent: 3, duration: 0.5, ease: "power1.in" }, { scale: 2.7, xPercent: 0, duration: 0.75, ease: "power2.in" }] }, F)
+  // the first frame of the monitor shot continues in two layers: you, and the room with a hole for its screen
+  const F = T.fly;
+  tl.fromTo(".room", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, ease: "none" }, F - 0.05)
+    .fromTo(".room__head", { scale: 1, xPercent: 0, yPercent: 0, filter: "blur(0px)", transformOrigin: "50% 80%" }, { scale: 2.3, xPercent: -58, yPercent: 46, filter: "blur(16px)", duration: 0.95, ease: "power1.in" }, F)
+    .fromTo(".room__bg", { scale: 1, transformOrigin: "50% 62%" }, { scale: 2.5, duration: 1.25, ease: "power2.in" }, F)
     .fromTo(".fog0", { attr: { offset: 0 } }, { attr: { offset: 0.9 }, duration: 0.85, ease: "power1.in" }, F + 0.3)
     .fromTo(".fog1", { attr: { offset: 0.02 } }, { attr: { offset: 1 }, duration: 0.7, ease: "power1.in" }, F + 0.3)
     .fromTo(".fog0", { attr: { "stop-opacity": 1 } }, { attr: { "stop-opacity": 0 }, duration: 0.35, ease: "none" }, F + 0.25)
@@ -459,17 +477,17 @@ export async function createFilm(root: HTMLElement, track_: HTMLElement): Promis
     const turn = step(t, T.arrive - 0.75, T.arrive - 0.2);
     gsap.set(me, { x: meFrom * (1 - k), y: -Math.abs(Math.sin(k * Math.PI * 5)) * 9 * Math.min(1, gait * 3), rotation: Math.sin(k * Math.PI * 5) * 0.9 * Math.min(1, gait * 3), rotationY: 180 * (1 - turn), transformPerspective: 1400 });
   }
-  function render(t: number) { if (t < T.room + 0.1) drawComic(t); else draw3D(t); if (t > T.walk - 0.1) walk(t); }
+  function render(t: number) { if (t < T.fly) drawReel(t); else draw3D(t); if (t > T.walk - 0.1) walk(t); }
 
   layout();
   const bar = $(".film__bar");
   const st = ScrollTrigger.create({ trigger: track_, start: "top top", end: "bottom bottom", scrub: true });
   let shown = -1, dirty = true, raf = 0;
+  redraw = () => { dirty = true; };
   window.addEventListener("pointermove", (e) => { eye.tx = e.clientX / innerWidth - 0.5; eye.ty = e.clientY / innerHeight - 0.5; }, { passive: true });
   new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { layout(); dirty = true; }); }).observe(root);
 
   // upload everything before the first frame so the flight never stutters
-  panelTex.forEach((x) => renderer.initTexture(x));
   matCache.forEach(([a]) => renderer.initTexture((a as THREE.ShaderMaterial).uniforms.uT.value));
   renderer.compile(scene, cam); draw3D(T.rise); draw3D(T.end); tl.time(0); render(0);
 
